@@ -10,6 +10,8 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { NarrationButton } from '@/components/lab/narration-button';
 import { QcmStep } from '@/components/lab/qcm-step';
+import { AttributionModele } from '@/components/anatomie/attribution-modele';
+import { ORGANE_PAR_ID } from '@/lib/anatomie/organes';
 
 /**
  * TP — Le cœur et la double circulation sanguine (SVT, 5ème).
@@ -30,7 +32,10 @@ const HeartScene = dynamic(() => import('./heart-scene'), {
   ),
 });
 
-// La pièce anatomique pèse quelques Mo : elle n'est chargée que si l'élève
+// Mention de licence du cœur réel (CC BY-SA 4.0), exigée partout où il s'affiche.
+const ATTRIBUTION_COEUR = ORGANE_PAR_ID.coeur.modele?.attribution;
+
+// La pièce anatomique pèse environ 400 Ko : elle n'est chargée que si l'élève
 // bascule sur « Cœur réel », jamais à l'ouverture du TP.
 const CoeurReelScene = dynamic(() => import('./coeur-reel-scene'), {
   ssr: false,
@@ -240,12 +245,17 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
           </div>
 
           {vue === 'reel' && (
-            <p className="mt-2 rounded-xl bg-red-50 p-3 text-xs text-red-900 ring-1 ring-red-100">
-              Voici la pièce anatomique. Retrouve les quatre cavités du schéma :{' '}
-              <strong>les mêmes noms sont posés aux mêmes endroits</strong>. Attention, sur un vrai
-              cœur, le ventricule gauche est bien plus épais que le droit — c&apos;est lui qui doit
-              pousser le sang jusqu&apos;aux pieds.
-            </p>
+            <>
+              {ATTRIBUTION_COEUR && (
+                <AttributionModele attribution={ATTRIBUTION_COEUR} className="mt-1.5 px-1" />
+              )}
+              <p className="mt-2 rounded-xl bg-red-50 p-3 text-xs text-red-900 ring-1 ring-red-100">
+                Voici la pièce anatomique. Retrouve les quatre cavités du schéma :{' '}
+                <strong>les mêmes noms sont posés aux mêmes endroits</strong>. Coupe le cœur pour
+                regarder dedans : le ventricule gauche a une paroi bien plus épaisse que le droit —
+                c&apos;est lui qui doit pousser le sang jusqu&apos;aux pieds.
+              </p>
+            </>
           )}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">

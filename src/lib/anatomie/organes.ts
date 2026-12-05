@@ -34,6 +34,44 @@ export type PointInteret = {
   detail: string;
   position: [number, number, number];
   couleur: string;
+  /**
+   * Nom du maillage visé dans le .glb, pour un modèle en plusieurs structures
+   * (voir `SourceModele.interieur`). La pastille est alors posée sur CE
+   * maillage, et la visionneuse peut l'isoler.
+   */
+  structure?: string;
+};
+
+/** Attribution d'un modèle sous licence libre, affichée sous la pièce. */
+export type Attribution = {
+  /** Phrase complète : œuvre d'origine, auteurs, licence. */
+  texte: string;
+  /** Libellé court de la licence, ex. « CC BY-SA 4.0 ». */
+  licence: string;
+  licenceUrl: string;
+  sourceUrl: string;
+};
+
+/** D'où vient le modèle 3D, et ce qu'il contient. */
+export type SourceModele = {
+  /**
+   * Le .glb contient-il la géométrie INTERNE (cavités, valves, parois) en
+   * maillages nommés ? Si oui, la coupe révèle l'intérieur et chaque
+   * structure peut être isolée ; sinon c'est une enveloppe unique.
+   */
+  interieur: boolean;
+  /** Ce que montre la coupe, quand le modèle a un intérieur. */
+  legendeCoupe?: string;
+  attribution?: Attribution;
+};
+
+/** Attribution commune aux modèles tirés de Z-Anatomy (voir public/anatomie/modeles/LICENCE.md). */
+export const ATTRIBUTION_Z_ANATOMY: Attribution = {
+  texte:
+    'Modèle 3D dérivé de Z-Anatomy (G. Kervyn, M. Zielinski), lui-même dérivé de BodyParts3D (© The Database Center for Life Science), sous licence CC BY-SA 4.0',
+  licence: 'CC BY-SA 4.0',
+  licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr',
+  sourceUrl: 'https://github.com/Z-Anatomy/Models-of-human-anatomy',
 };
 
 /** Un TP du catalogue qui parle de cet organe. */
@@ -70,6 +108,8 @@ export type Organe = {
   niveaux: Niveau[];
   tpLies: TpLie[];
   pointsInteret: PointInteret[];
+  /** Absent = enveloppe unique produite pour le projet, sans intérieur. */
+  modele?: SourceModele;
 };
 
 export const ORGANES: Organe[] = [
@@ -107,13 +147,21 @@ export const ORGANES: Organe[] = [
       { slug: 'respiration-5eme', titre: 'La respiration et les échanges gazeux', niveau: '5ème' },
     ],
     pointsInteret: [
-      { id: 'aorte', label: 'Aorte', detail: 'La grosse artère qui part vers tout le corps.', position: [-0.35, 1.65, 0.55], couleur: '#DC2626' },
-      { id: 'oreillette-gauche', label: 'Oreillette gauche', detail: 'Elle reçoit le sang riche en dioxygène qui revient des poumons.', position: [0.82, 0.65, 0.5], couleur: '#F59E0B' },
-      { id: 'oreillette-droite', label: 'Oreillette droite', detail: 'Elle reçoit le sang pauvre en dioxygène qui revient des organes.', position: [-0.9, 0.35, 0.55], couleur: '#2563EB' },
-      { id: 'ventricule-gauche', label: 'Ventricule gauche', detail: 'Paroi épaisse : il envoie le sang dans tout le corps.', position: [0.7, -0.75, 0.65], couleur: '#F59E0B' },
-      { id: 'ventricule-droit', label: 'Ventricule droit', detail: 'Il pousse le sang vers les poumons.', position: [-0.65, -0.68, 0.66], couleur: '#DC2626' },
-      { id: 'mitrale', label: 'Valve mitrale', detail: 'Elle empêche le sang de repartir en arrière.', position: [0.18, -1.35, 0.48], couleur: '#D946A0' },
+      { id: 'aorte', label: 'Aorte', detail: 'La grosse artère qui part du ventricule gauche vers tout le corps.', position: [-0.29, 0.71, 0.61], couleur: '#DC2626', structure: 'aorte' },
+      { id: 'artere-pulmonaire', label: 'Artère pulmonaire', detail: 'Elle part du ventricule droit et emmène le sang pauvre en dioxygène vers les poumons.', position: [0.23, 0.24, 1.01], couleur: '#2563EB', structure: 'artere-pulmonaire' },
+      { id: 'oreillette-gauche', label: 'Oreillette gauche', detail: 'Elle reçoit le sang riche en dioxygène qui revient des poumons.', position: [0.62, -0.09, 0.82], couleur: '#DC2626', structure: 'oreillette-gauche' },
+      { id: 'oreillette-droite', label: 'Oreillette droite', detail: 'Elle reçoit le sang pauvre en dioxygène qui revient des organes.', position: [-0.74, -0.46, 1.06], couleur: '#2563EB', structure: 'oreillette-droite' },
+      { id: 'ventricule-gauche', label: 'Ventricule gauche', detail: 'Paroi épaisse : il envoie le sang dans tout le corps.', position: [0.74, -0.91, 1.15], couleur: '#DC2626', structure: 'ventricule-gauche' },
+      { id: 'ventricule-droit', label: 'Ventricule droit', detail: 'Il pousse le sang vers les poumons.', position: [0.01, -0.78, 1.39], couleur: '#2563EB', structure: 'ventricule-droit' },
+      { id: 'mitrale', label: 'Valve mitrale', detail: 'Entre l’oreillette et le ventricule gauches : elle empêche le sang de repartir en arrière.', position: [0.38, -0.86, -0.23], couleur: '#D946A0', structure: 'valve-mitrale' },
+      { id: 'tricuspide', label: 'Valve tricuspide', detail: 'Son équivalent à droite : elle empêche le sang de remonter dans l’oreillette droite.', position: [-0.41, -0.82, 0.35], couleur: '#D946A0', structure: 'valve-tricuspide' },
     ],
+    modele: {
+      interieur: true,
+      legendeCoupe:
+        'Coupe frontale d’un vrai cœur : on voit les cavités, les valves et l’épaisseur des parois. Compare la paroi du ventricule gauche à celle du droit.',
+      attribution: ATTRIBUTION_Z_ANATOMY,
+    },
   },
   {
     id: 'cerveau',
