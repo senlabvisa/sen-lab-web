@@ -25,6 +25,8 @@ Deux conséquences que rencontrent tous les nouveaux arrivants :
 
 Le [démarrage rapide](#démarrage-rapide-5-minutes) ci-dessous s'occupe des deux.
 
+> **Un script échoue chez toi (Windows sans bash, par exemple) ?** Tout se fait aussi avec Git et Docker seuls, commandes Windows (PowerShell) comprises : voir la [méthode manuelle de sen-lab-infra](https://github.com/senlabvisa/sen-lab-infra#si-les-scripts-ne-marchent-pas--la-méthode-manuelle).
+
 ---
 
 ## Prérequis
