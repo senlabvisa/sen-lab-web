@@ -2,7 +2,7 @@
 
 > 🎨 **Frontend PWA Sen Lab Visa** — Next.js 14 + Tailwind + Framer Motion.
 
-Laboratoire scientifique virtuel pour les collèges et lycées du Sénégal : 88 TP
+Laboratoire scientifique virtuel pour les collèges et lycées du Sénégal : 87 TP
 de maths, physique-chimie et SVT, plus un atlas anatomique 3D, utilisables sur
 téléphone d'entrée de gamme et **sans connexion**.
 
@@ -36,12 +36,10 @@ Le [démarrage rapide](#démarrage-rapide-5-minutes) ci-dessous s'occupe des deu
 | **pnpm** | ≥ 8 | `pnpm -v` | gestionnaire de paquets du projet |
 | **Git** | — | `git --version` | |
 
-**Ports qui doivent être libres** : `5432` (Postgres), `3010` (API),
-`13050` (web Docker), `3005` (web en dev), `8080` (Traefik).
-
-```bash
-lsof -i :3010
-```
+**Ports utilisés** : `5432` (Postgres), `3010` (API), `13050` (web Docker),
+`3005` (web en dev). `up.sh` vérifie qu'ils sont libres avant de lancer et dit
+qui les occupe ; tu peux en changer dans `sen-lab-infra/.env` (voir
+[En cas de problème](#en-cas-de-problème)).
 
 ---
 
@@ -62,11 +60,17 @@ git clone https://github.com/senlabvisa/sen-lab-infra.git
 ./sen-lab-infra/scripts/bootstrap.sh
 ```
 
-`bootstrap.sh` clone les 10 dépôts côte à côte dans le dossier courant. Tu dois
-obtenir cette arborescence — **c'est elle qui compte** :
+```bash
+./up.sh
+```
+
+`bootstrap.sh` clone les 10 dépôts côte à côte dans le dossier courant et crée
+le raccourci `./up.sh`. Tu dois obtenir cette arborescence — **c'est elle qui
+compte** :
 
 ```
 senlabvisa/
+├── up.sh                     ← raccourci (lien) vers sen-lab-infra/scripts/up.sh
 ├── sen-lab-infra/            ← docker-compose + scripts
 ├── sen-lab-shared-types/     ← DTO partagés (à compiler)
 ├── sen-lab-gateway/
@@ -80,19 +84,9 @@ senlabvisa/
 └── sen-lab-web/              ← ce dépôt
 ```
 
-Crée ensuite le fichier d'environnement — sans lui, `up.sh` s'arrête aussitôt :
-
-```bash
-cp sen-lab-infra/.env.example sen-lab-infra/.env
-```
-
-Puis lance tout :
-
-```bash
-./sen-lab-infra/scripts/up.sh
-```
-
-Le premier lancement construit neuf images Docker : compte **5 à 15 minutes**
+`./up.sh` crée `sen-lab-infra/.env` s'il n'existe pas (valeurs de
+développement), vérifie Docker, les dépôts et les ports, puis construit et
+lance tout. Le premier lancement construit neuf images Docker : compte **5 à 15 minutes**
 selon la machine et la connexion. Les suivants prennent quelques secondes.
 
 Le script attend que la base soit prête, crée les tables et insère les comptes
@@ -114,19 +108,14 @@ L'identifiant contient l'école : c'est `ecole/utilisateur`, pas seulement le no
 ### Commandes utiles
 
 ```bash
-./sen-lab-infra/scripts/up.sh logs        # suivre les logs en direct
-./sen-lab-infra/scripts/up.sh status      # état des conteneurs
-./sen-lab-infra/scripts/up.sh stop        # tout arrêter (données conservées)
-./sen-lab-infra/scripts/up.sh seed        # recréer les comptes si la base est vide
-./sen-lab-infra/scripts/up.sh users       # lister les comptes existants
-./sen-lab-infra/scripts/up.sh rebuild web # reconstruire le seul conteneur web
-./sen-lab-infra/scripts/up.sh nuke        # ⚠️ tout supprimer, base comprise
-```
-
-Pour taper simplement `./up.sh`, copie le script à la racine :
-
-```bash
-cp sen-lab-infra/scripts/up.sh ./up.sh && chmod +x ./up.sh
+./up.sh logs        # suivre les logs en direct
+./up.sh status      # état des conteneurs
+./up.sh stop        # tout arrêter (données conservées)
+./up.sh seed        # recréer les comptes si la base est vide
+./up.sh users       # lister les comptes existants
+./up.sh rebuild web # reconstruire le seul conteneur web
+./up.sh nuke        # ⚠️ tout supprimer, base comprise
+./sen-lab-infra/scripts/bootstrap.sh   # récupérer les dernières modifications de tous les dépôts
 ```
 
 ---
@@ -141,7 +130,7 @@ en local**.
 l'API doit rester ouvert :
 
 ```bash
-./sen-lab-infra/scripts/up.sh && docker stop senlab-web
+./up.sh && docker stop senlab-web
 ```
 
 **2.** Compile les types partagés. ⚠️ **Étape obligatoire, et la plus souvent
@@ -183,11 +172,11 @@ pnpm exec next build       # build de production
 | Symptôme | Cause | Solution |
 |---|---|---|
 | `Cannot find module '@senlabvisa/shared-types'` | `dist/` absent (ignoré par Git) | `cd ../sen-lab-shared-types && pnpm install && pnpm build` |
-| `Erreur : .env introuvable` | fichier d'environnement non créé | `cp sen-lab-infra/.env.example sen-lab-infra/.env` |
 | `impossible de localiser docker-compose.yml` | dépôts pas côte à côte | vérifie [l'arborescence](#démarrage-rapide-5-minutes) |
 | Renvoyé sans cesse vers `/login` | l'API ne répond pas | `curl http://localhost:3010/users/me`, puis `up.sh logs gateway` |
 | « Identifiants incorrects » avec les comptes ci-dessus | base vide, seed échoué | `./up.sh seed` |
-| `port is already allocated` | port déjà pris | `lsof -i :3010`, puis libère-le ou change le port dans `.env` |
+| `[erreur] Le port … est deja utilise` | port déjà pris | arrête le programme indiqué, ou change de port dans `sen-lab-infra/.env` : `SENLAB_WEB_PORT`, `SENLAB_API_PORT` (+ `NEXT_PUBLIC_GATEWAY_URL` au même port), `SENLAB_DB_PORT` |
+| Le build Docker échoue chez toi mais pas chez un collègue | `node_modules` de ta machine embarqués dans l'image | passe par `./up.sh` (il installe le `.dockerignore` du dossier parent) |
 | Le front en dev ne joint pas l'API | mauvaise URL de passerelle | crée `.env.local` avec `NEXT_PUBLIC_GATEWAY_URL=http://localhost:3010` |
 | L'URL d'API ne change pas après édition du `.env` | `NEXT_PUBLIC_*` est figé **au build** | `./up.sh rebuild web` |
 | Écran 3D noir ou saccadé | WebGL indisponible ou GPU faible | teste sur <https://get.webgl.org>, mets le navigateur à jour |
@@ -196,7 +185,7 @@ pnpm exec next build       # build de production
 Tout réinitialiser en dernier recours — ⚠️ efface la base :
 
 ```bash
-./sen-lab-infra/scripts/up.sh nuke && ./sen-lab-infra/scripts/up.sh
+./up.sh nuke && ./up.sh
 ```
 
 ---
