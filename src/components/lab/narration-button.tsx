@@ -93,8 +93,8 @@ export function NarrationButton({ text, label = 'Écouter', className }: Narrati
       className={
         'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ' +
         (playing
-          ? 'border-violet-500 bg-violet-100 text-violet-700'
-          : 'border-violet-200 bg-white text-violet-700 hover:bg-violet-50') +
+          ? 'border-lab-500 bg-lab-100 text-lab-700'
+          : 'border-lab-200 bg-white text-lab-700 hover:bg-lab-50') +
         (!supported ? ' opacity-40' : '') +
         (className ? ` ${className}` : '')
       }
@@ -107,7 +107,7 @@ export function NarrationButton({ text, label = 'Écouter', className }: Narrati
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="inline-block w-0.5 rounded-full bg-violet-700"
+              className="inline-block w-0.5 rounded-full bg-lab-700"
               style={{
                 height: 8,
                 animation: `narWave 0.7s ease-in-out infinite`,

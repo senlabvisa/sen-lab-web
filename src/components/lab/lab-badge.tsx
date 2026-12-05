@@ -22,7 +22,7 @@ const labBadgeVariants = cva(
         physical: 'bg-sky text-skyInk',
         hybrid: 'bg-peach text-peachInk',
         // Matières STEM (programme sénégalais)
-        maths: 'bg-violet-100 text-violet-700',
+        maths: 'bg-soleil-100 text-soleil-800',
         physique: 'bg-blue-100 text-blue-700',
         svt: 'bg-emerald-100 text-emerald-700',
         info: 'bg-zinc-100 text-zinc-700',

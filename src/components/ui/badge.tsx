@@ -12,7 +12,7 @@ const badgeVariants = cva(
         alert: 'bg-alert-50 text-alert-700',
         danger: 'bg-danger-50 text-danger',
         neutral: 'bg-ink/5 text-ink/70',
-        maths: 'bg-violet-50 text-violet-700',
+        maths: 'bg-soleil-50 text-soleil-800',
         physique: 'bg-science-50 text-science-700',
         svt: 'bg-action-50 text-action-700',
       },

@@ -57,7 +57,7 @@ export function CollabPanel({ slug, hostId }: CollabPanelProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-4 py-2 text-xs font-bold text-white shadow-card hover:bg-violet-700"
+        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-lab-600 px-4 py-2 text-xs font-bold text-white shadow-card hover:bg-lab-700"
       >
         <Users className="h-3.5 w-3.5" />
         Inviter un binôme
@@ -68,9 +68,9 @@ export function CollabPanel({ slug, hostId }: CollabPanelProps) {
   // Modal de création / rejoindre (pas encore en session)
   if (!code && open) {
     return (
-      <div className="fixed bottom-4 right-4 z-40 w-80 rounded-2xl bg-white p-4 shadow-card ring-1 ring-violet-200">
+      <div className="fixed bottom-4 right-4 z-40 w-80 rounded-2xl bg-white p-4 shadow-card ring-1 ring-lab-200">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-display text-sm font-bold text-violet-700">
+          <h3 className="font-display text-sm font-bold text-lab-700">
             <Users className="inline h-4 w-4" /> Mode binôme
           </h3>
           <button onClick={() => setOpen(false)} className="text-ink/40 hover:text-ink">
@@ -84,7 +84,7 @@ export function CollabPanel({ slug, hostId }: CollabPanelProps) {
           type="button"
           onClick={handleCreate}
           disabled={loading}
-          className="mb-3 w-full rounded-xl bg-violet-600 px-3 py-2 text-xs font-bold text-white hover:bg-violet-700 disabled:opacity-50"
+          className="mb-3 w-full rounded-xl bg-lab-600 px-3 py-2 text-xs font-bold text-white hover:bg-lab-700 disabled:opacity-50"
         >
           {loading ? 'Création…' : '✨ Créer une session'}
         </button>
@@ -96,7 +96,7 @@ export function CollabPanel({ slug, hostId }: CollabPanelProps) {
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
               placeholder="123456"
-              className="flex-1 rounded-lg border border-ink/15 px-3 py-1.5 font-mono text-sm tracking-wider focus:border-violet-500 focus:outline-none"
+              className="flex-1 rounded-lg border border-ink/15 px-3 py-1.5 font-mono text-sm tracking-wider focus:border-lab-500 focus:outline-none"
               maxLength={6}
             />
             <button
@@ -126,13 +126,13 @@ export function CollabPanel({ slug, hostId }: CollabPanelProps) {
           Quitter
         </button>
       </div>
-      <div className="mb-2 rounded-xl bg-violet-50 p-3 text-center">
+      <div className="mb-2 rounded-xl bg-lab-50 p-3 text-center">
         <div className="text-[10px] uppercase tracking-wider text-ink/50">Code à partager</div>
         <div className="mt-1 flex items-center justify-center gap-2">
-          <span className="font-mono text-2xl font-bold tracking-widest text-violet-700">{code}</span>
+          <span className="font-mono text-2xl font-bold tracking-widest text-lab-700">{code}</span>
           <button
             onClick={handleCopy}
-            className="rounded-lg bg-violet-600 p-1.5 text-white hover:bg-violet-700"
+            className="rounded-lg bg-lab-600 p-1.5 text-white hover:bg-lab-700"
             title="Copier"
           >
             <Copy className="h-3.5 w-3.5" />

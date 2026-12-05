@@ -22,7 +22,7 @@ export type HotspotCoachProps = {
 };
 
 const TONE_COLORS: Record<NonNullable<HotspotCoachProps['tone']>, { bg: string; ring: string; ink: string }> = {
-  violet: { bg: '#7C3AED', ring: 'rgba(124, 58, 237, 0.35)', ink: '#5B21B6' },
+  violet: { bg: '#00853F', ring: 'rgba(0, 133, 63, 0.35)', ink: '#005A2B' },
   science: { bg: '#1E40AF', ring: 'rgba(30, 64, 175, 0.35)', ink: '#1E3A8A' },
   action: { bg: '#059669', ring: 'rgba(5, 150, 105, 0.35)', ink: '#065F46' },
   alert: { bg: '#D97706', ring: 'rgba(217, 119, 6, 0.35)', ink: '#92400E' },

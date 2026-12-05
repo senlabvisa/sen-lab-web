@@ -1,8 +1,8 @@
 import { cn } from '@/lib/cn';
 
 /**
- * Logo Sen Lab — cube isométrique stylisé inspiré de skillzone,
- * adapté en violet (lab brand).
+ * Logo Sen Lab — cube isométrique sur fond vert baobab, souligné par la
+ * bande tricolore du drapeau sénégalais (vert · jaune · rouge).
  */
 export function LabLogo({
   className,
@@ -16,8 +16,9 @@ export function LabLogo({
   const text = tone === 'dark' ? 'text-white' : 'text-night-900';
   return (
     <div className={cn('flex items-center gap-2', className)}>
-      <span className={cn('grid h-9 w-9 place-items-center rounded-xl bg-lab-gradient text-white shadow-lab-glow')}>
+      <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl bg-lab-gradient text-white shadow-lab-glow">
         <CubeIcon className="h-5 w-5" />
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-drapeau" />
       </span>
       {showText ? (
         <span className={cn('font-display text-lg font-bold tracking-tight', text)}>

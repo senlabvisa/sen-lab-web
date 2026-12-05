@@ -108,7 +108,7 @@ function StudioEnvironment({ resolution, intensity }: { resolution: number; inte
 
 export function LabScene({
   children,
-  background = '#F5F3FF',
+  background = '#FAF7F0',
   cameraPosition = [0, 1.5, 6],
   fov = 45,
   minDistance = 2,
@@ -236,7 +236,7 @@ export function LabScene({
     <div className="relative h-full w-full">
       {enableAR && (
         <ARButton
-          className="absolute right-3 top-3 z-10 rounded-full bg-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-soft hover:bg-violet-700"
+          className="absolute right-3 top-3 z-10 rounded-full bg-lab-600 px-3 py-1.5 text-xs font-bold text-white shadow-soft hover:bg-lab-700"
           sessionInit={{ optionalFeatures: ['local-floor'] }}
         />
       )}

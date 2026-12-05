@@ -52,7 +52,7 @@ export function ParticleField({
   );
 
   const palette = {
-    lab: ['#A78BFA', '#C4B5FD', '#DDD6FE', '#EDE9FE'],
+    lab: ['#2FA463', '#66BF8C', '#FDEF42', '#CDEBD9'],
     dark: ['rgba(255,255,255,0.4)', 'rgba(167,139,250,0.6)', 'rgba(196,181,253,0.5)'],
     subtle: ['rgba(139,92,246,0.25)', 'rgba(167,139,250,0.18)'],
   }[variant];

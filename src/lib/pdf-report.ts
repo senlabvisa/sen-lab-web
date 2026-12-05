@@ -24,7 +24,7 @@ export function generateAttemptReport(
   const margin = 16;
 
   // Header bandeau violet
-  doc.setFillColor(124, 58, 237); // violet-600
+  doc.setFillColor(0, 133, 63); // vert baobab (lab-500)
   doc.rect(0, 0, W, 22, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
@@ -65,7 +65,7 @@ export function generateAttemptReport(
   }
 
   // Score (encart violet)
-  doc.setFillColor(245, 243, 255); // violet-50
+  doc.setFillColor(234, 246, 239); // lab-50
   doc.roundedRect(margin, 68, W - 2 * margin, 28, 3, 3, 'F');
   doc.setTextColor(124, 58, 237);
   doc.setFontSize(10);
