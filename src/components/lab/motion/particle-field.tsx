@@ -8,9 +8,25 @@ import { cn } from '@/lib/cn';
  * ParticleField — fond animé "atomes/électrons en mouvement".
  * Signature visuelle d'un labo virtuel STEM.
  *
- * Performance : SVG léger, GPU-accelerated, désactivable en reduced-motion.
+ * Particules positionnées en CSS (left/top en %) et animées par transformations
+ * (x/y) : animation GPU, aucun attribut SVG à interpoler. L'ancienne version
+ * animait `cx`/`cy` en pourcentages, que framer-motion interpolait en
+ * « undefined » (erreur console sur toutes les pages).
+ *
+ * Positions pseudo-aléatoires DÉTERMINISTES : identiques au rendu serveur et
+ * dans le navigateur, donc pas de divergence d'hydratation (Math.random()
+ * donnait des valeurs différentes des deux côtés).
+ *
  * À utiliser en arrière-plan d'un container `relative overflow-hidden`.
+ * Masqué si l'utilisateur a demandé à réduire les animations.
  */
+
+/** Bruit déterministe dans [0, 1[ pour la particule i et le canal n. */
+function hash01(i: number, n: number): number {
+  const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 export function ParticleField({
   count = 18,
   variant = 'lab',
@@ -24,12 +40,13 @@ export function ParticleField({
     () =>
       Array.from({ length: count }).map((_, i) => ({
         id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 2,
-        duration: Math.random() * 12 + 14,
-        delay: Math.random() * 5,
-        amplitude: Math.random() * 30 + 20,
+        x: hash01(i, 1) * 100,
+        y: hash01(i, 2) * 100,
+        size: hash01(i, 3) * 3 + 2,
+        duration: hash01(i, 4) * 12 + 14,
+        delay: hash01(i, 5) * 5,
+        // dérive en pixels (l'ancienne dérive en % du conteneur, à l'échelle d'un écran)
+        drift: hash01(i, 6) * 90 + 60,
       })),
     [count],
   );
@@ -45,38 +62,26 @@ export function ParticleField({
       aria-hidden="true"
       className={cn('pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden', className)}
     >
-      <svg className="h-full w-full" preserveAspectRatio="none">
-        <defs>
-          <radialGradient id="particle-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        {particles.map((p) => {
-          const color = palette[p.id % palette.length];
-          return (
-            <motion.circle
-              key={p.id}
-              cx={`${p.x}%`}
-              cy={`${p.y}%`}
-              r={p.size}
-              fill={color}
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: [0, 0.8, 0.8, 0],
-                cx: [`${p.x}%`, `${(p.x + p.amplitude) % 100}%`, `${(p.x - p.amplitude / 2 + 100) % 100}%`, `${p.x}%`],
-                cy: [`${p.y}%`, `${(p.y + p.amplitude / 2) % 100}%`, `${(p.y - p.amplitude / 3 + 100) % 100}%`, `${p.y}%`],
-              }}
-              transition={{
-                duration: p.duration,
-                delay: p.delay,
-                repeat: Infinity,
-                ease: 'linear',
-              }}
-            />
-          );
-        })}
-      </svg>
+      {particles.map((p) => (
+        <motion.span
+          key={p.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: p.size * 2,
+            height: p.size * 2,
+            background: palette[p.id % palette.length],
+          }}
+          initial={{ opacity: 0 }}
+          animate={{
+            opacity: [0, 0.8, 0.8, 0],
+            x: [0, p.drift, -p.drift / 2, 0],
+            y: [0, p.drift / 2, -p.drift / 3, 0],
+          }}
+          transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'linear' }}
+        />
+      ))}
     </div>
   );
 }
