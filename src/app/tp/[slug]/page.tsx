@@ -44,7 +44,7 @@ import {
   completeAttemptOfflineFirst,
   startAttemptOfflineFirst,
 } from '@/lib/sync-queue';
-import { getModule } from '@/simulations/registry';
+import { getModule, isWorkbench } from '@/simulations/registry';
 import { imageUrl, organesDuTp } from '@/lib/anatomie/organes';
 import { CollabPanel } from '@/components/lab/collab-panel';
 
@@ -80,6 +80,7 @@ function TpContent({ slug }: { slug: string }) {
   const router = useRouter();
   const { token, user } = useAuth();
   const Module = getModule(slug);
+  const workbench = isWorkbench(slug);
 
   const [sim, setSim] = useState<SimulationDto | null>(null);
   const [assignment, setAssignment] = useState<AssignmentDto | null>(null);
@@ -246,14 +247,14 @@ function TpContent({ slug }: { slug: string }) {
         className="relative flex flex-wrap items-center gap-3 overflow-hidden rounded-3xl bg-night-900 px-4 py-3 text-white"
       >
         <ParticleField count={14} variant="dark" />
-        <button
+        {workbench ? null : <button
           type="button"
           onClick={() => setSidebarOpen((v) => !v)}
           aria-label="Plier/déplier la barre latérale"
           className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white"
         >
           <Menu className="h-4 w-4" />
-        </button>
+        </button>}
         <div className="relative z-10 min-w-0 flex-1">
           <div className="truncate font-display text-base font-semibold">
             {sim?.title ?? 'Chargement…'}
@@ -278,6 +279,7 @@ function TpContent({ slug }: { slug: string }) {
           </div>
         </div>
 
+        {workbench ? null : <>
         <motion.button
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
@@ -297,7 +299,32 @@ function TpContent({ slug }: { slug: string }) {
         >
           {busy ? 'Envoi…' : 'Valider le TP'}
         </motion.button>
+        </>}
       </motion.header>
+
+      {/* TP au format établi : le module porte ses propres leçons, pleine largeur. */}
+      {workbench && Module && sim ? (
+        <>
+          {error ? (
+            <div role="alert" className="rounded-2xl bg-rose-50 p-3 text-sm text-rose-700 ring-1 ring-rose-200">
+              {error}
+            </div>
+          ) : null}
+          <Module
+            title={sim.title}
+            subject={sim.subject}
+            targetGrade={sim.targetGrade}
+            onComplete={completeWithScore}
+            busy={busy}
+          />
+          <div className="grid gap-3 lg:grid-cols-2">
+            <MentorChatPanel mentorName="M. Diop" />
+            <ControllingCentre elapsed={formatTime(elapsed)} onReset={reset} busy={busy} />
+          </div>
+        </>
+      ) : null}
+
+      {workbench ? null : <>
 
       {/* Tabs étapes — animation slide layoutId */}
       <AnimatedTabs
@@ -427,6 +454,7 @@ function TpContent({ slug }: { slug: string }) {
           </motion.div>
         </motion.aside>
       </motion.div>
+      </>}
     </PageTransition>
   );
 }
