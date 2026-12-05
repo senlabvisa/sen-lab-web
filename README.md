@@ -160,6 +160,39 @@ pnpm test                  # 80 tests
 pnpm exec next build       # build de production
 ```
 
+### Vérifier tous les TP dans un vrai navigateur
+
+`tsc` et les tests ne voient pas une scène 3D qui plante à l'affichage. Deux
+commandes pilotent ton **Google Chrome installé** (sans l'ouvrir, avec un profil
+temporaire) contre la stack lancée par `./up.sh` :
+
+```bash
+pnpm qa:scenes      # les 87 scènes 3D via /lab3d-check — ~2 min, n'écrit rien en base
+```
+
+```bash
+pnpm qa:parcours    # le parcours élève complet sur les 87 TP — ~10 min
+```
+
+- `qa:scenes` vérifie que chaque scène a un contexte WebGL réel, la bonne taille,
+  ses annotations, et qu'aucune erreur JavaScript ne survient.
+- `qa:parcours` se connecte avec le compte élève de démo, ouvre chaque TP,
+  clique « Commencer le TP », traverse les étapes jusqu'à la scène 3D, et relève
+  toute erreur JavaScript ou réponse d'erreur de l'API. **Il crée une vraie
+  tentative par TP** : lance-le sur une base jetable, comme indiqué en tête de
+  `scripts/qa/parcours-eleve.mjs`.
+
+Les deux renvoient le code 0 si tout passe, 1 sinon. Réglages utiles :
+`QA_TP=loi-dohm-3eme,digestion-5eme` (ne vérifier que ces TP), `QA_VISIBLE=1`
+(voir le navigateur travailler), `QA_DETAIL=1` (lister aussi les réussites),
+`QA_NAVIGATEUR=msedge` ou `QA_CHEMIN_NAVIGATEUR=…` (sans Chrome). Vise la stack
+Docker (build de production) plutôt que `pnpm dev` : en développement, chaque
+scène est compilée à la première demande et dépasse les délais d'attente.
+
+> Un nouveau TP est couvert automatiquement par `qa:parcours` (la liste vient de
+> `src/simulations/`). Pour `qa:scenes`, ajoute aussi sa tuile dans
+> `src/app/lab3d-check/page.tsx`.
+
 > `pnpm lint` est déclaré dans `package.json` mais **ESLint n'est pas encore
 > configuré** dans ce dépôt : la commande ouvre un assistant interactif au lieu
 > de vérifier quoi que ce soit. Ne l'utilise pas tant qu'une configuration n'a
