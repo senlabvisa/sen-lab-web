@@ -129,6 +129,15 @@ export function LoiDohm3eme({ onComplete, busy }: SimulationModuleProps) {
   // ── Leçon 3 : mauvais branchement ────────────────────────────────────
   const [pred3, setPred3] = useState<Pred3 | null>(null);
   const [fault, setFault] = useState(false);
+  // Décharge du court-circuit : le courant s'engouffre ~1,8 s, puis le fusible
+  // fond et plus rien ne passe.
+  const [surge, setSurge] = useState(false);
+  useEffect(() => {
+    if (!fault) return;
+    setSurge(true);
+    const t = setTimeout(() => setSurge(false), 1800);
+    return () => clearTimeout(t);
+  }, [fault]);
   const [faultSeen, setFaultSeen] = useState(false);
   const [repaired, setRepaired] = useState(false);
   const [voltSeen, setVoltSeen] = useState(false);
@@ -304,7 +313,7 @@ export function LoiDohm3eme({ onComplete, busy }: SimulationModuleProps) {
             onChange={setPred1}
             revealed={eMax >= 10 && pred1 !== null}
             correct="plus-vite"
-            verdict="Les porteurs de charge défilent plus vite et l’aiguille de l’ampèremètre monte : plus la poussée est forte, plus l’intensité est grande."
+            verdict="Les traits lumineux du courant défilent plus vite et plus fort dans les fils, et l’aiguille de l’ampèremètre monte : plus la poussée est forte, plus l’intensité est grande."
           />
           <Explain narration="La tension, c'est la poussée du générateur. Comme un château d'eau plus haut pousse l'eau plus fort, une tension plus grande fait circuler un courant plus intense.">
             La <strong>tension</strong> (en volts, V) est la <em>poussée</em> du générateur. Comme un château d’eau plus haut
@@ -511,6 +520,7 @@ export function LoiDohm3eme({ onComplete, busy }: SimulationModuleProps) {
           selected={selected}
           onPick={pick}
           fault={fault}
+          faultSurge={surge}
           showGraph={lesson >= 3}
         />
       }

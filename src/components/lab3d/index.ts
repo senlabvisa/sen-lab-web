@@ -36,6 +36,12 @@ export { Beaker, Erlenmeyer, TestTube, GraduatedCylinder, Burette, Drop } from '
 // Électricité
 export { Wire, Battery, Resistor, Rheostat, Bulb, Switch, Meter, BAND_COLORS } from './electric';
 
+// Rendu « planche illustrée » : courant lumineux, sol quadrillé, trait d'encre
+export { FlowWire, PaperGrid, InkOutline, type FlowWireProps, type InkOutlineProps } from './stylise';
+
+// Matière « tissu » et mode fantôme des organes
+export { versTissu, tissuDe, type TissuUniforms } from './tissu';
+
 // Tracé / maths
 export { Arrow3D, Axes2D, FunctionCurve, PolyLine, DataPoints, Marker, Bar } from './plot';
 

@@ -11,13 +11,49 @@
 
 import { useMemo } from 'react';
 import { CatmullRomCurve3, Vector3, type Vector3Tuple } from 'three';
+import { FlowWire, type FlowWireProps } from './stylise';
 import { Metal, Plastic } from './materials';
 
 // ──────────────────────────────────────────────────────────────────────
 // Fil conducteur (tube le long d'une polyligne)
 // ──────────────────────────────────────────────────────────────────────
 
-export function Wire({ points, color = '#1E293B', radius = 0.045 }: { points: Vector3Tuple[]; color?: string; radius?: number }) {
+/**
+ * Fil de connexion. Avec `current`, le fil devient un <FlowWire> : le courant y
+ * circule en bandes lumineuses dont la vitesse et l'éclat suivent l'intensité.
+ */
+export function Wire({
+  points,
+  color = '#1E293B',
+  radius = 0.045,
+  current,
+  maxCurrent,
+  flowColor,
+  direction,
+  mode,
+}: {
+  points: Vector3Tuple[];
+  color?: string;
+  radius?: number;
+} & Pick<FlowWireProps, 'current' | 'maxCurrent' | 'flowColor' | 'direction' | 'mode'>) {
+  if (current !== undefined) {
+    return (
+      <FlowWire
+        points={points}
+        color={color}
+        radius={radius}
+        current={current}
+        maxCurrent={maxCurrent}
+        flowColor={flowColor}
+        direction={direction}
+        mode={mode}
+      />
+    );
+  }
+  return <PlainWire points={points} color={color} radius={radius} />;
+}
+
+function PlainWire({ points, color, radius }: { points: Vector3Tuple[]; color: string; radius: number }) {
   const geom = useMemo(() => {
     const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)), false, 'catmullrom', 0.1);
     return [curve, Math.max(8, points.length * 6)] as const;

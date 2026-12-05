@@ -52,6 +52,7 @@ import {
   type Object3D,
   type Vector3Tuple,
 } from 'three';
+import { tissuDe, versTissu } from './tissu';
 import { Tag3D, type Tone } from './annotations';
 
 /**
@@ -284,6 +285,16 @@ function usePiecePreparee(src: string, points: readonly PointOrgane[]) {
     copie.scale.setScalar(facteur);
     copie.position.copy(centre.multiplyScalar(-facteur));
 
+    // Matière « tissu » : reflet satiné, vernis humide, grain organique
+    // procédural (voir lab3d/tissu.ts). Le facteur de normalisation règle la
+    // finesse du grain, identique d'un organe à l'autre.
+    copie.traverse((enfant) => {
+      if (!(enfant instanceof Mesh)) return;
+      enfant.material = Array.isArray(enfant.material)
+        ? enfant.material.map((m) => versTissu(m, facteur))
+        : versTissu(enfant.material, facteur);
+    });
+
     /**
      * La projection des repères a besoin d'un parent NEUTRE.
      *
@@ -397,7 +408,9 @@ function Piece({
       // la pièce elle-même reste en face avant.
       materiau.side = FrontSide;
       materiau.transparent = transparence;
-      materiau.opacity = transparence ? 0.42 : 1;
+      // Matière tissu : la transparence passe par le mode fantôme (Fresnel),
+      // animé dans useFrame ; l'opacité globale reste à 1.
+      materiau.opacity = transparence && !tissuDe(materiau) ? 0.42 : 1;
       // Sans cette ligne, une surface translucide masque quand même ce qui est
       // derrière elle : elle continue d'écrire dans le tampon de profondeur.
       materiau.depthWrite = !transparence;
@@ -406,10 +419,16 @@ function Piece({
   }, [piece, coupe, filDeFer, transparence, planCoupe]);
 
   // Glissement du plan : 0 = pièce entière, ~1,1 = coupe à mi-hauteur.
+  // Fondu du mode fantôme, au même rythme.
   useFrame((_, delta) => {
     const cible = coupe ? 0 : TAILLE_NORMEE;
     const pas = Math.min(1, delta * 3.2);
     planCoupe.constant += (cible - planCoupe.constant) * pas;
+    const fantome = transparence ? 1 : 0;
+    pourChaqueMateriau(piece, (materiau) => {
+      const t = tissuDe(materiau);
+      if (t) t.uFantome.value += (fantome - t.uFantome.value) * pas;
+    });
   });
 
   return (

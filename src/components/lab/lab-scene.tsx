@@ -12,6 +12,7 @@ import {
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import { ARButton, XR } from '@react-three/xr';
 import { ACESFilmicToneMapping } from 'three';
+import { InkOutline } from '@/components/lab3d/stylise';
 
 /**
  * <LabScene> — wrapper Canvas R3F générique partagé par les TPs Lab Premium.
@@ -35,6 +36,12 @@ import { ACESFilmicToneMapping } from 'three';
 
 export type LabSceneProps = {
   children: ReactNode;
+  /**
+   * Trait d'encre autour des objets et sur leurs arêtes (post-traitement) :
+   * la scène se lit comme une planche illustrée. Ajoute une passe de normales,
+   * donc à réserver aux TP où le schéma compte (électricité, mécanismes).
+   */
+  ink?: boolean;
   background?: string;
   cameraPosition?: [number, number, number];
   fov?: number;
@@ -125,6 +132,7 @@ export function LabScene({
   shadowMapSize,
   maxDpr,
   adaptive = true,
+  ink = false,
 }: LabSceneProps) {
   const [tier] = useState(detectTier);
 
@@ -224,7 +232,8 @@ export function LabScene({
       />
 
       {effectsOn && (
-        <EffectComposer multisampling={0}>
+        <EffectComposer multisampling={0} enableNormalPass={ink}>
+          {ink ? <InkOutline /> : <></>}
           <Bloom intensity={0.35} luminanceThreshold={0.9} luminanceSmoothing={0.4} mipmapBlur />
           <Vignette eskil={false} offset={0.15} darkness={0.4} />
         </EffectComposer>

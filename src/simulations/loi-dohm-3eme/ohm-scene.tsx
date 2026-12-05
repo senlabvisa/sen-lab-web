@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode, useMemo, useRef, useState } from 'react';
-import { Group, Mesh, type Vector3Tuple } from 'three';
+import { Mesh, type Vector3Tuple } from 'three';
 import type { ThreeEvent } from '@react-three/fiber';
 import {
   Animate,
@@ -17,6 +17,7 @@ import {
   LabBench,
   LabScene,
   LegendCard,
+  PaperGrid,
   Meter,
   ObservationCue,
   PolyLine,
@@ -42,8 +43,8 @@ import {
  *   générateur réglable (E) → rhéostat (fait varier I) → conducteur ohmique R
  *   → ampèremètre EN SÉRIE → retour au générateur ;
  *   le voltmètre est branché EN DÉRIVATION aux bornes du conducteur ohmique.
- * Des porteurs de charge circulent le long du fil, d'autant plus vite que I
- * est grande, et les deux aiguilles bougent comme de vraies aiguilles
+ * Le courant circule en bandes lumineuses dans la boucle (<Wire current>),
+ * d'autant plus vite et plus fort que I est grande, et les deux aiguilles bougent comme de vraies aiguilles
  * d'appareil analogique : ressort amorti `SPRING_PRESETS.needle` (elles
  * dépassent un peu la valeur, puis se stabilisent).
  *
@@ -117,6 +118,12 @@ export type OhmSceneProps = {
    * conducteur ohmique → court-circuit, le fusible de l'appareil fond.
    */
   fault?: boolean;
+  /**
+   * Pendant le court-circuit : vrai le temps de la décharge (le courant
+   * s'engouffre, comètes rouges), faux une fois le fusible fondu (plus rien ne
+   * passe, les fils s'éteignent).
+   */
+  faultSurge?: boolean;
   /** Caractéristique U = f(I) au premier plan (sinon atténuée). */
   showGraph?: boolean;
 };
@@ -183,17 +190,6 @@ const D2: Vector3Tuple[] = [[-0.1, -0.6, 0], [-0.1, -1.2, 0], [-1.1, -1.2, 0]];
 // Mauvais branchement : l'ampèremètre posé en dérivation, comme un voltmètre
 const SHUNT: Vector3Tuple[] = [[-1.1, 0.8, 0], [-0.35, 0.8, 0], [-0.35, -1.2, 0], [-1.1, -1.2, 0]];
 
-// Chemin suivi par les porteurs de charge (sens conventionnel : + → −)
-const LOOP: Vector3Tuple[] = [
-  [-4.6, 0.62, 0],
-  [-4.6, 1.5, 0],
-  [-1.1, 1.5, 0],
-  [-1.1, -1.9, 0],
-  [-4.6, -1.9, 0],
-  [-4.6, 0.62, 0],
-];
-
-const N_CHARGES = 12;
 
 /** Repères d'avancement affichés dans la scène (<StepNarration>). */
 const GUIDE = [
@@ -259,24 +255,10 @@ export default function OhmScene({
   selected = null,
   onPick,
   fault = false,
+  faultSurge = true,
   showGraph = true,
 }: OhmSceneProps) {
-  const charges = useRef<Group>(null);
   const live = useRef<Mesh>(null);
-
-  // Longueurs cumulées de la boucle (pour faire défiler les porteurs)
-  const path = useMemo(() => {
-    const segs: { a: Vector3Tuple; b: Vector3Tuple; len: number }[] = [];
-    let total = 0;
-    for (let k = 0; k < LOOP.length - 1; k++) {
-      const a = LOOP[k];
-      const b = LOOP[k + 1];
-      const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-      segs.push({ a, b, len });
-      total += len;
-    }
-    return { segs, total };
-  }, []);
 
   const ticks = useMemo(() => {
     const xs: number[] = [];
@@ -308,8 +290,16 @@ export default function OhmScene({
   const graphDimmed = focused || !showGraph;
 
   return (
-    <LabScene cameraPosition={chrome ? [0.4, 0.1, 10.8] : [0.5, 0.1, 12.6]} background="#F4EEE1" minDistance={6} maxDistance={18} groundY={GROUND_Y}>
+    <LabScene
+      cameraPosition={chrome ? [0.4, 0.1, 10.8] : [0.5, 0.1, 12.6]}
+      background="#F4EEE1"
+      minDistance={6}
+      maxDistance={18}
+      groundY={GROUND_Y}
+      ink
+    >
       <LabBench y={GROUND_Y} color="#E3D6BA" size={28} />
+      <PaperGrid y={GROUND_Y} center={[0, 0]} inner={5} outer={13} />
 
       {/* ─────────── Boucle principale : générateur, rhéostat, ampèremètre ───────────
           Atténuée quand la consigne parle du voltmètre : l'élève voit alors que
@@ -327,20 +317,21 @@ export default function OhmScene({
           <NeedleMeter position={[-2.4, -1.9, 0]} kind="A" value={i} max={I_CAL} />
         </Pickable>
 
-        <Wire points={S1} color={WIRE} radius={0.05} />
-        <Wire points={S2} color={WIRE} radius={0.05} />
-        <Wire points={S3} color={WIRE} radius={0.05} />
-        <Wire points={S4} color={WIRE} radius={0.05} />
-
-        {/* Porteurs de charge : vitesse proportionnelle à I */}
-        <group ref={charges}>
-          {Array.from({ length: N_CHARGES }).map((_, k) => (
-            <mesh key={k}>
-              <sphereGeometry args={[0.07, 12, 10]} />
-              <meshStandardMaterial color="#FBBF24" emissive="#F59E0B" emissiveIntensity={0.9} />
-            </mesh>
-          ))}
-        </group>
+        {/* Le courant se VOIT : des bandes lumineuses défilent dans la boucle,
+            du + vers le − (sens conventionnel), d'autant plus vite et plus fort
+            que I est grande. En court-circuit, des comètes rouges foncent. */}
+        {[S1, S2, S3, S4].map((seg, k) => (
+          <Wire
+            key={k}
+            points={seg}
+            color={WIRE}
+            radius={0.05}
+            current={fault ? (faultSurge ? 3 : 0) : i}
+            maxCurrent={0.6}
+            mode={fault ? 'comets' : 'stream'}
+            flowColor={fault ? '#E31B23' : '#FDEF42'}
+          />
+        ))}
       </DimGroup>
 
       {/* ─────────── Dérivation du voltmètre ───────────
@@ -370,7 +361,7 @@ export default function OhmScene({
           le fusible de l'appareil fond. On montre le fil fautif en rouge. */}
       {fault && (
         <>
-          <Wire points={SHUNT} color="#E31B23" radius={0.06} />
+          <Wire points={SHUNT} color="#7F0E13" radius={0.06} current={faultSurge ? 3 : 0} mode="comets" flowColor="#E31B23" />
           <FocusHalo position={[-0.35, -0.2, 0]} radius={1.1} color="#E31B23" label="Court-circuit : fusible fondu" />
           <Callout
             at={[-0.35, -1.2, 0]}
@@ -570,29 +561,7 @@ export default function OhmScene({
 
       <Animate
         fn={(state) => {
-          // 1) porteurs de charge : plus I est grande, plus ils défilent vite
-          const g = charges.current;
-          if (g) {
-            const speed = 0.25 + i * 4.5;
-            const base = (state.clock.elapsedTime * speed) % path.total;
-            for (let k = 0; k < g.children.length; k++) {
-              let rem = (base + (k / N_CHARGES) * path.total) % path.total;
-              for (const seg of path.segs) {
-                if (rem <= seg.len) {
-                  const t = rem / seg.len;
-                  g.children[k].position.set(
-                    seg.a[0] + (seg.b[0] - seg.a[0]) * t,
-                    seg.a[1] + (seg.b[1] - seg.a[1]) * t,
-                    0.09,
-                  );
-                  break;
-                }
-                rem -= seg.len;
-              }
-            }
-          }
-
-          // 2) point courant : léger battement (sa POSITION est pilotée par <SpringTo>)
+          // Point courant : léger battement (sa POSITION est pilotée par <SpringTo>)
           if (live.current) {
             live.current.scale.setScalar(1 + Math.sin(state.clock.elapsedTime * 3.2) * 0.18);
           }
