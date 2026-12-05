@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#1E40AF"/>
+  <defs><clipPath id="bord"><rect width="512" height="512" rx="96"/></clipPath></defs>
+  <g clip-path="url(#bord)">
+    <rect width="512" height="512" fill="#00853F"/>
+    <!-- bande tricolore du drapeau sénégalais (vert · jaune · rouge) -->
+    <rect y="487" width="512" height="5" fill="#ffffff"/>
+    <rect y="492" width="170.67" height="20" fill="#00853F"/>
+    <rect x="170.67" y="492" width="170.67" height="20" fill="#FDEF42"/>
+    <rect x="341.33" y="492" width="170.67" height="20" fill="#E31B23"/>
+  </g>
   <g fill="#ffffff">
     <circle cx="256" cy="192" r="48"/>
     <rect x="228" y="220" width="56" height="120" rx="10"/>

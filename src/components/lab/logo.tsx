@@ -18,7 +18,7 @@ export function LabLogo({
     <div className={cn('flex items-center gap-2', className)}>
       <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl bg-lab-gradient text-white shadow-lab-glow">
         <CubeIcon className="h-5 w-5" />
-        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-drapeau" />
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 border-t border-white/80 bg-drapeau" />
       </span>
       {showText ? (
         <span className={cn('font-display text-lg font-bold tracking-tight', text)}>
