@@ -112,12 +112,11 @@ export function ChimieOrganique1ere({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le <strong>butane</strong> des bouteilles de gaz, le <strong>pétrole</strong> et le gaz naturel sont
-              faits d&apos;<strong>hydrocarbures</strong> : des molécules de carbone (C) et d&apos;hydrogène (H).
+              Le <strong>butane</strong> des bouteilles de gaz est un <strong>hydrocarbure</strong> : une molécule de
+              carbone (C) et d&apos;hydrogène (H).
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> comparer un <strong>alcane</strong> (liaisons simples C–C) et un{' '}
-              <strong>alcène</strong> (une double liaison C=C) sur des molécules en 3D.
+              <strong>Objectif :</strong> comparer un <strong>alcane</strong> et un <strong>alcène</strong> en 3D.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -137,9 +136,6 @@ export function ChimieOrganique1ere({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, qu&apos;est-ce qui distingue un <strong>alcène</strong> d&apos;un alcane ?
-          </p>
           <QcmStep
             label="Mon hypothèse : un alcène se reconnaît à…"
             tone="violet"
@@ -168,8 +164,7 @@ export function ChimieOrganique1ere({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Bascule entre <strong>alcane</strong> et <strong>alcène</strong>, et observe les liaisons entre les
-            carbones (en gris). Tourne la molécule avec ta souris / ton doigt.
+            Bascule entre alcane et alcène et compare les liaisons entre carbones (en gris).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -270,8 +265,7 @@ export function ChimieOrganique1ere({ onComplete, busy }: SimulationModuleProps)
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Dans les deux cas, chaque atome de <strong>carbone forme 4 liaisons</strong>. La double liaison de
-            l&apos;alcène « consomme » deux de ces liaisons entre les mêmes carbones.
+            Chaque atome de <strong>carbone forme 4 liaisons</strong> ; une double liaison en compte deux.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -345,10 +339,8 @@ export function ChimieOrganique1ere({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Les <strong>alcanes</strong> (CₙH₂ₙ₊₂) n&apos;ont que des liaisons <strong>simples C–C</strong> :
-              méthane CH₄, butane C₄H₁₀ du gaz de cuisine. Les <strong>alcènes</strong> (CₙH₂ₙ) ont une{' '}
-              <strong>double liaison C=C</strong> : l&apos;éthylène C₂H₄ donne le polyéthylène (plastique). Le carbone
-              forme toujours <strong>4 liaisons</strong>.
+              Alcane (CₙH₂ₙ₊₂) : liaisons <strong>simples C–C</strong>. Alcène (CₙH₂ₙ) : une{' '}
+              <strong>double liaison C=C</strong>. Le carbone forme toujours <strong>4 liaisons</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

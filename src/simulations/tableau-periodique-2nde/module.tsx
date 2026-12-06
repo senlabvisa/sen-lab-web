@@ -104,12 +104,10 @@ export function TableauPeriodique2nde({ onComplete, busy }: SimulationModuleProp
           <div className="space-y-3 text-ink/80">
             <p>
               Le sel récolté à <strong>Joal-Fadiouth</strong> est du chlorure de sodium :{' '}
-              <strong>sodium (Na)</strong> + <strong>chlore (Cl)</strong>. Ce qui distingue ces atomes, c&apos;est leur{' '}
-              <strong>numéro atomique Z</strong> = le nombre de protons du noyau.
+              <strong>sodium (Na)</strong> + <strong>chlore (Cl)</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> comprendre la structure de l&apos;atome (Z protons, Z électrons) et comment le
-              tableau périodique range les éléments par Z croissant, en familles.
+              <strong>Objectif :</strong> explorer l&apos;atome et voir comment le tableau périodique range les éléments.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -129,9 +127,6 @@ export function TableauPeriodique2nde({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : d&apos;après toi, le numéro atomique Z compte… ?
-          </p>
           <QcmStep
             label="Mon hypothèse : Z est le nombre de…"
             tone="violet"
@@ -160,8 +155,7 @@ export function TableauPeriodique2nde({ onComplete, busy }: SimulationModuleProp
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un élément et observe son noyau ({cur.Z} protons) et ses électrons sur les couches K, L, M. Tourne la
-            scène avec ta souris / ton doigt.
+            Choisis un élément et observe son noyau ({cur.Z} protons) et ses électrons sur les couches K, L, M.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -202,8 +196,7 @@ export function TableauPeriodique2nde({ onComplete, busy }: SimulationModuleProp
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Les éléments sont rangés par Z croissant. Remarque : pour chaque atome neutre, le nombre d&apos;électrons est
-            égal à Z.
+            Rangement par Z croissant ; atome neutre : nombre d&apos;électrons = Z.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -306,12 +299,9 @@ export function TableauPeriodique2nde({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>Z = nombre de protons = nombre d&apos;électrons</strong> (atome neutre). Les électrons remplissent
-              les couches K (2 maxi), puis L (8 maxi), puis M. Le sel de Joal = NaCl : sodium (Z=11) + chlore (Z=17).
-            </p>
-            <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              Dans le tableau, une colonne = une <strong>famille</strong> (propriétés voisines) : He et les gaz nobles,
-              Cl et les halogènes, Na et les alcalins.
+              <strong>Z = nombre de protons = nombre d&apos;électrons</strong> (atome neutre), répartis sur K (2 maxi),
+              puis L (8 maxi), puis M. Une colonne du tableau = une <strong>famille</strong> : gaz nobles (He),
+              halogènes (Cl), alcalins (Na).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

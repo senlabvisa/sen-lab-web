@@ -228,14 +228,12 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Aux journées de dépistage à <strong>Dakar</strong>, une goutte de sang au bout du doigt suffit pour lire
-              la <strong>glycémie</strong>. Après un thiéboudiène bien garni de riz ou un bissap sucré, le glucose passe
-              dans le sang… et pourtant la glycémie revient toujours autour de <strong>1 g/L</strong>.
+              Après un thiéboudiène ou un bissap sucré, la <strong>glycémie</strong> monte… puis revient toujours
+              autour de <strong>1 g/L</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> faire manger, jeûner et courir un sujet, suivre sa glycémie en direct et
-              comprendre comment le <strong>pancréas</strong> la ramène vers 1 g/L. Puis observer ce qui change quand le
-              pancréas ne fabrique plus d&apos;insuline (diabète).
+              <strong>Objectif :</strong> comprendre comment le <strong>pancréas</strong> ramène la glycémie vers
+              1 g/L, puis observer le diabète.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -255,10 +253,7 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : une personne en bonne santé avale une grande assiette de thiéboudiène. Que fait sa
-            glycémie dans les heures qui suivent ?
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Une personne en bonne santé mange une grande assiette de thiéboudiène.</p>
           <QcmStep
             label="Mon hypothèse : après le repas, la glycémie…"
             tone="action"
@@ -287,9 +282,7 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            La courbe se trace toute seule. Fais manger, jeûner puis courir le sujet, et regarde le pancréas répondre.
-            Ensuite, bascule sur un pancréas <strong>diabétique</strong> et recommence. Tourne la scène avec ta souris /
-            ton doigt.
+            Fais manger, jeûner et courir le sujet, puis recommence avec un pancréas <strong>diabétique</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -338,12 +331,12 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
 
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-900 ring-1 ring-emerald-100">
             {diabete
-              ? 'Pancréas diabétique : les cellules β ne sécrètent plus d’insuline. Regarde si la glycémie arrive encore à redescendre sous 1,26 g/L.'
+              ? 'Plus d’insuline : la glycémie redescend-elle encore sous 1,26 g/L ?'
               : insuline > 0.15
-                ? 'La glycémie est trop haute : l’insuline part vers le foie et les muscles, qui stockent le glucose en glycogène.'
+                ? 'Glycémie haute : l’insuline fait stocker le glucose en glycogène (foie, muscles).'
                 : glucagon > 0.15
-                  ? 'La glycémie est trop basse : le glucagon part vers le foie, qui déstocke son glycogène et renvoie du glucose dans le sang.'
-                  : 'Glycémie dans la zone normale : les deux sécrétions sont au repos.'}
+                  ? 'Glycémie basse : le glucagon fait déstocker le glycogène du foie.'
+                  : 'Glycémie normale : les deux sécrétions sont au repos.'}
           </p>
 
           <div className="mt-4 flex items-center justify-end gap-2">
@@ -365,9 +358,7 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
             <CardTitle>Étape 3 — Tes relevés</CardTitle>
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Voici les glycémies extrêmes enregistrées pendant tes essais. Compare les deux pancréas.
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Compare les glycémies extrêmes des deux pancréas.</p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-emerald-50 text-xs uppercase tracking-wider text-emerald-700">
@@ -393,9 +384,7 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-100">
-            Repère médical : on parle de <strong>diabète</strong> lorsque la glycémie <strong>à jeun</strong> dépasse
-            <strong> 1,26 g/L</strong> lors de deux mesures. Au-delà de 1,8 g/L, le rein laisse passer du glucose dans
-            les urines — c&apos;est le sucre retrouvé au test de dépistage.
+            <strong>Diabète</strong> : glycémie <strong>à jeun</strong> ≥ <strong>1,26 g/L</strong> lors de deux mesures.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -470,15 +459,10 @@ export function Hormones1ere({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La glycémie est maintenue autour de <strong>1 g/L</strong> (normale 0,7 – 1,1 g/L) par le
-              <strong> pancréas</strong> : l&apos;<strong>insuline</strong> (cellules β) est
-              <strong> hypoglycémiante</strong> — elle fait stocker le glucose en glycogène dans le foie et les muscles ;
-              le <strong>glucagon</strong> (cellules α) est <strong>hyperglycémiant</strong> — il fait déstocker le foie.
-            </p>
-            <p>
-              Chaque écart déclenche la réponse qui l&apos;annule : c&apos;est un <strong>rétrocontrôle négatif</strong>.
-              Dans le <strong>diabète de type 1</strong>, plus d&apos;insuline : après le repas la glycémie monte et ne
-              redescend pas. Diagnostic : glycémie à jeun ≥ 1,26 g/L.
+              Le <strong>pancréas</strong> maintient la glycémie vers <strong>1 g/L</strong> par{' '}
+              <strong>rétrocontrôle négatif</strong> : l&apos;<strong>insuline</strong> la fait baisser, le{' '}
+              <strong>glucagon</strong> la fait monter. Sans insuline (<strong>diabète de type 1</strong>), la glycémie
+              reste élevée après le repas.
             </p>
             <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
               <strong>Ton score :</strong> {Math.min(21, gestes.size * 7)}/21 pour les gestes testés,{' '}

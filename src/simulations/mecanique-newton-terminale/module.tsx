@@ -127,8 +127,7 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
               elle décrit une courbe précise : une <strong>parabole</strong>.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> trouver l&apos;angle de lancer qui envoie la mangue le plus loin (la portée
-              maximale), avec g = 9,78 m/s² à Dakar.
+              <strong>Objectif :</strong> trouver l&apos;angle qui envoie la mangue le plus loin (g = 9,78 m/s²).
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -148,9 +147,6 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, quel angle de lancer donne la <strong>plus grande portée</strong> ?
-          </p>
           <QcmStep
             label="Mon hypothèse : la portée est maximale pour un angle de…"
             tone="amber"
@@ -179,9 +175,7 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais varier la vitesse et l&apos;angle. La mangue <strong>dessine sa trajectoire</strong> au fur et à
-            mesure : suis la légende « 1/4, 2/4… » pour savoir ce que tu regardes. Tourne la scène avec ta souris /
-            ton doigt.
+            Règle la vitesse et l&apos;angle, puis enregistre au moins 3 angles.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -219,8 +213,8 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
             </Button>
             <p className="mt-2 text-xs text-amber-900/80">
               {frottement
-                ? "L'air freine la mangue : compare dans la scène la portée mesurée et celle prévue par le modèle."
-                : 'Modèle du cours : seul le poids agit. Active le frottement pour voir ce que change l’air réel.'}
+                ? "L'air freine la mangue : compare la portée mesurée à celle du modèle."
+                : 'Modèle du cours : seul le poids agit.'}
             </p>
           </div>
           <div className="mt-4 flex items-center justify-between gap-2">
@@ -234,8 +228,7 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
           </div>
           {lastSaved && (
             <p className="mt-3 text-xs text-ink/55">
-              Ton dernier essai enregistré ({lastSaved.angle}° à {lastSaved.v0} m/s) reste affiché en{' '}
-              <strong>trace grise</strong> dans la scène : change d&apos;angle et compare les deux courbes.
+              <strong>Trace grise</strong> : ton dernier essai ({lastSaved.angle}° à {lastSaved.v0} m/s).
             </p>
           )}
         </Card>
@@ -248,7 +241,7 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici les portées que tu as enregistrées (à v₀ = {v0} m/s). Repère l&apos;angle qui va le plus loin.
+            Repère l&apos;angle qui va le plus loin (v₀ = {v0} m/s).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -348,8 +341,8 @@ export function MecaniqueNewtonTerminale({ onComplete, busy }: SimulationModuleP
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La trajectoire est une <strong>parabole</strong>. À vitesse fixée, la portée est maximale pour
-              <strong> α = 45°</strong> (car sin 2α = 1). Augmenter v₀ augmente la portée (elle varie en v₀²).
+              Sans frottement, la trajectoire est une <strong>parabole</strong>. À v₀ fixée, la portée est maximale
+              pour <strong>α = 45°</strong> et elle augmente avec v₀ (en v₀²).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

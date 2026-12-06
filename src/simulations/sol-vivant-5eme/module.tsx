@@ -179,14 +179,11 @@ export function SolVivant5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans le <strong>bassin arachidier</strong>, on parle du sol <strong>dior</strong> (sableux) et du sol{' '}
-              <strong>deck</strong> (argileux, dans les bas-fonds du Sine-Saloum). Sous tes pieds, ce n&apos;est pas de la
-              terre morte : des vers, des champignons et des bactéries y travaillent jour et nuit.
+              Dans le <strong>bassin arachidier</strong>, on cultive le sol <strong>dior</strong> (sableux) et le sol{' '}
+              <strong>deck</strong> (argileux). Sous tes pieds, le sol est vivant.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> reconnaître les <strong>4 horizons</strong> d&apos;une coupe de sol, comprendre
-              comment la litière devient de l&apos;<strong>humus</strong>, et mesurer combien d&apos;eau chaque sol{' '}
-              <strong>retient</strong> après la pluie.
+              <strong>Objectif :</strong> reconnaître les 4 horizons du sol et mesurer l&apos;eau que chaque sol retient.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -207,9 +204,7 @@ export function SolVivant5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Un paysan de Kaolack cultive un sol <strong>dior</strong> très sableux : l&apos;eau de pluie s&apos;enfonce
-            aussitôt et l&apos;arachide souffre. Selon toi, que doit-il faire pour que son sol{' '}
-            <strong>garde mieux l&apos;eau</strong> ?
+            À Kaolack, l&apos;eau de pluie traverse vite le sol <strong>dior</strong> et l&apos;arachide a soif.
           </p>
           <QcmStep
             label="Pour augmenter la réserve en eau d'un sol dior, il faut…"
@@ -240,9 +235,7 @@ export function SolVivant5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici une coupe de sol sous une jachère. Tourne-la avec ta souris / ton doigt. Regarde les feuilles mortes :
-            elles <strong>descendent, rétrécissent et noircissent</strong> — elles deviennent de l&apos;humus.{' '}
-            <strong>Clique sur les 4 horizons</strong> pour les identifier.
+            Clique sur les <strong>4 horizons</strong> et regarde les feuilles mortes devenir de l&apos;humus.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -289,9 +282,7 @@ export function SolVivant5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Tu verses <strong>100 mL d&apos;eau</strong> sur chaque colonne de sol. L&apos;eau qui traverse est recueillie
-            dans l&apos;éprouvette graduée. <strong>Eau retenue = 100 mL − eau recueillie.</strong> Teste au moins deux
-            sols et enregistre tes mesures.
+            Teste au moins deux sols (100 mL versés) : <strong>eau retenue = 100 mL − eau recueillie</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -417,14 +408,9 @@ export function SolVivant5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              De haut en bas : <strong>litière</strong> → <strong>humus</strong> → <strong>horizon minéral</strong> →{' '}
-              <strong>roche mère</strong> (souvent la latérite). Les <strong>décomposeurs</strong> font passer la litière
-              à l&apos;humus : le sol est bien un <strong>milieu vivant</strong>.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
-              Test de l&apos;eau (100 mL versés) : dior <strong>22 mL</strong> retenus · deck <strong>48 mL</strong> ·
-              dior + matière organique <strong>40 mL</strong> tout en restant perméable. C&apos;est l&apos;humus qui donne
-              au sol sa réserve en eau et sa fertilité — d&apos;où la jachère et la fumure dans le bassin arachidier.
+              <strong>Litière</strong> → <strong>humus</strong> → <strong>horizon minéral</strong> →{' '}
+              <strong>roche mère</strong> : les <strong>décomposeurs</strong> fabriquent l&apos;humus. La matière
+              organique (jachère, fumier) aide le sol dior à garder l&apos;eau.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

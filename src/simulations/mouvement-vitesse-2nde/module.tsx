@@ -118,13 +118,11 @@ export function MouvementVitesse2nde({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans un <strong>car Ndiaga Ndiaye</strong> entre Dakar et Diamniadio, les baobabs semblent défiler. Pour un
-              passant au bord de la route, c&apos;est le car qui avance. Décrire un mouvement, c&apos;est d&apos;abord
-              choisir <strong>par rapport à quoi</strong> on l&apos;observe : le <strong>référentiel</strong>.
+              Dans un <strong>car Ndiaga Ndiaye</strong>, les baobabs semblent défiler. Pour un passant, c&apos;est le car
+              qui avance.
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> piloter un mobile (piste droite ou ronde), suivre son <strong>vecteur vitesse</strong>
-              {' '}et comprendre comment le mouvement dépend du référentiel.
+              <strong>Objectif :</strong> suivre le vecteur vitesse d&apos;un mobile et voir le rôle du référentiel.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -144,9 +142,6 @@ export function MouvementVitesse2nde({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : pour décrire correctement un mouvement, de quoi a-t-on besoin <strong>en premier</strong> ?
-          </p>
           <QcmStep
             label="Pour décrire un mouvement, il faut d'abord choisir…"
             tone="science"
@@ -175,8 +170,7 @@ export function MouvementVitesse2nde({ onComplete, busy }: SimulationModuleProps
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Change la <strong>trajectoire</strong> et le <strong>référentiel</strong>. Regarde le vecteur vitesse rouge
-            (v⃗) : où pointe-t-il, et que devient sa direction ? Tourne la scène avec ta souris / ton doigt.
+            Change la trajectoire et le référentiel, et suis la flèche rouge v⃗.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
@@ -221,10 +215,10 @@ export function MouvementVitesse2nde({ onComplete, busy }: SimulationModuleProps
 
           <div className="mt-3 rounded-xl bg-blue-50 p-3 text-xs text-blue-900 ring-1 ring-blue-100">
             {frame === 'passager'
-              ? "Référentiel du passager : assis dans le car, tu ne bouges pas par rapport à lui → vitesse relative nulle (v⃗ = 0⃗)."
+              ? 'Réf. passager : le car ne bouge pas par rapport à toi (v⃗ = 0⃗).'
               : path === 'circulaire'
-                ? "Référentiel sol, piste circulaire : la valeur de la vitesse reste " + relSpeed + " km/h, mais la direction de v⃗ tourne sans cesse."
-                : "Référentiel sol, piste droite : v⃗ garde une direction fixe (mouvement rectiligne uniforme)."}
+                ? 'Réf. sol, piste ronde : v = ' + relSpeed + ' km/h constante, mais v⃗ tourne sans cesse.'
+                : 'Réf. sol, piste droite : v⃗ garde une direction fixe.'}
           </div>
 
           <div className="mt-4 flex items-center justify-between gap-2">
@@ -244,18 +238,15 @@ export function MouvementVitesse2nde({ onComplete, busy }: SimulationModuleProps
             <CardTitle>Étape 3 — Ce que tu as observé</CardTitle>
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">Récapitule avant de conclure :</p>
           <div className="space-y-2 text-sm">
             <Obs ok title="Le référentiel change la description">
-              Le même car est « en mouvement » pour le passant (réf. sol) mais « immobile » pour le passager : c&apos;est la
-              relativité du mouvement.
+              Le car bouge pour le passant, mais est immobile pour le passager.
             </Obs>
             <Obs ok title="Le vecteur vitesse est tangent">
-              Quelle que soit la piste, v⃗ est toujours tangent à la trajectoire et pointe dans le sens du déplacement.
+              v⃗ est tangent à la trajectoire, dans le sens du déplacement.
             </Obs>
             <Obs ok title="Rectiligne vs circulaire">
-              Rectiligne uniforme : direction de v⃗ fixe. Circulaire uniforme : valeur constante mais direction qui change
-              sans cesse → le vecteur vitesse varie.
+              Rectiligne : direction de v⃗ fixe. Circulaire : direction qui change sans cesse.
             </Obs>
           </div>
           <div className="mt-5 flex justify-end gap-2">
@@ -330,10 +321,9 @@ export function MouvementVitesse2nde({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un mouvement se décrit toujours <strong>par rapport à un référentiel</strong> (relativité du mouvement). Le
-              <strong> vecteur vitesse</strong> est <strong>tangent à la trajectoire</strong>, orienté dans le sens du
-              déplacement. Rectiligne uniforme : direction constante. Circulaire uniforme : valeur constante mais
-              <strong> direction qui change sans cesse</strong>.
+              Un mouvement se décrit <strong>par rapport à un référentiel</strong>. Le vecteur vitesse est{' '}
+              <strong>tangent à la trajectoire</strong> ; en circulaire uniforme, sa{' '}
+              <strong>direction change sans cesse</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

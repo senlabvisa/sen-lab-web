@@ -199,15 +199,12 @@ export function ReproductionAnimale4eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À Richard-Toll, un pêcheur remonte un <strong>tilapia</strong> du fleuve. Sur la{' '}
-              <strong>Langue de Barbarie</strong>, une tortue verte creuse le sable pour pondre. À Kaolack, une brebis{' '}
-              <strong>Ladoum</strong> met bas un agneau avant la Tabaski. Trois animaux, un même point de départ.
+              Un <strong>tilapia</strong> à Richard-Toll, une tortue verte sur la <strong>Langue de Barbarie</strong>,
+              une brebis <strong>Ladoum</strong> à Kaolack : trois animaux, un même point de départ.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> reconnaître les deux <strong>gamètes</strong>, distinguer la fécondation{' '}
-              <strong>externe</strong> de la fécondation <strong>interne</strong>, différencier un animal{' '}
-              <strong>ovipare</strong> d&apos;un animal <strong>vivipare</strong>, et expliquer pourquoi certains
-              animaux font mille descendants et d&apos;autres un seul.
+              <strong>Objectif :</strong> comparer fécondation <strong>externe</strong> ou <strong>interne</strong>,
+              animal <strong>ovipare</strong> ou <strong>vivipare</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -227,11 +224,7 @@ export function ReproductionAnimale4eme({ onComplete, busy }: SimulationModulePr
             </CardTitle>
             <Badge tone="action">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            La tortue verte pond ses œufs dans le sable de la plage, comme un poisson pond ses ovules dans l&apos;eau.
-            Avant d&apos;observer : selon toi, <strong>où le spermatozoïde rencontre-t-il l&apos;ovule</strong> chez la
-            tortue ?
-          </p>
+          <p className="mb-3 text-sm text-ink/70">La tortue verte pond ses œufs dans le sable de la plage.</p>
           <QcmStep
             label="Mon hypothèse : chez la tortue verte, la fécondation a lieu…"
             tone="action"
@@ -260,10 +253,7 @@ export function ReproductionAnimale4eme({ onComplete, busy }: SimulationModulePr
             </CardTitle>
             <Badge tone="action">2/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Choisis un animal, puis avance étape par étape. Change d&apos;animal à chaque étape pour comparer. Tourne la
-            scène avec ta souris / ton doigt.
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Choisis un animal, avance étape par étape, puis compare les trois.</p>
 
           <div className="mb-3 flex flex-wrap gap-2">
             {ORDRE.map((sp) => (
@@ -335,10 +325,7 @@ export function ReproductionAnimale4eme({ onComplete, busy }: SimulationModulePr
             <CardTitle>Étape 3 — Ton tableau comparatif</CardTitle>
             <Badge tone="action">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Compare tes trois observations. Lis la dernière ligne de bas en haut : plus les jeunes sont protégés, moins
-            il en faut.
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Compare les trois animaux ligne par ligne.</p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-emerald-50 text-xs uppercase tracking-wider text-emerald-700">
@@ -384,11 +371,11 @@ export function ReproductionAnimale4eme({ onComplete, busy }: SimulationModulePr
             <Regle titre="Gamètes" texte="Spermatozoïde (petit, mobile) + ovule (gros, immobile) → une cellule-œuf." />
             <Regle
               titre="Fécondation"
-              texte="Externe = dans le milieu (eau). Interne = dans le corps de la femelle. Rien à voir avec la ponte."
+              texte="Externe = dans l'eau. Interne = dans le corps de la femelle."
             />
             <Regle
               titre="Développement"
-              texte="Ovipare = l'embryon grandit dans un œuf, sur ses réserves. Vivipare = dans l'utérus, nourri par le placenta."
+              texte="Ovipare = l'embryon grandit dans un œuf. Vivipare = dans l'utérus (placenta)."
             />
           </div>
 
@@ -464,22 +451,16 @@ export function ReproductionAnimale4eme({ onComplete, busy }: SimulationModulePr
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              La reproduction sexuée, c&apos;est toujours la même chose : un <strong>spermatozoïde</strong> (gamète mâle,
-              petit et mobile) féconde un <strong>ovule</strong> (gamète femelle, gros et immobile). Les deux noyaux
-              fusionnent et donnent une <strong>cellule-œuf</strong>, première cellule du nouvel individu.
-            </p>
-            <p>
-              Ce qui change, c&apos;est <strong>où</strong>. Fécondation <strong>externe</strong> dans l&apos;eau du
-              fleuve chez le tilapia ; fécondation <strong>interne</strong>, dans le corps de la femelle, chez la tortue
-              verte et le mouton Ladoum. Ensuite : <strong>ovipare</strong> (l&apos;embryon grandit dans un œuf, sur son
-              vitellus) pour le tilapia et la tortue ; <strong>vivipare</strong> (l&apos;embryon grandit dans
-              l&apos;utérus, nourri par le placenta) pour le mouton.
-            </p>
-            <p>
-              Enfin : <strong>1 000 ovules</strong> chez le tilapia, <strong>110 œufs</strong> chez la tortue,{' '}
-              <strong>1 agneau</strong> chez la brebis. Moins les jeunes sont protégés, plus les parents en produisent.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Spermatozoïde</strong> + <strong>ovule</strong> → <strong>cellule-œuf</strong>.
+              </li>
+              <li>
+                Fécondation <strong>externe</strong> (tilapia) ou <strong>interne</strong> (tortue, mouton) ;{' '}
+                <strong>ovipare</strong> (tilapia, tortue) ou <strong>vivipare</strong> (mouton).
+              </li>
+              <li>Moins les jeunes sont protégés, plus les parents en produisent.</li>
+            </ul>
             <p className="text-sm text-ink/60">
               Score : étapes observées ({ptsStages}/20) + animaux comparés ({ptsSpecies}/15) + hypothèse ({ptsHypo}/10) +
               QCM ({ptsQcm}/55).

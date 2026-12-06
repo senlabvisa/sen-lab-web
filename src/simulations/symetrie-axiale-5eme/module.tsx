@@ -176,15 +176,12 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Sur un <strong>pagne wax</strong> ou une bande de <strong>bogolan</strong>, le motif se répète en
-              miroir de part et d&apos;autre d&apos;une ligne. On retrouve la même idée dans le décor géométrique des
-              mosquées et dans le <strong>tressage des nattes</strong>.
+              Sur un <strong>pagne wax</strong> ou un <strong>bogolan</strong>, le motif se répète en miroir de part et
+              d&apos;autre d&apos;une ligne.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> construire le symétrique d&apos;un point M par rapport à une droite (d) —
-              on trace la <strong>perpendiculaire à (d) passant par M</strong>, puis on <strong>reporte la même
-              distance</strong> de l&apos;autre côté. Tu vérifieras ensuite en <strong>pliant</strong> la figure sur
-              son image.
+              <strong>Objectif :</strong> construire le symétrique d&apos;un point par rapport à une droite, puis vérifier
+              par pliage.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -205,8 +202,7 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            M′ est le symétrique de M par rapport à la droite (d). Avant de manipuler : selon toi, comment la droite
-            (d) est-elle placée par rapport au segment [MM′] ?
+            M′ est le symétrique de M par rapport à la droite (d).
           </p>
           <QcmStep
             label="Mon hypothèse : par rapport au segment [MM′], la droite (d) est…"
@@ -236,11 +232,8 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Incline l&apos;axe <span className="font-semibold text-red-600">(d)</span> : le motif{' '}
-            <span className="font-semibold text-violet-700">ABC</span> et son image{' '}
-            <span className="font-semibold text-emerald-700">A′B′C′</span> se déplacent. Suis les traits de
-            construction en pointillé : perpendiculaire à (d), pied H, et les deux marques d&apos;<strong>égale
-            distance</strong> MH = HM′.
+            Incline l&apos;axe <span className="font-semibold text-red-600">(d)</span>, compare MH et HM′, puis plie
+            la figure.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -286,10 +279,6 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
             <Stat label="distance M→(d)" value={`${geo.dM.toFixed(2)}`} />
             <Stat label="distance M′→(d)" value={`${geo.dMp.toFixed(2)}`} />
           </div>
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-100">
-            <strong>Plie</strong> la figure le long de (d) : elle vient se poser <strong>exactement</strong> sur son
-            image. C&apos;est la preuve que la construction est juste.
-          </p>
           <div className="mt-4 flex items-center justify-between gap-2">
             <span className="text-xs text-ink/50">
               <Ruler className="mr-1 inline h-3.5 w-3.5" />
@@ -312,7 +301,7 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare le motif ABC et son image A′B′C′ pour l&apos;axe incliné de {angle}°.
+            Compare ABC et son image A′B′C′ (axe à {angle}°).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -353,12 +342,6 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Les <strong>longueurs</strong>, les <strong>angles</strong> et l&apos;<strong>aire</strong> sont
-            identiques : la figure image est <strong>superposable</strong> à la figure de départ (tu l&apos;as vu en
-            pliant). Mais le <strong>sens de parcours est inversé</strong> — c&apos;est la grande différence avec la
-            symétrie centrale, qui, elle, conserve le sens.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Reprendre l&apos;axe
@@ -432,20 +415,10 @@ export function SymetrieAxiale5eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le symétrique M′ de M s&apos;obtient en traçant la <strong>perpendiculaire à (d) passant par M</strong>,
-              puis en reportant la même distance de l&apos;autre côté : la droite (d) est donc la{' '}
-              <strong>médiatrice de [MM′]</strong>. La symétrie axiale <strong>conserve</strong> longueurs, angles et
-              aires, mais <strong>inverse le sens</strong> de la figure. Tout point de l&apos;axe est son propre
-              symétrique. C&apos;est exactement ce qui fait la beauté des motifs wax et du bogolan.
+              (d) est la <strong>médiatrice de [MM′]</strong> : perpendiculaire passant par M, même distance de
+              l&apos;autre côté. La symétrie <strong>conserve</strong> longueurs, angles et aires mais{' '}
+              <strong>inverse le sens</strong> ; un point de l&apos;axe est son propre symétrique.
             </p>
-            <ul className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-violet-100">
-              <li>Exploration (inclinaisons testées) : {Math.min(20, anglesTried.size * 5)}/20</li>
-              <li>Vérification par pliage : {foldUsed ? 10 : 0}/10</li>
-              <li>Hypothèse de départ : {hypo === 'mediatrice' ? 10 : 0}/10</li>
-              <li>
-                QCM : {(qConstruit === 'perp' ? 20 : 0) + (qConserve === 'tout' ? 20 : 0) + (qAxe === 'luimeme' ? 20 : 0)}/60
-              </li>
-            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

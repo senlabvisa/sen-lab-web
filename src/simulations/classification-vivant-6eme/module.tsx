@@ -140,12 +140,12 @@ export function ClassificationVivant6eme({ onComplete, busy }: SimulationModuleP
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un garde du <strong>Parc National du Niokolo-Koba</strong> (Tambacounda) a rapporté au laboratoire{' '}
-              <strong>quatre indices</strong> trouvés sur le terrain : des poils, une plume, un morceau de peau et une nageoire.
+              Un garde du <strong>Niokolo-Koba</strong> rapporte <strong>quatre indices</strong> : des poils, une plume,
+              un morceau de peau et une nageoire.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> observer chaque indice à la loupe binoculaire, repérer l&apos;<strong>attribut</strong> (ce que
-              l&apos;animal possède) et en déduire son <strong>groupe</strong>.
+              <strong>Objectif :</strong> observer chaque indice à la loupe et en déduire le <strong>groupe</strong> de
+              l&apos;animal.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -166,8 +166,7 @@ export function ClassificationVivant6eme({ onComplete, busy }: SimulationModuleP
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le lion, le crocodile et le calao vivent tous les trois au Niokolo-Koba. Pourtant on ne les range pas dans le même groupe.
-            Selon toi, sur quoi les scientifiques s&apos;appuient-ils pour les classer ?
+            Le lion, le crocodile et le calao vivent au même endroit, mais pas dans le même groupe.
           </p>
           <QcmStep
             label="Mon hypothèse : pour classer un être vivant, on regarde…"
@@ -197,8 +196,7 @@ export function ClassificationVivant6eme({ onComplete, busy }: SimulationModuleP
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pose une boîte sur la platine, puis <strong>augmente le grossissement</strong> pour voir le détail. Tourne la scène avec ta
-            souris ou ton doigt. <strong>Observe les 4 indices.</strong>
+            Choisis une boîte, puis <strong>augmente le grossissement</strong> : observe les 4 indices.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -358,8 +356,8 @@ export function ClassificationVivant6eme({ onComplete, busy }: SimulationModuleP
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Tu as bien classé <strong>{correctCount}/4</strong> indices. On classe les êtres vivants d&apos;après ce qu&apos;ils{' '}
-              <strong>possèdent</strong> (leurs attributs), pas d&apos;après l&apos;endroit où ils vivent.
+              Tu as bien classé <strong>{correctCount}/4</strong> indices. On classe un être vivant d&apos;après ce qu&apos;il{' '}
+              <strong>possède</strong>, pas d&apos;après l&apos;endroit où il vit.
             </p>
             <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
               <table className="w-full text-sm">
@@ -385,8 +383,7 @@ export function ClassificationVivant6eme({ onComplete, busy }: SimulationModuleP
               </table>
             </div>
             <p className="text-sm">
-              Ces quatre animaux possèdent tous un squelette avec des <strong>vertèbres</strong> : ils sont tous des{' '}
-              <strong>vertébrés</strong>. Un groupe peut donc en contenir d&apos;autres : ce sont les <strong>groupes emboîtés</strong>.
+              Tous ont des <strong>vertèbres</strong> : ce sont des <strong>vertébrés</strong> (groupes emboîtés).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

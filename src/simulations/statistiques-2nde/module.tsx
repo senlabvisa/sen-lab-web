@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight, BarChart3, CheckCircle2, Coins, Gauge, Sigma, Target } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Coins, Gauge, Sigma, Target } from 'lucide-react';
 import type { SimulationModuleProps } from '@senlabvisa/shared-types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -146,9 +146,7 @@ export function Statistiques2nde({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si le patron gagne énormément, quel indicateur va le plus <strong>augmenter</strong> ?
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Le patron gagne énormément plus que ses tailleurs.</p>
           <QcmStep
             label="Mon hypothèse : la valeur très grande fait surtout grimper…"
             tone="violet"
@@ -177,10 +175,9 @@ export function Statistiques2nde({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            La barre <span className="font-semibold text-amber-600">orange</span> est le revenu du patron. Fais-le varier
-            et regarde le repère <span className="font-semibold text-red-600">rouge</span> (moyenne) et le repère{' '}
-            <span className="font-semibold text-emerald-600">vert</span> (médiane). Tourne la scène avec ta souris ou ton
-            doigt.
+            Fais varier le revenu du patron (<span className="font-semibold text-amber-600">orange</span>) :{' '}
+            <span className="font-semibold text-red-600">rouge</span> = moyenne,{' '}
+            <span className="font-semibold text-emerald-600">vert</span> = médiane.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -226,10 +223,7 @@ export function Statistiques2nde({ onComplete, busy }: SimulationModuleProps) {
             <CardTitle>Étape 3 — Tes mesures</CardTitle>
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Pour chaque revenu du patron que tu as noté, compare la moyenne et la médiane. Repère qui bouge… et qui
-            reste presque fixe.
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Repère quelle colonne bouge et laquelle reste presque fixe.</p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-violet-50 text-xs uppercase tracking-wider text-violet-700">
@@ -255,10 +249,6 @@ export function Statistiques2nde({ onComplete, busy }: SimulationModuleProps) {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-violet-50 p-3 text-xs text-violet-900 ring-1 ring-violet-100">
-            La colonne rouge (moyenne) varie beaucoup, la colonne verte (médiane) reste quasi constante : la médiane est{' '}
-            <strong>robuste</strong> aux valeurs extrêmes.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Retester
@@ -331,14 +321,10 @@ export function Statistiques2nde({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La <strong>moyenne</strong> (somme ÷ effectif) est <strong>sensible</strong> aux valeurs extrêmes ; la{' '}
-              <strong>médiane</strong> (valeur du milieu) les <strong>résiste</strong>. L&apos;<strong>étendue</strong> =
-              max − min mesure la dispersion. Pour des revenus très inégaux, la médiane décrit mieux le salaire typique.
+              La <strong>moyenne</strong> est <strong>sensible</strong> aux valeurs extrêmes ; la{' '}
+              <strong>médiane</strong> (valeur du milieu) leur <strong>résiste</strong>. L&apos;<strong>étendue</strong>{' '}
+              = max − min.
             </p>
-            <div className="flex items-center gap-2 text-xs text-ink/60">
-              <BarChart3 className="h-4 w-4 text-violet-700" /> Score = exploration (jusqu&apos;à 30) + QCM (jusqu&apos;à
-              70).
-            </div>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

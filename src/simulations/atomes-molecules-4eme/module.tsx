@@ -121,8 +121,7 @@ export function AtomesMolecules4eme({ onComplete, busy }: SimulationModuleProps)
               <strong>atomes</strong>. Quand des atomes se lient, ils forment une <strong>molécule</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> observer des molécules en 3D (H₂O, O₂, CO₂, CH₄, H₂), reconnaître les
-              atomes à leur couleur CPK et compter leur composition.
+              <strong>Objectif :</strong> observer des molécules en 3D et compter leurs atomes.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -143,7 +142,7 @@ export function AtomesMolecules4eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant d’observer : selon toi, de quoi est faite une goutte d’eau, tout au fond&nbsp;?
+            De quoi est faite une goutte d’eau, tout au fond&nbsp;?
           </p>
           <QcmStep
             label="Mon hypothèse : la matière est faite de…"
@@ -173,9 +172,7 @@ export function AtomesMolecules4eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis une molécule : elle tourne en modèle boules-bâtonnets. Commence par l’<strong>atome seul</strong>{' '}
-            (une boule), puis compare avec une <strong>molécule</strong> (atomes liés). Tourne la scène avec ta souris
-            / ton doigt.
+            Choisis l’<strong>atome seul</strong>, puis compare avec des <strong>molécules</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -210,7 +207,7 @@ export function AtomesMolecules4eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici la composition de chaque molécule observée. Repère bien le nombre d’atomes de chaque élément.
+            Repère le nombre d’atomes de chaque élément.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -302,9 +299,8 @@ export function AtomesMolecules4eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un <strong>atome</strong> est la plus petite partie d’un élément (H, O, C…). Une <strong>molécule</strong>{' '}
-              est un assemblage d’atomes liés : <strong>H₂O = 2 H + 1 O</strong>, <strong>CO₂ = 1 C + 2 O</strong>,{' '}
-              <strong>O₂ = 2 O</strong>. Couleurs CPK : O rouge, H blanc, C noir, N bleu.
+              Une <strong>molécule</strong> est un assemblage d’<strong>atomes</strong> liés. <strong>H₂O = 2 H + 1 O</strong>,{' '}
+              <strong>CO₂ = 1 C + 2 O</strong>, <strong>O₂ = 2 O</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

@@ -104,13 +104,12 @@ export function Vecteurs2nde({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un <strong>vecteur</strong> décrit un déplacement : une direction et une longueur. Une pirogue rame vers
-              le large (vecteur <span className="font-semibold text-blue-700">u⃗</span>), puis le courant la pousse de
-              côté (vecteur <span className="font-semibold text-emerald-700">v⃗</span>).
+              Une pirogue rame vers le large (vecteur <span className="font-semibold text-blue-700">u⃗</span>), puis le
+              courant la pousse de côté (vecteur <span className="font-semibold text-emerald-700">v⃗</span>).
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> construire la <strong>somme u⃗ + v⃗</strong> en mettant les vecteurs bout à
-              bout, et lire ses coordonnées. C&apos;est la <strong>relation de Chasles</strong>.
+              <strong>Objectif :</strong> construire la <strong>somme u⃗ + v⃗</strong> bout à bout et lire ses
+              coordonnées.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -130,9 +129,6 @@ export function Vecteurs2nde({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : la pirogue subit deux déplacements u⃗ puis v⃗. Selon toi, le déplacement total est…
-          </p>
           <QcmStep
             label="Mon hypothèse : le déplacement total de la pirogue est…"
             tone="violet"
@@ -161,10 +157,9 @@ export function Vecteurs2nde({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Change les coordonnées de <span className="font-semibold text-blue-700">u⃗</span> et de{' '}
-            <span className="font-semibold text-emerald-700">v⃗</span>. Le vecteur{' '}
-            <span className="font-semibold text-violet-700">u⃗ + v⃗</span> (violet) se construit bout à bout. Tourne la
-            scène avec ta souris / ton doigt.
+            Change les coordonnées de <span className="font-semibold text-blue-700">u⃗</span> et{' '}
+            <span className="font-semibold text-emerald-700">v⃗</span>, et regarde{' '}
+            <span className="font-semibold text-violet-700">u⃗ + v⃗</span>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -207,9 +202,6 @@ export function Vecteurs2nde({ onComplete, busy }: SimulationModuleProps) {
             <CardTitle>Étape 3 — Observe la somme</CardTitle>
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Pour ton réglage actuel, regarde comment les coordonnées s&apos;additionnent, composante par composante.
-          </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-violet-50 text-xs uppercase tracking-wider text-violet-700">
@@ -239,9 +231,8 @@ export function Vecteurs2nde({ onComplete, busy }: SimulationModuleProps) {
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            On lit bien : <strong>u⃗ + v⃗ = (ux + vx ; uy + vy)</strong> = ({u.x.toFixed(1)} + {v.x.toFixed(1)} ;{' '}
-            {u.y.toFixed(1)} + {v.y.toFixed(1)}) = <strong>({sum.x.toFixed(1)} ; {sum.y.toFixed(1)})</strong>. C&apos;est
-            la relation de Chasles : <strong>AB⃗ + BC⃗ = AC⃗</strong>.
+            <strong>u⃗ + v⃗ = (ux + vx ; uy + vy)</strong> = ({u.x.toFixed(1)} + {v.x.toFixed(1)} ;{' '}
+            {u.y.toFixed(1)} + {v.y.toFixed(1)}) = <strong>({sum.x.toFixed(1)} ; {sum.y.toFixed(1)})</strong>
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -315,9 +306,9 @@ export function Vecteurs2nde({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour additionner deux vecteurs, on les met <strong>bout à bout</strong> (règle du parallélogramme) et les
-              coordonnées s&apos;ajoutent : <strong>u⃗ + v⃗ = (ux + vx ; uy + vy)</strong>. C&apos;est la relation de
-              Chasles <strong>AB⃗ + BC⃗ = AC⃗</strong> : la pirogue arrive là où mènent les deux déplacements combinés.
+              Pour additionner deux vecteurs, on les met <strong>bout à bout</strong> et on ajoute les coordonnées :{' '}
+              <strong>u⃗ + v⃗ = (ux + vx ; uy + vy)</strong>. C&apos;est la relation de Chasles{' '}
+              <strong>AB⃗ + BC⃗ = AC⃗</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

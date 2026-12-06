@@ -92,12 +92,10 @@ export function CelluleAnimaleVegetale2nde({ onComplete, busy }: SimulationModul
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au microscope, tu observes une pelure de <strong>feuille de baobab</strong> et des cellules de la <strong>joue</strong>. Les deux
-              sont des cellules… mais elles ne sont pas identiques.
+              Une <strong>feuille de baobab</strong> et ta <strong>joue</strong> sont faites de cellules… mais pas identiques.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> trouver les organites <strong>communs</strong> aux deux cellules, et ce que la cellule végétale a
-              <strong> en plus</strong>.
+              <strong>Objectif :</strong> trouver les organites communs et ce que la cellule végétale a en plus.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -118,8 +116,7 @@ export function CelluleAnimaleVegetale2nde({ onComplete, busy }: SimulationModul
             <Badge tone="svt">1/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Une plante fabrique sa propre nourriture avec la lumière du soleil (la photosynthèse). Selon toi, quel organite lui permet de{' '}
-            <strong>capter la lumière</strong> ?
+            La plante fabrique sa nourriture grâce à la lumière (photosynthèse).
           </p>
           <QcmStep
             label="L'organite qui capte la lumière est…"
@@ -149,8 +146,7 @@ export function CelluleAnimaleVegetale2nde({ onComplete, busy }: SimulationModul
             <Badge tone="svt">2/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Bascule entre la cellule <strong>animale</strong> et <strong>végétale</strong>. Tourne la cellule avec ta souris / ton doigt et lis
-            les étiquettes des organites. <strong>Regarde bien les deux.</strong>
+            Bascule entre cellule animale et végétale, et lis les étiquettes des organites.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -226,8 +222,8 @@ export function CelluleAnimaleVegetale2nde({ onComplete, busy }: SimulationModul
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Les deux cellules partagent le <strong>noyau</strong> et les <strong>mitochondries</strong>. La cellule végétale a en plus une{' '}
-              <strong>paroi</strong> rigide, des <strong>chloroplastes</strong> (photosynthèse) et une grande <strong>vacuole</strong>.
+              Communs : <strong>noyau</strong> et <strong>mitochondries</strong>. En plus chez la cellule végétale :{' '}
+              <strong>paroi</strong>, <strong>chloroplastes</strong> et grande <strong>vacuole</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

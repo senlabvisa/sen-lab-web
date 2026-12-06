@@ -100,13 +100,12 @@ export function ExponentielleLogTerminale({ onComplete, busy }: SimulationModule
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La population de <strong>Dakar</strong> croît de façon <strong>exponentielle</strong> (fonction exp).
-              La radioactivité d&apos;une roche, elle, décroît, et c&apos;est le <strong>logarithme népérien</strong> ln
-              qui mesure le temps écoulé.
+              La population de <strong>Dakar</strong> croît de façon <strong>exponentielle</strong> ; le{' '}
+              <strong>logarithme népérien</strong> ln fait le chemin inverse.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> comprendre que exp et ln sont des <strong>fonctions réciproques</strong> —
-              ln(exp(x)) = x — et voir pourquoi leurs courbes sont symétriques par rapport à la droite y = x.
+              <strong>Objectif :</strong> voir que exp et ln sont <strong>réciproques</strong> et que leurs courbes
+              sont symétriques.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -126,9 +125,6 @@ export function ExponentielleLogTerminale({ onComplete, busy }: SimulationModule
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, dans un même repère, les courbes de exp et de ln sont…
-          </p>
           <QcmStep
             label="Mon hypothèse : les courbes de exp et ln sont…"
             tone="violet"
@@ -157,8 +153,7 @@ export function ExponentielleLogTerminale({ onComplete, busy }: SimulationModule
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Affiche exp, puis ln, puis <strong>les deux</strong> avec la droite y = x. Tourne la scène avec ta souris /
-            ton doigt et observe la symétrie.
+            Affiche exp, puis ln, puis <strong>les deux</strong> avec la droite y = x.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -197,7 +192,7 @@ export function ExponentielleLogTerminale({ onComplete, busy }: SimulationModule
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Repère les points clés sur les deux courbes. Ils se correspondent par échange des coordonnées (x ↔ y).
+            Les points clés se correspondent par échange des coordonnées (x ↔ y).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -219,10 +214,6 @@ export function ExponentielleLogTerminale({ onComplete, busy }: SimulationModule
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Chaque point (a ; b) de exp donne le point (b ; a) de ln : c&apos;est exactement la symétrie par rapport à
-            la droite <strong>y = x</strong>.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Revoir la scène
@@ -296,8 +287,8 @@ export function ExponentielleLogTerminale({ onComplete, busy }: SimulationModule
           <div className="space-y-3 text-ink/80">
             <p>
               exp est définie sur <strong>ℝ</strong> et toujours <strong>&gt; 0</strong> ; ln est définie sur{' '}
-              <strong>]0 ; +∞[</strong>. Elles sont <strong>réciproques</strong> : ln(exp(x)) = x et exp(ln(x)) = x, donc
-              leurs courbes sont symétriques par rapport à la droite <strong>y = x</strong>.
+              <strong>]0 ; +∞[</strong>. Réciproques, leurs courbes sont symétriques par rapport à{' '}
+              <strong>y = x</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

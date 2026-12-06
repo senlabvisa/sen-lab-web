@@ -249,14 +249,13 @@ export function GenetiqueMendel3eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À l&apos;<strong>ISRA de Bambey</strong>, on croise deux <strong>lignées pures</strong> de niébé : l&apos;une
-              donne toujours des graines à tégument <strong>noir</strong>, l&apos;autre toujours des graines{' '}
-              <strong>blanches</strong>. Un seul gène commande cette couleur, avec deux <strong>allèles</strong> :{' '}
-              <strong>N</strong> (noir) et <strong>n</strong> (blanc).
+              À l&apos;<strong>ISRA de Bambey</strong>, on croise deux <strong>lignées pures</strong> de niébé, à graines
+              noires et à graines blanches. Un seul gène, deux <strong>allèles</strong> : <strong>N</strong> (noir) et{' '}
+              <strong>n</strong> (blanc).
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> construire l&apos;<strong>échiquier de Punnett</strong> de ces croisements, puis
-              vérifier par simulation les proportions annoncées par Mendel.
+              <strong>Objectif :</strong> remplir l&apos;<strong>échiquier de Punnett</strong> et vérifier les proportions
+              de Mendel par simulation.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -277,9 +276,7 @@ export function GenetiqueMendel3eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            On croise une lignée pure à graines noires (<strong>NN</strong>) avec une lignée pure à graines blanches (
-            <strong>nn</strong>). Selon toi, de quelle couleur seront les graines de la première génération (la{' '}
-            <strong>F1</strong>) ?
+            Croisement : lignée noire <strong>NN</strong> × lignée blanche <strong>nn</strong>.
           </p>
           <QcmStep
             label="Mon hypothèse : les graines de la F1 seront…"
@@ -311,9 +308,7 @@ export function GenetiqueMendel3eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un croisement, remplis les <strong>4 cases</strong> de l&apos;échiquier, puis lance des centaines de
-            croisements au hasard pour comparer l&apos;<strong>observé</strong> et l&apos;<strong>attendu</strong>. Tourne
-            la scène avec ta souris ou ton doigt.
+            Choisis un croisement, remplis les <strong>4 cases</strong>, puis tire des graines au hasard.
           </p>
 
           <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -428,8 +423,7 @@ export function GenetiqueMendel3eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Croisement <strong>{bestCross.short}</strong> — {bestTotal} graine(s) tirée(s). Compare la colonne{' '}
-            <strong>attendu</strong> (l&apos;échiquier) et la colonne <strong>observé</strong> (le hasard).
+            Croisement <strong>{bestCross.short}</strong> — {bestTotal} graine(s) tirée(s).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <table className="w-full text-sm">
@@ -468,10 +462,6 @@ export function GenetiqueMendel3eme({ onComplete, busy }: SimulationModuleProps)
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            Plus tu tires de graines, plus l&apos;observé colle à l&apos;attendu : les proportions de Mendel sont des{' '}
-            <strong>lois statistiques</strong>, valables sur de grands effectifs.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Retester
@@ -551,16 +541,9 @@ export function GenetiqueMendel3eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Chaque gamète ne reçoit qu&apos;<strong>un seul</strong> des deux allèles : c&apos;est la{' '}
-              <strong>loi de disjonction</strong>. D&apos;où : <strong>NN × nn</strong> donne une F1{' '}
-              <strong>100 % Nn</strong>, toute noire ; <strong>Nn × Nn</strong> donne en F2 les génotypes{' '}
-              <strong>1 NN : 2 Nn : 1 nn</strong>, soit <strong>3/4</strong> de graines noires et <strong>1/4</strong> de
-              blanches.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
-              À retenir : <strong>phénotype ≠ génotype</strong>. Une graine noire peut être NN ou Nn — d&apos;où le{' '}
-              <strong>croisement-test</strong> (Nn × nn → 1/2 noires, 1/2 blanches) utilisé par les sélectionneurs de
-              l&apos;ISRA, et par les éleveurs de moutons <strong>Ladoum</strong> pour la robe des agneaux.
+              Chaque gamète reçoit <strong>un seul</strong> allèle : <strong>NN × nn</strong> donne une F1{' '}
+              <strong>100 % Nn</strong>, toute noire. <strong>Nn × Nn</strong> donne <strong>1 NN : 2 Nn : 1 nn</strong>,
+              soit <strong>3/4</strong> de graines noires et <strong>1/4</strong> de blanches.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

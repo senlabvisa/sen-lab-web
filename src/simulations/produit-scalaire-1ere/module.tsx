@@ -121,13 +121,11 @@ export function ProduitScalaire1ere({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pousser une charrette, c&apos;est un <strong>travail</strong> : seule la part de la force dans le sens
-              du déplacement compte. L&apos;<strong>ombre</strong> d&apos;un poteau au soleil, c&apos;est une{' '}
-              <strong>projection</strong>. Ces deux idées tiennent dans une seule opération : le produit scalaire.
+              Pousser une charrette : seule la part de la force dans le sens du déplacement compte. C&apos;est
+              l&apos;idée du <strong>produit scalaire</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> fais varier l&apos;angle θ entre deux vecteurs u et v et découvre comment{' '}
-              <strong>u·v = |u|·|v|·cos(θ)</strong> change de valeur… et de signe.
+              <strong>Objectif :</strong> voir comment <strong>u·v = |u|·|v|·cos(θ)</strong> change avec l&apos;angle θ.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -147,10 +145,6 @@ export function ProduitScalaire1ere({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si les deux vecteurs sont <strong>perpendiculaires</strong> (θ = 90°), que vaut leur
-            produit scalaire u·v selon toi ?
-          </p>
           <QcmStep
             label="Mon hypothèse : quand θ = 90°, le produit scalaire u·v est…"
             tone="violet"
@@ -179,9 +173,7 @@ export function ProduitScalaire1ere({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais varier l&apos;angle θ et les normes |u|, |v|. Observe l&apos;arc, l&apos;ombre orange (la projection
-            de v sur u) et la valeur de u·v. Passe bien par <strong>θ = 90°</strong> et par un angle <strong>obtus</strong>.
-            Tourne la scène avec ta souris / ton doigt.
+            Fais varier θ, |u| et |v|, en passant par <strong>θ = 90°</strong> et un angle <strong>obtus</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -238,7 +230,7 @@ export function ProduitScalaire1ere({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le <strong>signe</strong> de u·v est celui de cos(θ) — il ne dépend que de l&apos;angle :
+            Le <strong>signe</strong> de u·v est celui de cos(θ) :
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -269,8 +261,7 @@ export function ProduitScalaire1ere({ onComplete, busy }: SimulationModuleProps)
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Point clé : <strong>u·v = 0 si et seulement si u et v sont orthogonaux</strong>. C&apos;est l&apos;outil pour
-            prouver un angle droit. On peut aussi calculer u·v = ux·vx + uy·vy avec les coordonnées.
+            En coordonnées : <strong>u·v = ux·vx + uy·vy</strong>.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -344,8 +335,8 @@ export function ProduitScalaire1ere({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>u·v = |u|·|v|·cos(θ) = ux·vx + uy·vy.</strong> Son signe est celui de cos(θ) : positif si θ est
-              aigu, négatif si θ est obtus. Et surtout : <strong>u·v = 0 ⟺ u ⊥ v</strong> (vecteurs orthogonaux).
+              <strong>u·v = |u|·|v|·cos(θ) = ux·vx + uy·vy</strong>, du signe de cos(θ). Et surtout :{' '}
+              <strong>u·v = 0 ⟺ u ⊥ v</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

@@ -149,14 +149,12 @@ export function SystemeNerveux3eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Tu soulèves le couvercle d&apos;une <strong>marmite de thiéboudieune</strong> encore sur le feu : ta main
-              se retire <em>toute seule</em>, avant même que tu aies eu le temps d&apos;y penser. Ce n&apos;est pas de
-              la magie : un <strong>message nerveux</strong> a voyagé dans tes neurones.
+              Tu touches une <strong>marmite de thiéboudieune</strong> brûlante : ta main se retire{' '}
+              <em>toute seule</em>, grâce à un <strong>message nerveux</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> observer un neurone en 3D (corps cellulaire, dendrites, axone, gaine de
-              myéline, synapse), mesurer la <strong>vitesse de conduction</strong> en m/s et calculer le
-              <strong> temps de réaction</strong> en ms.
+              <strong>Objectif :</strong> observer un neurone en 3D, mesurer la <strong>vitesse de conduction</strong>{' '}
+              et le <strong>temps de réaction</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -176,9 +174,6 @@ export function SystemeNerveux3eme({ onComplete, busy }: SimulationModuleProps) 
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : à ton avis, à quelle vitesse le message nerveux file-t-il dans un nerf du bras ?
-          </p>
           <QcmStep
             label="Mon hypothèse : le message nerveux le plus rapide va à environ…"
             tone="action"
@@ -208,8 +203,7 @@ export function SystemeNerveux3eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Regarde <strong>les deux vues</strong> et teste <strong>les deux types de fibres</strong>. Tourne la scène
-            avec ta souris ou ton doigt.
+            Teste <strong>les deux vues</strong> et <strong>les deux types de fibres</strong>.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -335,9 +329,8 @@ export function SystemeNerveux3eme({ onComplete, busy }: SimulationModuleProps) 
           </div>
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
             <Timer className="mr-1 inline h-4 w-4" />
-            Le réflexe se joue dans la <strong>moelle épinière</strong> : il est très court. Un freinage{' '}
-            <strong>volontaire</strong> passe par le cerveau et coûte environ {CERVEAU_MS} ms de plus — c&apos;est la
-            distance que le car rapide parcourt avant même que ton pied touche la pédale.
+            Réflexe : commandé par la <strong>moelle épinière</strong>. Réaction <strong>volontaire</strong> : passe par
+            le cerveau, environ {CERVEAU_MS} ms de plus.
           </p>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -416,16 +409,10 @@ export function SystemeNerveux3eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le neurone reçoit par ses <strong>dendrites</strong>, conduit le long de son <strong>axone</strong> et
-              transmet à la <strong>synapse</strong> grâce à des <strong>neurotransmetteurs</strong>. La{' '}
-              <strong>gaine de myéline</strong> fait sauter le message de nœud en nœud : on passe d&apos;environ
-              1 m/s (fibre nue) à près de 100 m/s (fibre myélinisée).
-            </p>
-            <p>
-              Dans l&apos;<strong>arc réflexe</strong>, la <strong>moelle épinière</strong> commande le retrait en
-              moins de 60 ms, sans attendre le cerveau. Une réaction <strong>volontaire</strong>, elle, demande
-              environ <strong>200 ms</strong> : sur la route de Rufisque, à {CAR_KMH} km/h, cela fait déjà{' '}
-              {(((CAR_KMH / 3.6) * 200) / 1000).toFixed(1)} m parcourus avant de freiner.
+              Le message passe des <strong>dendrites</strong> à l&apos;<strong>axone</strong>, puis à la{' '}
+              <strong>synapse</strong> (neurotransmetteurs) ; la <strong>myéline</strong> le fait passer d&apos;environ
+              1 m/s à près de 100 m/s. Le <strong>réflexe</strong> est commandé par la <strong>moelle épinière</strong>,
+              plus vite qu&apos;une réaction volontaire.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

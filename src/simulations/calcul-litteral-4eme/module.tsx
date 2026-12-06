@@ -146,9 +146,8 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
               (a + b) × (c + d) = a·c + a·d + b·c + b·d
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> lire cette égalité <em>sur la figure</em>. Tu découperas le champ en quatre
-              parcelles, tu les écarteras, puis tu les recolleras. L&apos;aire ne change jamais : c&apos;est ça,{' '}
-              <strong>développer</strong> et <strong>factoriser</strong>.
+              <strong>Objectif :</strong> lire cette égalité sur le champ pour <strong>développer</strong> et{' '}
+              <strong>factoriser</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -168,10 +167,6 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si on découpe le champ <span className="font-mono">(a + b) × (c + d)</span> en
-            parcelles, combien de morceaux obtient-on et que vaut l&apos;aire totale ?
-          </p>
           <QcmStep
             label="Mon hypothèse : (a + b)(c + d) est égal à…"
             tone="violet"
@@ -201,10 +196,8 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle <strong>a</strong>, <strong>b</strong>, <strong>c</strong>, <strong>d</strong>, puis écarte les quatre
-            parcelles. Les deux afficheurs verts donnent <span className="font-mono">(a+b)(c+d)</span> et{' '}
-            <span className="font-mono">ac+ad+bc+bd</span> : ils sont <strong>toujours égaux</strong>. Chaque petit carré
-            gravé vaut 1 m².
+            Règle <strong>a</strong>, <strong>b</strong>, <strong>c</strong>, <strong>d</strong>, écarte les parcelles et
+            note au moins 3 découpes.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -231,9 +224,8 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
           </div>
           {b === 0 && (
             <p className="mt-2 rounded-xl bg-violet-50 p-3 text-xs text-violet-900 ring-1 ring-violet-100">
-              <strong>Cas particulier :</strong> avec b = 0 il ne reste que deux parcelles :{' '}
-              <span className="font-mono">a(c + d) = a·c + a·d</span>. C&apos;est la <strong>distributivité simple</strong>{' '}
-              <span className="font-mono">k(a + b) = k·a + k·b</span>.
+              Avec b = 0 : <span className="font-mono">a(c + d) = a·c + a·d</span>, la{' '}
+              <strong>distributivité simple</strong>.
             </p>
           )}
 
@@ -270,8 +262,7 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare les deux dernières colonnes : le produit et la somme des quatre morceaux tombent toujours sur le même
-            nombre.
+            Compare le produit et la somme des quatre morceaux.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -305,16 +296,8 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
           </div>
 
           <div className="mt-4 rounded-xl bg-violet-50 p-3 text-sm text-ink/80 ring-1 ring-violet-100">
-            <strong>Application.</strong> Le vrai champ de monsieur Sarr mesure <strong>{APP.a} m</strong> de long sur{' '}
-            <strong>{APP.c} m</strong> de large. Il l&apos;agrandit de <strong>{APP.b} m</strong> en longueur et de{' '}
-            <strong>{APP.d} m</strong> en largeur.
-            <p className="mt-2">
-              Quelle est l&apos;aire du nouveau champ, en m² ? (Tu peux calculer{' '}
-              <span className="font-mono">
-                ({APP.a}+{APP.b})×({APP.c}+{APP.d})
-              </span>{' '}
-              ou la somme des quatre parcelles.)
-            </p>
+            <strong>Application :</strong> champ de <strong>{APP.a} m</strong> × <strong>{APP.c} m</strong>, agrandi de{' '}
+            <strong>{APP.b} m</strong> en longueur et <strong>{APP.d} m</strong> en largeur. Sa nouvelle aire ?
           </div>
           <div className="mt-3 space-y-2">
             <Label htmlFor="appAns">Aire du nouveau champ (m²)</Label>
@@ -413,18 +396,17 @@ export function CalculLitteral4eme({ onComplete, busy }: SimulationModuleProps) 
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              <strong>Développer</strong> : <span className="font-mono">(a + b)(c + d) = ac + ad + bc + bd</span> — le
-              rectangle se découpe en quatre parcelles. Cas simple :{' '}
-              <span className="font-mono">k(a + b) = ka + kb</span>.
-            </p>
-            <p>
-              <strong>Factoriser</strong> : le chemin inverse, on recolle. <span className="font-mono">7x + 21 = 7(x + 3)</span>.
-            </p>
-            <p>
-              <strong>Piège du signe :</strong> <span className="font-mono">−(x − 3) = −x + 3</span>. Le signe moins
-              change le signe de chaque terme de la parenthèse.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Développer</strong> : <span className="font-mono">(a + b)(c + d) = ac + ad + bc + bd</span>
+              </li>
+              <li>
+                <strong>Factoriser</strong> (l&apos;inverse) : <span className="font-mono">7x + 21 = 7(x + 3)</span>
+              </li>
+              <li>
+                <strong>Signe moins</strong> : <span className="font-mono">−(x − 3) = −x + 3</span>
+              </li>
+            </ul>
             <ul className="rounded-xl bg-white/70 p-3 text-xs text-ink/70 ring-1 ring-violet-100">
               <li>Découpes notées : {decoupes.length}/3 → {decoupes.length >= 3 ? 20 : decoupes.length === 2 ? 12 : decoupes.length === 1 ? 6 : 0}/20</li>
               <li>Parcelles écartées : {spreadUsed ? 10 : 0}/10</li>

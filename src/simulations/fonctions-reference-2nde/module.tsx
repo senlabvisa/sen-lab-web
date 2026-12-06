@@ -142,13 +142,11 @@ export function FonctionsReference2nde({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À Dakar, ta facture d&apos;eau de la <strong>SDE</strong> dépend de ce que tu consommes : c&apos;est une{' '}
-              <strong>fonction</strong>. En seconde, quatre fonctions reviennent partout, et chacune a une{' '}
-              <strong>courbe d&apos;allure bien à elle</strong>.
+              Ta facture d&apos;eau de la <strong>SDE</strong> dépend de ta consommation : c&apos;est une{' '}
+              <strong>fonction</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> reconnaître la courbe de x ↦ x (affine), x ↦ x² (carré), x ↦ 1/x (inverse) et
-              x ↦ √x (racine carrée), et connaître leur ensemble de définition.
+              <strong>Objectif :</strong> reconnaître les courbes de x, x², 1/x, √x et leur ensemble de définition.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -168,10 +166,6 @@ export function FonctionsReference2nde({ onComplete, busy }: SimulationModulePro
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, quelle est l&apos;allure de la courbe de la fonction{' '}
-            <strong>carré</strong> (x ↦ x²) ?
-          </p>
           <QcmStep
             label="Mon hypothèse : la courbe de x ↦ x² est…"
             tone="violet"
@@ -200,8 +194,7 @@ export function FonctionsReference2nde({ onComplete, busy }: SimulationModulePro
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Touche un bouton : la courbe change dans le repère. Le point orange parcourt la courbe. Affiche les{' '}
-            <strong>quatre</strong> fonctions, puis observe l&apos;allure et l&apos;ensemble de définition.
+            Affiche les <strong>quatre</strong> fonctions et compare leurs courbes.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -242,9 +235,6 @@ export function FonctionsReference2nde({ onComplete, busy }: SimulationModulePro
             </CardTitle>
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Récapitulons les quatre fonctions de référence et leur courbe. Garde ce tableau en tête pour le QCM.
-          </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-violet-50 text-xs uppercase tracking-wider text-violet-700">
@@ -265,10 +255,6 @@ export function FonctionsReference2nde({ onComplete, busy }: SimulationModulePro
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-100">
-            À retenir : x² est <strong>paire</strong> (symétrique par rapport à Oy) ; 1/x est <strong>impaire</strong>{' '}
-            (symétrique par rapport à O).
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Revoir la 3D

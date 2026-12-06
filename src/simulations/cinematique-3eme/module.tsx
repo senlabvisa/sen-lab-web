@@ -111,8 +111,8 @@ export function Cinematique3eme({ onComplete, busy }: SimulationModuleProps) {
               <strong>vitesse moyenne</strong> : la distance parcourue divisée par la durée.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> faire rouler le car, poser des jalons toutes les 2 s et comprendre que{' '}
-              <strong>v = d / t</strong>. Quand la vitesse est constante, le mouvement est <strong>uniforme</strong>.
+              <strong>Objectif :</strong> faire rouler le car, poser des jalons toutes les 2 s et retrouver{' '}
+              <strong>v = d / t</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -132,10 +132,6 @@ export function Cinematique3eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si le car roule <strong>plus vite</strong> mais toujours pendant 2 s, la distance qu&apos;il
-            parcourt entre deux jalons va…
-          </p>
           <QcmStep
             label="Mon hypothèse : à plus grande vitesse, la distance parcourue en 2 s…"
             tone="amber"
@@ -164,8 +160,7 @@ export function Cinematique3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle la vitesse, démarre, et observe les jalons (toutes les 2 s) et le graphe distance-temps. Tourne la scène
-            avec ta souris / ton doigt.
+            Règle la vitesse, démarre, puis compare les jalons et le graphe distance-temps.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -223,8 +218,7 @@ export function Cinematique3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour chaque vitesse, voici la distance entre deux jalons (mesurés toutes les <strong>2 s</strong>). Remarque :
-            à vitesse constante, cette distance reste la <strong>même</strong> → jalons équidistants, mouvement uniforme.
+            Distance entre deux jalons (toutes les <strong>2 s</strong>) pour chaque vitesse testée.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -249,8 +243,7 @@ export function Cinematique3eme({ onComplete, busy }: SimulationModuleProps) {
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-sky-50 p-3 text-xs text-sky-900 ring-1 ring-sky-100">
-            Rappel : <strong>1 m/s = 3,6 km/h</strong>. Le graphe distance-temps d(t) est une <strong>droite</strong> : c&apos;est
-            la signature d&apos;un mouvement uniforme.
+            Rappel : <strong>1 m/s = 3,6 km/h</strong>.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -325,9 +318,8 @@ export function Cinematique3eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La vitesse moyenne, c&apos;est <strong>v = d / t</strong>. Quand elle est constante, le mouvement est{' '}
-              <strong>uniforme</strong> : jalons équidistants et graphe d(t) en <strong>droite</strong>. Et{' '}
-              <strong>36 km/h = 10 m/s</strong> (car 1 m/s = 3,6 km/h).
+              <strong>v = d / t</strong> ; à vitesse constante, le mouvement est <strong>uniforme</strong> (graphe d(t)
+              en droite). <strong>36 km/h = 10 m/s</strong>, car 1 m/s = 3,6 km/h.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

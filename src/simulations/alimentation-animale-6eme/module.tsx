@@ -157,13 +157,12 @@ export function AlimentationAnimale6eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Près de <strong>Kaolack</strong>, dans le bassin arachidier, un champ de <strong>mil</strong> est
-              attaqué par les criquets. Les <strong>margouillats</strong> mangent les criquets, et les{' '}
-              <strong>rapaces</strong> chassent les margouillats.
+              Près de <strong>Kaolack</strong>, les criquets attaquent un champ de <strong>mil</strong>. Les{' '}
+              <strong>margouillats</strong> les mangent, et les <strong>rapaces</strong> chassent les margouillats.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> construire la chaîne alimentaire du champ, puis mesurer ce qui arrive
-              aux autres maillons quand on traite le champ contre les criquets.
+              <strong>Objectif :</strong> construire la chaîne alimentaire, puis tester l&apos;effet d&apos;un
+              traitement anti-criquets.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -183,10 +182,7 @@ export function AlimentationAnimale6eme({ onComplete, busy }: SimulationModulePr
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : le paysan traite son champ et il ne reste presque plus de criquets. À ton avis,
-            que deviennent les <strong>rapaces</strong> du village ?
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Le paysan traite son champ : il ne reste presque plus de criquets.</p>
           <QcmStep
             label="Mon hypothèse : après le traitement, les rapaces seront…"
             tone="action"
@@ -216,8 +212,8 @@ export function AlimentationAnimale6eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
             {isComplete
-              ? 'Chaîne complète ! Déplace maintenant le curseur du traitement et enregistre au moins 2 essais.'
-              : 'Clique les organismes dans l’ordre : commence par celui qui ne mange aucun être vivant, puis clique celui qui le mange.'}
+              ? 'Règle le traitement et enregistre au moins 2 essais.'
+              : 'Clique les êtres vivants dans l’ordre, en commençant par celui qui ne mange personne.'}
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
@@ -299,9 +295,7 @@ export function AlimentationAnimale6eme({ onComplete, busy }: SimulationModulePr
             <CardTitle>Étape 3 — Ta fiche de mesures</CardTitle>
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Compare tes essais : quand le traitement tue les criquets, regarde la colonne des rapaces.
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Compare la colonne des rapaces d&apos;un essai à l&apos;autre.</p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-emerald-50 text-xs uppercase tracking-wider text-emerald-700">
@@ -327,8 +321,7 @@ export function AlimentationAnimale6eme({ onComplete, busy }: SimulationModulePr
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            <strong>Observe :</strong> le mil reste à {BASE.mil} pieds, mais dès qu&apos;il y a moins de criquets,
-            il y a aussi moins de margouillats, puis moins de rapaces. Ton hypothèse de départ était{' '}
+            Moins de criquets → moins de margouillats → moins de rapaces. Ton hypothèse était{' '}
             {hypo === 'moins' ? 'juste' : 'à corriger'}.
           </p>
           <div className="mt-5 flex justify-end gap-2">
@@ -404,13 +397,8 @@ export function AlimentationAnimale6eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La chaîne du champ est : <strong>mil → criquet → margouillat → rapace</strong>. Le mil est un{' '}
-              <strong>producteur</strong> ; le criquet est <strong>herbivore</strong> ; le margouillat et le rapace
-              sont <strong>carnivores</strong> : tous les trois sont des <strong>consommateurs</strong>.
-            </p>
-            <p>
-              En supprimant les criquets, on casse le deuxième maillon : les margouillats, puis les rapaces,
-              n&apos;ont plus assez à manger. <strong>Chaque maillon compte</strong> pour l&apos;équilibre du champ.
+              <strong>Mil → criquet → margouillat → rapace</strong> : le mil est le <strong>producteur</strong>, les
+              autres sont des <strong>consommateurs</strong>. Supprimer un maillon affame les maillons suivants.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

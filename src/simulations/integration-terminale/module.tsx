@@ -163,18 +163,11 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Ton compteur <strong>Woyofal</strong> n&apos;affiche pas la puissance instantanée : il affiche
-              l&apos;énergie <strong>cumulée</strong>. Cumuler une grandeur qui varie, c&apos;est additionner une
-              infinité de petits morceaux — c&apos;est le métier de l&apos;<strong>intégrale</strong>.
-            </p>
-            <p>
-              Même idée pour un <strong>car rapide</strong> : la distance parcourue est l&apos;
-              <strong>aire sous la courbe de vitesse</strong>. Reste à savoir calculer cette aire quand la courbe
-              n&apos;est pas une droite.
+              Ton compteur <strong>Woyofal</strong> affiche l&apos;énergie <strong>cumulée</strong> : additionner une
+              infinité de petits morceaux, c&apos;est le métier de l&apos;<strong>intégrale</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> découper l&apos;aire en n rectangles (les <em>sommes de Riemann</em>),
-              faire grandir n, et vérifier que la somme rejoint la valeur donnée par une primitive :
+              <strong>Objectif :</strong> approcher l&apos;aire par n rectangles et retrouver
               <span className="ml-1 font-mono">∫ₐᵇ f = F(b) − F(a)</span>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
@@ -196,8 +189,7 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            On remplace l&apos;aire sous la courbe par <strong>n rectangles</strong> de même largeur. Avant de
-            manipuler : que se passe-t-il quand on augmente n ?
+            On remplace l&apos;aire sous la courbe par <strong>n rectangles</strong> de même largeur.
           </p>
           <QcmStep
             label="Mon hypothèse : quand n augmente, la somme des aires des rectangles…"
@@ -227,10 +219,8 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis une situation, règle la borne <strong>b</strong> puis le nombre <strong>n</strong> de
-            rectangles. Les rectangles <span className="font-semibold text-violet-700">violets</span> comptent en
-            positif, les <span className="font-semibold text-rose-600">rouges</span> (sous l&apos;axe) en négatif.
-            Tourne la scène avec ta souris ou ton doigt.
+            Règle <strong>b</strong> puis <strong>n</strong> : <span className="font-semibold text-violet-700">violet</span>{' '}
+            compte en positif, <span className="font-semibold text-rose-600">rouge</span> (sous l&apos;axe) en négatif.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -328,8 +318,7 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour <span className="font-mono">{spec.expr}</span> entre 0 et {b.toFixed(1)}, voici les sommes de
-            Riemann réellement calculées. Regarde la colonne « écart » fondre.
+            Pour <span className="font-mono">{spec.expr}</span> entre 0 et {b.toFixed(1)} : regarde l&apos;écart fondre.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -360,8 +349,7 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            <strong>Théorème fondamental :</strong> pas besoin de compter des rectangles. Avec la primitive{' '}
-            <span className="font-mono">{spec.primExpr}</span> :{' '}
+            <strong>Théorème fondamental :</strong> avec <span className="font-mono">{spec.primExpr}</span> :{' '}
             <span className="font-mono">
               ∫₀^{b.toFixed(1)} f = F({b.toFixed(1)}) − F(0) = {exact.toFixed(3)} {spec.unit}
             </span>{' '}
@@ -369,16 +357,14 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
             {spec.hasNegative && exact < 0 && (
               <>
                 {' '}
-                Ici le résultat est <strong>négatif</strong> : sous l&apos;axe, l&apos;aire est comptée
-                négativement. La pirogue a globalement <strong>reculé</strong>.
+                Résultat <strong>négatif</strong> : la pirogue a globalement <strong>reculé</strong>.
               </>
             )}
           </p>
 
           <p className="mb-2 mt-4 text-sm text-ink/70">
-            Maintenant regarde la fonction <strong>aire cumulée</strong> F(x) = ∫₀ˣ f(t)dt tracée en violet à côté
-            de f (en bleu). Le point violet glisse sur F : le segment vert est sa <strong>tangente</strong>, et sa
-            pente vaut exactement f(x). Autrement dit <span className="font-mono">F′ = f</span>.
+            Aire cumulée F (violet) : la pente de sa <strong>tangente</strong> (vert) vaut f(x), donc{' '}
+            <span className="font-mono">F′ = f</span>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -464,16 +450,9 @@ export function IntegrationTerminale({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;intégrale <span className="font-mono">∫ₐᵇ f(x)dx</span> est l&apos;
-              <strong>aire algébrique</strong> entre la courbe et l&apos;axe des abscisses : comptée{' '}
-              <strong>positivement</strong> au-dessus, <strong>négativement</strong> en dessous.
-            </p>
-            <p>
-              Les <strong>sommes de Riemann</strong> l&apos;approchent : plus n est grand, plus l&apos;écart est
-              petit. Mais on n&apos;a pas besoin de rectangles : si F est une primitive de f, alors{' '}
-              <span className="font-mono">∫ₐᵇ f = F(b) − F(a)</span>. Et l&apos;aire cumulée{' '}
-              <span className="font-mono">A(x) = ∫ₐˣ f</span> vérifie <span className="font-mono">A′ = f</span> :
-              intégrer, c&apos;est l&apos;opération inverse de dériver.
+              <span className="font-mono">∫ₐᵇ f(x)dx</span> est l&apos;<strong>aire algébrique</strong> sous la
+              courbe (négative sous l&apos;axe). Si F est une primitive de f,{' '}
+              <span className="font-mono">∫ₐᵇ f = F(b) − F(a)</span>.
             </p>
             <div className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-violet-100">
               <div className="mb-1 text-xs uppercase tracking-wider text-violet-700/70">Détail du score</div>

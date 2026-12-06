@@ -105,12 +105,12 @@ export function RacinesCarrees3eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À Dakar, un maçon veut <strong>carreler une cour carrée</strong>. Il connaît l&apos;aire à couvrir
-              et doit retrouver la longueur d&apos;un <strong>côté</strong> pour commander les carreaux.
+              À Dakar, un maçon veut <strong>carreler une cour carrée</strong> : il connaît l&apos;aire, il cherche
+              le <strong>côté</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Idée clé :</strong> pour un carré, aire = côté². Donc le côté = √aire. La racine carrée
-              √a est le nombre positif dont le carré vaut a, et <strong>(√a)² = a</strong>.
+              <strong>Objectif :</strong> retrouver le côté d&apos;un carré à partir de son aire :{' '}
+              <strong>côté = √aire</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -131,8 +131,7 @@ export function RacinesCarrees3eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : une cour carrée a une aire de <strong>36 m²</strong>. Selon toi, combien
-            mesure son côté ?
+            Une cour carrée a une aire de <strong>36 m²</strong>.
           </p>
           <QcmStep
             label="Mon hypothèse : le côté de la cour mesure…"
@@ -162,9 +161,7 @@ export function RacinesCarrees3eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle l&apos;<strong>aire a</strong> avec le curseur. Compte les cases : l&apos;aire est le nombre de
-            carreaux. Observe le <strong>côté c = √a</strong> qui s&apos;ajuste. Tourne la scène avec ta souris /
-            ton doigt.
+            Règle l&apos;<strong>aire a</strong> et lis le <strong>côté c = √a</strong> pour 3 aires.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -216,7 +213,7 @@ export function RacinesCarrees3eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour chaque aire, le côté du carré vaut sa racine carrée. Vérifie que (√a)² redonne bien a.
+            Vérifie que (√a)² redonne bien a.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -315,9 +312,8 @@ export function RacinesCarrees3eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La racine carrée <strong>√a</strong> est le nombre positif dont le carré vaut a, donc
-              <strong> (√a)² = a</strong>. Pour un carré, le côté vaut <strong>√aire</strong> (côté d&apos;aire 49
-              → 7). Et <strong>√a × √b = √(ab)</strong> : √9 × √4 = 6 = √36.
+              <strong>√a</strong> est le nombre positif dont le carré vaut a : <strong>(√a)² = a</strong>, et le côté
+              d&apos;un carré vaut <strong>√aire</strong>. De plus, <strong>√a × √b = √(ab)</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

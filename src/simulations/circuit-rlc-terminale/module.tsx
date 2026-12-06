@@ -121,13 +121,11 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Après une coupure à <strong>Dakar</strong>, la tension oscille un instant avant de se stabiliser. Un
-              circuit <strong>RLC série</strong> (bobine + condensateur + résistance) fait pareil : il oscille puis
-              s&apos;<strong>amortit</strong>.
+              Après une coupure à <strong>Dakar</strong>, la tension oscille puis se calme : comme un circuit{' '}
+              <strong>RLC série</strong>.
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> régler la résistance R et reconnaître les trois régimes des oscillations
-              libres — pseudo-périodique, critique et apériodique.
+              <strong>Objectif :</strong> régler R et reconnaître les trois régimes d&apos;oscillation.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -147,10 +145,6 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            La résistance R <em>freine</em> les oscillations. Avant de manipuler : selon toi, si tu{' '}
-            <strong>augmentes R</strong>, l&apos;amortissement des oscillations…
-          </p>
           <QcmStep
             label="Mon hypothèse : en augmentant R, l'amortissement…"
             tone="science"
@@ -179,8 +173,7 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Déplace le curseur R et observe l&apos;oscillogramme u(t) à droite. Le point rouge parcourt la courbe.
-            Tourne la scène avec ta souris / ton doigt.
+            Déplace le curseur R et observe la courbe u(t).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
@@ -214,7 +207,7 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
             <Stat label="Rc (critique)" value={`${Math.round(RC)} Ω`} />
           </div>
           <div className="mt-3 rounded-xl bg-blue-50 p-2 text-center text-[11px] text-blue-800 ring-1 ring-blue-100">
-            Régimes explorés : <strong>{regimesSeen.size}/3</strong> (pseudo-périodique, critique, apériodique)
+            Régimes explorés : <strong>{regimesSeen.size}/3</strong>
           </div>
           <div className="mt-4 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs text-ink/50">
@@ -239,8 +232,7 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Selon la valeur de R par rapport à la résistance critique Rc = {Math.round(RC)} Ω, le RLC change de
-            comportement.
+            Le régime dépend de R comparé à Rc = {Math.round(RC)} Ω.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -271,8 +263,7 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-blue-50 p-3 text-xs text-blue-900 ring-1 ring-blue-100">
-            L&apos;amortissement <strong>λ = R / (2L)</strong> augmente avec R. En régime pseudo-périodique, la
-            pseudo-période T augmente légèrement quand R augmente.
+            L&apos;amortissement <strong>λ = R / (2L)</strong> augmente avec R.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -350,13 +341,8 @@ export function CircuitRlcTerminale({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans un RLC série libre, l&apos;amortissement <strong>λ = R/(2L)</strong> augmente avec R. À{' '}
-              <strong>R faible</strong> : régime <strong>pseudo-périodique</strong> (oscillations amorties). À{' '}
-              <strong>R = Rc</strong> : régime <strong>critique</strong> (retour le plus rapide). À{' '}
-              <strong>R grand</strong> : régime <strong>apériodique</strong> (retour lent, sans osciller).
-            </p>
-            <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Score :</strong> exploration des 3 régimes ({regimesSeen.size}/3) + bonnes réponses au QCM.
+              L&apos;amortissement <strong>λ = R/(2L)</strong> augmente avec R. <strong>R &lt; Rc</strong> :
+              pseudo-périodique ; <strong>R = Rc</strong> : critique ; <strong>R &gt; Rc</strong> : apériodique.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

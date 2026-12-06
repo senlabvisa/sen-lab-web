@@ -149,13 +149,12 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À la fin du match de <strong>navétanes</strong>, tu poses deux doigts sur ton poignet : ton cœur bat
-              beaucoup plus vite. Ce muscle gros comme ton poing pousse le sang dans <strong>deux circuits fermés</strong>.
+              Après le match de <strong>navétanes</strong>, ton cœur bat beaucoup plus vite. Il pousse le sang dans{' '}
+              <strong>deux circuits fermés</strong>.
             </p>
             <p className="rounded-xl bg-red-50 p-3 text-sm text-red-900 ring-1 ring-red-100">
-              <strong>Objectif :</strong> suivre le trajet du sang dans la <strong>petite circulation</strong> (cœur →
-              poumons → cœur) et la <strong>grande circulation</strong> (cœur → organes → cœur), puis mesurer le{' '}
-              <strong>débit cardiaque</strong>.
+              <strong>Objectif :</strong> suivre le sang dans la <strong>petite</strong> et la{' '}
+              <strong>grande circulation</strong>, puis mesurer le <strong>débit cardiaque</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -176,9 +175,8 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            À chaque battement, le cœur éjecte toujours à peu près la même quantité de sang (environ{' '}
-            <strong>70 mL</strong>, un petit verre). Pendant le match, ton cœur passe de 70 à 160 battements par
-            minute. Selon toi, la quantité de sang envoyée dans ton corps <strong>chaque minute</strong>…
+            Le cœur éjecte environ <strong>70 mL</strong> par battement ; pendant le match, il passe de 70 à 160
+            battements par minute.
           </p>
           <QcmStep
             label="Mon hypothèse : quand la fréquence cardiaque augmente, le sang envoyé par minute…"
@@ -208,11 +206,7 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Regarde les hématies circuler : <strong className="text-blue-700">anneaux bleus</strong> = sang pauvre en
-            dioxygène, <strong className="text-red-700">disques rouges pleins</strong> = sang riche en dioxygène. À
-            gauche de la scène, le <strong>guide du trajet</strong> te dit à chaque instant où tu en es dans le circuit,
-            et le halo t&apos;indique la cavité ou l&apos;organe dont on parle. Isole chaque circulation, fais varier le
-            rythme, puis enregistre au moins <strong>3 mesures</strong>. Tourne la scène avec ta souris / ton doigt.
+            Isole chaque circulation, fais varier le rythme et enregistre <strong>3 mesures</strong>.
           </p>
           {/* Schéma ↔ pièce réelle : le schéma explique, la pièce fait
               reconnaître. L'élève doit pouvoir passer de l'un à l'autre. */}
@@ -250,10 +244,7 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
                 <AttributionModele attribution={ATTRIBUTION_COEUR} className="mt-1.5 px-1" />
               )}
               <p className="mt-2 rounded-xl bg-red-50 p-3 text-xs text-red-900 ring-1 ring-red-100">
-                Voici la pièce anatomique. Retrouve les quatre cavités du schéma :{' '}
-                <strong>les mêmes noms sont posés aux mêmes endroits</strong>. Coupe le cœur pour
-                regarder dedans : le ventricule gauche a une paroi bien plus épaisse que le droit —
-                c&apos;est lui qui doit pousser le sang jusqu&apos;aux pieds.
+                Coupe le cœur : la paroi du ventricule gauche est bien plus épaisse que celle du droit.
               </p>
             </>
           )}
@@ -270,9 +261,9 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
           </div>
 
           <p className="mt-3 rounded-xl bg-red-50 p-3 text-xs text-red-900 ring-1 ring-red-100">
-            Comme sur le schéma de ton manuel, le <strong>cœur droit</strong> est dessiné à gauche de l&apos;image. La{' '}
-            <strong>cloison</strong> empêche les deux sangs de se mélanger. Quand le guide suit une circulation,{' '}
-            <strong>l&apos;autre devient transparente</strong> : c&apos;est le meilleur moyen de ne plus les confondre.
+            <strong className="text-blue-700">Anneaux bleus</strong> = sang pauvre en dioxygène ·{' '}
+            <strong className="text-red-700">disques rouges</strong> = sang riche en dioxygène · le{' '}
+            <strong>cœur droit</strong> est à gauche de l&apos;image.
           </p>
 
           <div className="mt-4">
@@ -327,8 +318,7 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le <strong>débit cardiaque</strong> est le volume de sang envoyé chaque minute :{' '}
-            <span className="font-mono">Q = 70 mL × fréquence</span>. Compare tes lignes.
+            <strong>Débit cardiaque</strong> : <span className="font-mono">Q = 70 mL × fréquence</span>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -357,11 +347,8 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            Quand la fréquence <strong>double</strong>, le débit <strong>double</strong> aussi : les muscles reçoivent
-            deux fois plus de dioxygène.{' '}
-            {hypo === 'augmente'
-              ? 'Ton hypothèse de départ était juste !'
-              : 'Ton hypothèse de départ était fausse : le débit augmente bien.'}
+            Fréquence <strong>doublée</strong> = débit <strong>doublé</strong>.{' '}
+            {hypo === 'augmente' ? 'Ton hypothèse était juste !' : 'Ton hypothèse était fausse : le débit augmente.'}
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -435,15 +422,9 @@ export function CirculationSanguine5eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le cœur est une <strong>double pompe</strong>. Le <strong>cœur droit</strong> envoie le sang pauvre en
-              dioxygène vers les poumons (<strong>petite circulation</strong>) ; le sang y devient rouge vif et revient
-              au <strong>cœur gauche</strong>, qui l&apos;envoie dans tout le corps par l&apos;aorte (
-              <strong>grande circulation</strong>).
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-red-100">
-              <strong>À retenir :</strong> les <strong>artères</strong> partent du cœur, les <strong>veines</strong> y
-              reviennent. Débit cardiaque <span className="font-mono">Q = 70 mL × fréquence</span> ≈ 4,9 L/min au repos,
-              plus de 12 L/min à l&apos;effort.
+              Le <strong>cœur droit</strong> envoie le sang aux poumons (<strong>petite circulation</strong>), le{' '}
+              <strong>cœur gauche</strong> dans tout le corps (<strong>grande circulation</strong>). Les{' '}
+              <strong>artères</strong> partent du cœur, les <strong>veines</strong> y reviennent.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

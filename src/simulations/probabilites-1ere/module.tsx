@@ -115,7 +115,7 @@ export function Probabilites1ere({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avec une pièce équilibrée et <strong>beaucoup</strong> de lancers, vers quelle fréquence de Pile va-t-on tendre ?
+            On lance une pièce équilibrée un très <strong>grand</strong> nombre de fois.
           </p>
           <QcmStep
             label="La fréquence de Pile va tendre vers…"
@@ -145,8 +145,7 @@ export function Probabilites1ere({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Augmente le nombre de lancers. La courbe violette est la fréquence de Pile ; la ligne verte est 0,5.{' '}
-            <strong>Monte vers 500-1000 lancers</strong> et observe la courbe se resserrer.
+            <strong>Monte vers 500-1000 lancers</strong> : en violet la fréquence de Pile, en vert 0,5.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -159,9 +158,6 @@ export function Probabilites1ere({ onComplete, busy }: SimulationModuleProps) {
               <span className="font-mono text-violet-700">{trials}</span>
             </div>
             <input id="t" type="range" min={5} max={1000} step={5} value={trials} onChange={(e) => setN(Number(e.target.value))} className="slider-lab w-full" />
-          </div>
-          <div className="mt-3 rounded-xl bg-violet-50 p-3 text-xs text-ink/70 ring-1 ring-violet-100">
-            <strong>Observe :</strong> avec peu de lancers la fréquence saute beaucoup ; avec beaucoup de lancers elle colle à 0,5.
           </div>
           <div className="mt-4 flex justify-end">
             <Button variant="gradient" disabled={tweaks < 4} onClick={() => setStep('qcm')}>
@@ -222,8 +218,8 @@ export function Probabilites1ere({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour une pièce équilibrée, <span className="font-mono">P(Pile) = 1/2</span>. La fréquence observée peut être loin de 50 % sur peu
-              de lancers, mais elle <strong>se rapproche de 0,5</strong> quand on répète : c&apos;est la <strong>loi des grands nombres</strong>.
+              Pièce équilibrée : <span className="font-mono">P(Pile) = 1/2</span>. Plus on répète, plus la fréquence{' '}
+              <strong>se rapproche de 0,5</strong> : c&apos;est la <strong>loi des grands nombres</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

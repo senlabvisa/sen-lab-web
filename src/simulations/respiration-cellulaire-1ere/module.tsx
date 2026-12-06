@@ -154,20 +154,12 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À l&apos;<strong>arène nationale</strong>, le lutteur explose pendant 30 secondes de combat. Ses muscles
-              réclament de l&apos;énergie <em>immédiatement</em>. Cette énergie ne vient pas directement du riz du
-              déjeuner : elle vient d&apos;une molécule fabriquée dans chacune de ses cellules, l&apos;<strong>ATP</strong>.
+              À l&apos;<strong>arène nationale</strong>, les muscles du lutteur réclament de l&apos;énergie tout de
+              suite. Elle vient d&apos;une molécule fabriquée dans ses cellules : l&apos;<strong>ATP</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> localiser dans la cellule les étapes de l&apos;oxydation du glucose
-              (glycolyse, cycle de Krebs, chaîne respiratoire), écrire l&apos;<strong>équation bilan</strong> de la
-              respiration cellulaire et comparer son <strong>rendement en ATP</strong> à celui de la fermentation.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-xs text-ink/60 ring-1 ring-emerald-100">
-              <strong>Ne confonds pas :</strong> en 5ème tu as étudié la respiration <strong>ventilatoire</strong> — le
-              trajet de l&apos;air, le diaphragme, les alvéoles. Ici on étudie la respiration{' '}
-              <strong>cellulaire</strong> : ce que la cellule fait du dioxygène une fois qu&apos;il est arrivé, à
-              l&apos;intérieur de la <strong>mitochondrie</strong>.
+              <strong>Objectif :</strong> suivre le glucose jusqu&apos;à la mitochondrie et comparer respiration et
+              fermentation.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -188,9 +180,8 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Au marché, le <strong>lait caillé (soow)</strong> et la pâte à pain sont transformés par des micro-organismes
-            qui travaillent <strong>sans dioxygène</strong> : ils font une <strong>fermentation</strong>. Le muscle du
-            lutteur en fait autant quand le dioxygène n&apos;arrive plus assez vite.
+            Le <strong>soow</strong> et la pâte à pain <strong>fermentent</strong> : des micro-organismes y
+            travaillent sans dioxygène.
           </p>
           <QcmStep
             label="Pour UNE même molécule de glucose, la fermentation (sans O₂) fournit…"
@@ -221,8 +212,7 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Visite les <strong>trois vues</strong>, fais varier le nombre de molécules de glucose, puis{' '}
-            <strong>coupe le dioxygène</strong> pour voir ce qui change. Tourne la scène avec ta souris ou ton doigt.
+            Visite les <strong>3 vues</strong>, fais varier le glucose, puis <strong>coupe le dioxygène</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-pink-100">
             <div className="aspect-[4/3] w-full">
@@ -283,8 +273,7 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
             <Stat label={aerobie ? 'H₂O formée' : 'Acide lactique'} value={`${aerobie ? courant.h2o : courant.lactate}`} />
           </div>
           <p className="mt-2 text-xs text-ink/50">
-            Rendement actuel : <strong>{aerobie ? ATP_RESPIRATION : ATP_FERMENTATION} ATP par glucose</strong>{' '}
-            {aerobie ? '(oxydation complète)' : '(le glucose n’est dégradé qu’en acide lactique)'}.
+            Rendement : <strong>{aerobie ? ATP_RESPIRATION : ATP_FERMENTATION} ATP par glucose</strong>.
           </p>
 
           <div className="mt-4 flex justify-end">
@@ -309,8 +298,7 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici le bilan pour les <strong>{glucose} molécule{glucose > 1 ? 's' : ''} de glucose</strong> que tu as
-            choisies, selon que la cellule dispose ou non de dioxygène.
+            Bilan pour <strong>{glucose} molécule{glucose > 1 ? 's' : ''} de glucose</strong> :
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -356,20 +344,13 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
             C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie (≈ 36 ATP)
             <br />
             <strong>Fermentation lactique :</strong> C₆H₁₂O₆ → 2 acide lactique + énergie (2 ATP), sans dioxygène.
-            <br />
-            <span className="text-emerald-800/80">
-              La respiration rapporte {ATP_RESPIRATION / ATP_FERMENTATION} fois plus d&apos;ATP par glucose : ces{' '}
-              {ATP_RESPIRATION} ATP se répartissent en 2 (glycolyse) + 2 (cycle de Krebs) + ≈ 32 (chaîne
-              respiratoire).
-            </span>
           </div>
           <p className="mt-3 text-sm text-ink/70">
             Ton hypothèse de départ était{' '}
             <strong className={hypo === 'beaucoup-moins' ? 'text-emerald-700' : 'text-alert-700'}>
               {hypo === 'beaucoup-moins' ? 'correcte' : 'à corriger'}
             </strong>{' '}
-            : sans dioxygène, le glucose n&apos;est dégradé qu&apos;<strong>en partie</strong>, donc la cellule ne
-            récupère que <strong>2 ATP</strong> au lieu de <strong>36</strong>.
+            : sans dioxygène, <strong>2 ATP</strong> au lieu de <strong>36</strong>.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -446,29 +427,15 @@ export function RespirationCellulaire1ere({ onComplete, busy }: SimulationModule
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              La <strong>respiration cellulaire</strong> est l&apos;oxydation complète du glucose :
-              <br />
-              <strong>C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie (≈ 36 ATP)</strong>.
-            </p>
-            <p>
-              Elle se fait en trois temps : <strong>glycolyse</strong> dans le cytoplasme (2 ATP),{' '}
-              <strong>cycle de Krebs</strong> dans la matrice de la mitochondrie (2 ATP) et{' '}
-              <strong>chaîne respiratoire</strong> sur les <strong>crêtes</strong> de la membrane interne (≈ 32 ATP).
-              Selon les manuels, on écrit 36 à 38 ATP.
-            </p>
-            <p>
-              Sans dioxygène, la cellule s&apos;arrête à la <strong>fermentation lactique</strong> : 2 ATP seulement et
-              de l&apos;<strong>acide lactique</strong> — c&apos;est lui qui donne les courbatures du lutteur. Les
-              bactéries du <strong>lait caillé (soow)</strong> font la même fermentation ; la levure du{' '}
-              <strong>pain</strong>, elle, fait une fermentation alcoolique (2 ATP aussi). La respiration est donc{' '}
-              <strong>18 fois plus rentable</strong>.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
-              <strong>À ne pas confondre :</strong> la respiration <strong>ventilatoire</strong> (TP de 5ème) fait
-              entrer l&apos;air dans les poumons ; la respiration <strong>cellulaire</strong>, étudiée ici, utilise ce
-              dioxygène dans les <strong>mitochondries</strong> de toutes les cellules pour fabriquer l&apos;ATP.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Respiration</strong> : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ≈ 36 ATP (Krebs et chaîne
+                respiratoire dans la <strong>mitochondrie</strong>).
+              </li>
+              <li>
+                <strong>Sans O₂</strong> : fermentation lactique, 2 ATP et de l&apos;acide lactique (courbatures).
+              </li>
+            </ul>
             <p className="text-xs text-ink/50">
               Score : {scoreDetail.exploration}/30 pour l&apos;exploration (3 vues + test sans O₂),{' '}
               {scoreDetail.hypothese}/10 pour l&apos;hypothèse, {scoreDetail.qcm}/60 pour le QCM.

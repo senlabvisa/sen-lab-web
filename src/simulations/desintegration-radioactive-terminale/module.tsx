@@ -88,8 +88,8 @@ export function DesintegrationRadioactiveTerminale({ onComplete, busy }: Simulat
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le <strong>Carbone 14</strong> est radioactif : il se désintègre lentement. Sa <strong>demi-vie</strong> est de{' '}
-              <strong>5730 ans</strong>. C&apos;est ce qui permet de <strong>dater</strong> les vestiges en archéologie.
+              Le <strong>Carbone 14</strong> se désintègre lentement : sa <strong>demi-vie</strong> est de{' '}
+              <strong>5730 ans</strong>. Il sert à <strong>dater</strong> les vestiges en archéologie.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
               <strong>Objectif :</strong> comprendre la demi-vie et lire la courbe de décroissance{' '}
@@ -113,9 +113,6 @@ export function DesintegrationRadioactiveTerminale({ onComplete, busy }: Simulat
             </CardTitle>
             <Badge tone="physique">1/3</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Au bout d&apos;<strong>une</strong> demi-vie (5730 ans), quelle proportion de Carbone 14 reste-t-il, selon toi ?
-          </p>
           <QcmStep
             label="Après une demi-vie, il reste…"
             tone="amber"
@@ -144,8 +141,7 @@ export function DesintegrationRadioactiveTerminale({ onComplete, busy }: Simulat
             <Badge tone="physique">2/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais avancer le temps. Le point rouge suit la courbe. Repère les <strong>demi-vies</strong> : à 5730 ans il reste 50 %, à 11 460 ans
-            25 %…
+            Fais avancer le temps et repère les <strong>demi-vies</strong> sur la courbe.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -220,9 +216,8 @@ export function DesintegrationRadioactiveTerminale({ onComplete, busy }: Simulat
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La <strong>demi-vie</strong> est le temps pour que la moitié des noyaux se désintègrent. Après 1 T½ il reste 50 %, après 2 T½{' '}
-              <strong>25 %</strong>, après 3 T½ 12,5 %… La décroissance est <strong>exponentielle</strong> (jamais nulle), d&apos;où la datation
-              jusqu&apos;à ~50 000 ans.
+              Après chaque <strong>demi-vie</strong>, il reste la moitié des noyaux : 50 %, puis{' '}
+              <strong>25 %</strong>, puis 12,5 %… La décroissance est <strong>exponentielle</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

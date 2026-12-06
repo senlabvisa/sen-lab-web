@@ -117,8 +117,8 @@ export function EnergieElectrique3eme({ onComplete, busy }: SimulationModuleProp
               recharges des crédits, et chaque appareil branché les fait baisser.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> découvrir comment se calcule la <strong>puissance</strong> d&apos;un appareil
-              (P = U × I, en watts) et l&apos;<strong>énergie</strong> qu&apos;il consomme (E = P × t, en kWh).
+              <strong>Objectif :</strong> calculer la <strong>puissance</strong> et l&apos;<strong>énergie</strong>{' '}
+              consommée par un appareil.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -138,10 +138,6 @@ export function EnergieElectrique3eme({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, l&apos;énergie consommée par un appareil (ce que compte le Woyofal) dépend
-            de quoi ?
-          </p>
           <QcmStep
             label="Mon hypothèse : l'énergie consommée dépend de…"
             tone="amber"
@@ -170,8 +166,7 @@ export function EnergieElectrique3eme({ onComplete, busy }: SimulationModuleProp
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un appareil (sa puissance change), ou règle toi-même la tension U et l&apos;intensité I. Observe le
-            courant, la lampe qui s&apos;allume et la puissance P = U × I. Tourne la scène avec ta souris / ton doigt.
+            Choisis un appareil ou règle U et I, puis observe la puissance P = U × I.
           </p>
 
           <div className="mb-3 grid grid-cols-3 gap-2">
@@ -245,8 +240,7 @@ export function EnergieElectrique3eme({ onComplete, busy }: SimulationModuleProp
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Sur le secteur 220 V, voici l&apos;énergie consommée par chaque appareil pendant{' '}
-            <strong>{hours} h</strong>, et son coût Woyofal ({TARIF} F/kWh). E = P × t.
+            Règle la durée t : <strong>E = P × t</strong>, payée {TARIF} F/kWh.
           </p>
 
           <div className="mb-3">
@@ -287,8 +281,7 @@ export function EnergieElectrique3eme({ onComplete, busy }: SimulationModuleProp
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-100">
-            Rappel : <strong>1 kWh</strong> = un appareil de <strong>1000 W</strong> allumé pendant <strong>1 h</strong>.
-            Le fer (1000 W) épuise donc ton crédit Woyofal bien plus vite que la lampe (60 W).
+            <strong>1 kWh</strong> = un appareil de <strong>1000 W</strong> allumé pendant <strong>1 h</strong>.
           </p>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -363,9 +356,8 @@ export function EnergieElectrique3eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La puissance s&apos;obtient par <strong>P = U × I</strong> (watts). L&apos;énergie consommée dépend de la
-              puissance <em>et</em> de la durée : <strong>E = P × t</strong>, comptée en <strong>kWh</strong> par ton
-              compteur Woyofal. Un fer à repasser (1000 W) épuise ton crédit bien plus vite qu&apos;une lampe (60 W).
+              <strong>P = U × I</strong> (en watts) et <strong>E = P × t</strong> : l&apos;énergie dépend de la
+              puissance <em>et</em> de la durée. Le Woyofal la compte en <strong>kWh</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

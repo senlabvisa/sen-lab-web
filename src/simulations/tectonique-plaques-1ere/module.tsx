@@ -90,11 +90,10 @@ export function TectoniquePlaques1ere({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La <strong>lithosphère</strong> est découpée en <strong>plaques</strong> qui se déplacent lentement sur le manteau. À leurs{' '}
-              <strong>frontières</strong>, l&apos;énergie s&apos;accumule puis se libère : séismes et reliefs.
+              La <strong>lithosphère</strong> est découpée en <strong>plaques</strong> qui se déplacent lentement sur le manteau.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> comprendre pourquoi séismes et montagnes se concentrent aux frontières de plaques.
+              <strong>Objectif :</strong> comprendre où et pourquoi se forment séismes et montagnes.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -114,7 +113,6 @@ export function TectoniquePlaques1ere({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
             <Badge tone="svt">1/3</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">Selon toi, où se produisent surtout les séismes sur Terre ?</p>
           <QcmStep
             label="Les séismes se concentrent…"
             tone="action"
@@ -143,8 +141,7 @@ export function TectoniquePlaques1ere({ onComplete, busy }: SimulationModuleProp
             <Badge tone="svt">2/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Augmente la tension à la frontière : les plaques se rapprochent, une chaîne de montagnes se soulève.{' '}
-            <strong>Dépasse 70 %</strong> pour déclencher un séisme.
+            Augmente la tension et <strong>dépasse 70 %</strong> pour déclencher un séisme.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -226,7 +223,7 @@ export function TectoniquePlaques1ere({ onComplete, busy }: SimulationModuleProp
           <div className="space-y-3 text-ink/80">
             <p>
               Séismes et reliefs se concentrent aux <strong>frontières de plaques</strong>. La <strong>convergence</strong> accumule de la
-              tension qui se libère en séismes et soulève des montagnes. Le centre des plaques, lui, reste calme.
+              tension qui se libère en séismes et soulève des montagnes.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

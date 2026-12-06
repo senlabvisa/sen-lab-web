@@ -106,13 +106,12 @@ export function Trigonometrie3eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Comment mesurer la hauteur d&apos;un <strong>minaret</strong> ou d&apos;un <strong>cocotier</strong> sans y
-              grimper ? On se place à distance, on <strong>vise le sommet</strong> et on mesure l&apos;angle. La
-              trigonométrie fait le reste.
+              Comment mesurer un <strong>minaret</strong> ou un <strong>cocotier</strong> sans y grimper ? On{' '}
+              <strong>vise le sommet</strong>, on mesure l&apos;angle : la trigonométrie fait le reste.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> explorer le cercle trigonométrique et comprendre les trois rapports
-              <strong> sin α</strong>, <strong>cos α</strong> et <strong>tan α</strong> dans le triangle rectangle.
+              <strong>Objectif :</strong> explorer le cercle trigonométrique et les rapports
+              <strong> sin α</strong>, <strong>cos α</strong> et <strong>tan α</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -132,10 +131,6 @@ export function Trigonometrie3eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si l&apos;angle de visée α <strong>augmente</strong> (de 0° vers 90°), que devient le
-            sinus de α (sin α) ?
-          </p>
           <QcmStep
             label="Mon hypothèse : quand α augmente de 0° à 90°, sin α…"
             tone="violet"
@@ -164,8 +159,7 @@ export function Trigonometrie3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Bouge le curseur : le point M(cos α ; sin α) tourne sur le cercle. Regarde le côté opposé (vert), le côté
-            adjacent (bleu) et l&apos;hypoténuse (violet). Tourne la scène avec ta souris / ton doigt.
+            Bouge le curseur et compare l&apos;opposé (vert), l&apos;adjacent (bleu) et l&apos;hypoténuse (violet).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -190,7 +184,7 @@ export function Trigonometrie3eme({ onComplete, busy }: SimulationModuleProps) {
           <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
             <Stat label="sin α" value={cur.sin.toFixed(2)} />
             <Stat label="cos α" value={cur.cos.toFixed(2)} />
-            <Stat label="tan α" value={angle >= 90 ? '∞' : cur.tan.toFixed(2)} />
+            <Stat label="tan α" value={angle >= 90 ? 'non définie' : cur.tan.toFixed(2)} />
           </div>
           <div className="mt-4 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1 text-xs text-ink/50">
@@ -213,7 +207,7 @@ export function Trigonometrie3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici les valeurs aux angles remarquables. Remarque que sin α grandit avec α, et que sin²α + cos²α = 1.
+            Angles remarquables : vérifie que sin²α + cos²α = 1.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -233,16 +227,13 @@ export function Trigonometrie3eme({ onComplete, busy }: SimulationModuleProps) {
                       <td className="px-4 py-2 font-semibold">{ang}°</td>
                       <td className="px-4 py-2 font-mono">{t.cos.toFixed(2)}</td>
                       <td className="px-4 py-2 font-mono">{t.sin.toFixed(2)}</td>
-                      <td className="px-4 py-2 font-mono">{ang >= 90 ? '∞' : t.tan.toFixed(2)}</td>
+                      <td className="px-4 py-2 font-mono">{ang >= 90 ? 'non définie' : t.tan.toFixed(2)}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-sky-50 p-3 text-xs text-sky-900 ring-1 ring-sky-100">
-            Pour α = 30° : cos α ≈ 0,87 (c&apos;est √3/2) et sin α = 0,50 (c&apos;est 1/2). On vérifie 0,87² + 0,50² ≈ 1.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Re-tester

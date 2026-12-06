@@ -112,13 +112,10 @@ export function SourcesLumiere5eme({ onComplete, busy }: SimulationModuleProps) 
           <div className="space-y-3 text-ink/80">
             <p>
               Le <strong>Soleil</strong> produit sa propre lumière : c&apos;est une <strong>source primaire</strong>.
-              Cette lumière se propage en <strong>ligne droite</strong>. Quand elle rencontre le tronc{' '}
-              <strong>opaque</strong> d&apos;un baobab, elle ne le traverse pas : derrière l&apos;arbre se forme une{' '}
-              <strong>ombre</strong>.
+              Derrière le tronc <strong>opaque</strong> d&apos;un baobab se forme une <strong>ombre</strong>.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> déplace la source de lumière et observe comment l&apos;ombre du baobab sur le
-              mur grandit ou rétrécit. À midi l&apos;ombre est courte, le soir elle s&apos;allonge.
+              <strong>Objectif :</strong> déplacer la source et voir comment l&apos;ombre du baobab change.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -138,10 +135,6 @@ export function SourcesLumiere5eme({ onComplete, busy }: SimulationModuleProps) 
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si tu <strong>rapproches</strong> la source de lumière du baobab, l&apos;ombre sur le
-            mur deviendra…
-          </p>
           <QcmStep
             label="Mon hypothèse : en rapprochant la source de l'objet, l'ombre devient…"
             tone="amber"
@@ -170,9 +163,7 @@ export function SourcesLumiere5eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Glisse la source de la position <strong>loin</strong> à <strong>proche</strong> du baobab. Suis les rayons
-            jaunes : ils vont tout droit et dessinent l&apos;ombre sur le mur. Tourne la scène avec ta souris / ton
-            doigt.
+            Glisse la source de <strong>loin</strong> à <strong>proche</strong> du baobab.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -245,9 +236,8 @@ export function SourcesLumiere5eme({ onComplete, busy }: SimulationModuleProps) 
               </table>
             </div>
             <p className="rounded-xl bg-blue-50 p-3 text-blue-900 ring-1 ring-blue-100">
-              Les rayons partent de la source en <strong>ligne droite</strong>. Le baobab opaque les arrête : derrière
-              lui, aucune lumière n&apos;arrive sur le mur → c&apos;est l&apos;<strong>ombre portée</strong>. Plus la
-              source est proche, plus le cône d&apos;ombre s&apos;élargit sur le mur.
+              La lumière va en <strong>ligne droite</strong> : le baobab opaque l&apos;arrête et forme l&apos;
+              <strong>ombre portée</strong>.
             </p>
           </div>
           <div className="mt-5 flex justify-end gap-2">
@@ -326,10 +316,9 @@ export function SourcesLumiere5eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La lumière se propage en <strong>ligne droite</strong> dans l&apos;air. Derrière un objet{' '}
-              <strong>opaque</strong> qu&apos;elle ne traverse pas, il se forme une <strong>ombre</strong>. Rapprocher
-              la source <strong>agrandit</strong> l&apos;ombre. Le Soleil est une <strong>source primaire</strong> ; la
-              Lune ou un mur éclairé sont des <strong>objets diffusants</strong>.
+              La lumière se propage en <strong>ligne droite</strong> : derrière un objet <strong>opaque</strong> se
+              forme une <strong>ombre</strong>, plus grande si la source est proche. Le Soleil est une{' '}
+              <strong>source primaire</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

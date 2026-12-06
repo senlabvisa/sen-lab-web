@@ -142,14 +142,10 @@ export function CycleVie6eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans la cour d&apos;une maison à <strong>Kaolack</strong>, la poule couve ses œufs pendant trois
-              semaines. Sous elle, la température reste à <strong>37,8 °C</strong>… mais personne ne voit ce qui se
-              passe dans la coquille.
+              À <strong>Kaolack</strong>, la poule couve ses œufs trois semaines. Que se passe-t-il dans la coquille ?
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> ouvrir l&apos;œuf en 3D et observer, jour après jour, comment l&apos;embryon
-              se forme jusqu&apos;à l&apos;<strong>éclosion au 21e jour</strong>, puis comprendre pourquoi le cycle de
-              vie est <strong>circulaire</strong>.
+              <strong>Objectif :</strong> suivre l&apos;embryon jour après jour, jusqu&apos;à l&apos;éclosion.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -170,8 +166,7 @@ export function CycleVie6eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="action">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            L&apos;incubation dure <strong>21 jours</strong>. Avant d&apos;observer : selon toi, au bout de combien de
-            temps le <strong>cœur</strong> du futur poussin commence-t-il à battre ?
+            L&apos;incubation dure <strong>21 jours</strong>.
           </p>
           <QcmStep
             label="Le cœur commence à battre…"
@@ -201,8 +196,7 @@ export function CycleVie6eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="action">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais glisser le curseur du <strong>jour 0 au jour 21</strong>. Regarde le jaune diminuer, les vaisseaux
-            rouges apparaître, puis l&apos;embryon grandir. Tourne l&apos;œuf avec ta souris / ton doigt.
+            Fais glisser le curseur du <strong>jour 0 au jour 21</strong> et regarde l&apos;embryon grandir.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -262,9 +256,6 @@ export function CycleVie6eme({ onComplete, busy }: SimulationModuleProps) {
             <CardTitle>Étape 3 — Ton journal d&apos;incubation</CardTitle>
             <Badge tone="action">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Voici ce que tu as observé dans la coquille, puis ce qui se passe <strong>après</strong> l&apos;éclosion.
-          </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
               <thead className="bg-emerald-50 text-xs uppercase tracking-wider text-emerald-700">
@@ -369,18 +360,9 @@ export function CycleVie6eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans l&apos;œuf couvé, le <strong>cœur bat dès le 3e jour</strong>. Le <strong>jaune</strong> n&apos;est
-              pas le poussin : c&apos;est sa <strong>réserve de nourriture</strong>. L&apos;éclosion a lieu au{' '}
-              <strong>21e jour</strong>.
-            </p>
-            <p>
-              Ensuite : <strong>poussin → poulette → poule adulte</strong> vers 5 mois, qui pond un nouvel œuf. Le cycle
-              de vie est <strong>circulaire</strong> : naître, grandir, se reproduire — c&apos;est ce qui permet à
-              l&apos;espèce de se perpétuer.
-            </p>
-            <p className="text-sm text-ink/60">
-              Score : exploration des 6 stades ({Math.min(30, seen.size * 6)}/30) + hypothèse ({hypo === 'j3' ? 10 : 0}
-              /10) + QCM ({score - Math.min(30, seen.size * 6) - (hypo === 'j3' ? 10 : 0)}/60).
+              Le <strong>cœur bat dès le 3e jour</strong>, le <strong>jaune</strong> est la réserve de nourriture et
+              l&apos;éclosion a lieu au <strong>21e jour</strong>. Poussin → poulette → poule qui pond : le cycle est{' '}
+              <strong>circulaire</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

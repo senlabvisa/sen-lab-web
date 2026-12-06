@@ -129,17 +129,12 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Une <strong>mangue</strong> qui se détache du manguier perd de la hauteur et gagne de la vitesse. Elle
-              échange de l&apos;<strong>énergie potentielle de pesanteur</strong> E<sub>pp</sub> = m·g·h contre de
-              l&apos;<strong>énergie cinétique</strong> E<sub>c</sub> = ½·m·v².
-            </p>
-            <p>
-              Leur somme s&apos;appelle l&apos;<strong>énergie mécanique</strong> : E<sub>m</sub> = E<sub>c</sub> +
-              E<sub>pp</sub>. Tu vas lâcher une bille sur un toboggan et suivre les trois énergies en direct, en joules.
+              Une <strong>mangue</strong> qui tombe perd de la hauteur et gagne de la vitesse : E<sub>pp</sub> = m·g·h
+              se change en E<sub>c</sub> = ½·m·v².
             </p>
             <p className="rounded-xl bg-science-50 p-3 text-sm text-science-700 ring-1 ring-science-100">
-              <strong>Objectif :</strong> découvrir ce que devient E<sub>m</sub> pendant le mouvement, sans puis avec
-              frottements. À Dakar, g = <strong>9,78 m/s²</strong>.
+              <strong>Objectif :</strong> suivre E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub> sans puis avec
+              frottements.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -159,10 +154,6 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : la bille descend le toboggan <strong>sans aucun frottement</strong>. À ton avis, que
-            devient son énergie mécanique E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub> pendant la descente ?
-          </p>
           <QcmStep
             label="Mon hypothèse : pendant la descente sans frottement, Em…"
             tone="science"
@@ -191,12 +182,7 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Change la hauteur de lâcher et la masse, puis observe les trois barres : elles rejoignent leur valeur en
-            douceur. La bille <strong>laisse sa trace</strong> sur le rail, et deux <strong>billes fantômes</strong>{' '}
-            marquent la hauteur de lâcher h₀. Regarde si la bille les rejoint. La carte «&nbsp;Énergie
-            mécanique&nbsp;» compare E<sub>m</sub> au départ et E<sub>m</sub> maintenant : l&apos;écart, c&apos;est
-            l&apos;énergie dissipée. Ensuite, monte le curseur de frottement. Tourne la scène avec ta souris ou ton
-            doigt.
+            Change la hauteur et la masse, puis le frottement, et surveille la barre orange E<sub>m</sub>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-science-100">
             <div className="aspect-[4/3] w-full">
@@ -271,8 +257,8 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
 
           <p className="mt-3 rounded-xl bg-science-50 p-3 text-xs text-science-700 ring-1 ring-science-100">
             {mu === 0
-              ? "μ = 0 : la barre orange Em reste exactement sur le trait. Ec et Epp s'échangent, leur somme ne change pas."
-              : "μ > 0 : le rail frotte. À chaque aller-retour la barre Em descend sous le trait — l'énergie part en chaleur."}
+              ? 'μ = 0 : la barre Em reste sur le trait.'
+              : "μ > 0 : la barre Em descend, l'énergie part en chaleur."}
           </p>
 
           <div className="mt-4 flex items-center justify-between gap-2">
@@ -304,8 +290,7 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Descente <strong>sans frottement</strong> pour m = {mass.toFixed(2)} kg lâchée de h₀ = {h0.toFixed(1)} m.
-            Lis la dernière colonne de haut en bas.
+            Sans frottement, m = {mass.toFixed(2)} kg, h₀ = {h0.toFixed(1)} m : lis la colonne E<sub>m</sub>.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -333,15 +318,12 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
           </div>
           <div className="mt-3 space-y-2 text-sm text-ink/75">
             <p className="rounded-xl bg-amber-50 p-3 ring-1 ring-amber-100">
-              La colonne E<sub>m</sub> ne bouge pas : <strong>{em0.toFixed(2)} J</strong> du début à la fin. C&apos;est
-              la <strong>conservation de l&apos;énergie mécanique</strong>. En bas, tout est cinétique donc
-              ½mv² = mgh₀, d&apos;où v = √(2·g·h₀) = <strong>{vBas.toFixed(2)} m/s</strong> — une valeur qui ne dépend
-              pas de la masse.
+              E<sub>m</sub> reste à <strong>{em0.toFixed(2)} J</strong>. En bas, v = √(2·g·h₀) ={' '}
+              <strong>{vBas.toFixed(2)} m/s</strong>, quelle que soit la masse.
             </p>
             <p className="rounded-xl bg-rose-50 p-3 ring-1 ring-rose-100">
-              Avec μ = {mu.toFixed(2)}, le rail dissipe μ·m·g·d sur les d = {xStart.toFixed(2)} m de descente, soit{' '}
-              <strong>{perte.toFixed(2)} J</strong> : en bas il ne reste plus que{' '}
-              <strong>{Math.max(0, em0 - perte).toFixed(2)} J</strong> d&apos;énergie mécanique.
+              Avec μ = {mu.toFixed(2)} : <strong>{perte.toFixed(2)} J</strong> dissipés, il reste{' '}
+              <strong>{Math.max(0, em0 - perte).toFixed(2)} J</strong> en bas.
             </p>
           </div>
           <div className="mt-5 flex justify-end gap-2">
@@ -418,20 +400,9 @@ export function EnergieMecanique1ere({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              E<sub>c</sub> = ½·m·v² · E<sub>pp</sub> = m·g·h · E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub>.
-              <strong> Sans frottement, E<sub>m</sub> se conserve</strong> : la barre orange ne bouge pas. Ce que
-              E<sub>pp</sub> perd, E<sub>c</sub> le gagne — et réciproquement à la remontée.
-            </p>
-            <p>
-              <strong>Avec frottement</strong>, le travail des forces de frottement est résistant : E<sub>m</sub>{' '}
-              diminue et l&apos;énergie perdue se retrouve en chaleur. C&apos;est pour cela qu&apos;un car rapide qui
-              freine longuement chauffe ses tambours, et qu&apos;une bille réelle finit toujours par s&apos;arrêter en
-              bas du toboggan.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-science-100">
-              Détail du score : exploration des hauteurs {Math.min(20, heightsTried.size * 7)}/20 · frottements testés{' '}
-              {usedFriction ? 10 : 0}/10 · hypothèse {hypo === 'constante' ? 10 : 0}/10 · QCM{' '}
-              {(qBas === 'tout-ec' ? 20 : 0) + (qMasse === 'inchangee' ? 20 : 0) + (qFrot === 'diminue' ? 20 : 0)}/60.
+              <strong>Sans frottement, E<sub>m</sub> = E<sub>c</sub> + E<sub>pp</sub> se conserve</strong> : ce que
+              E<sub>pp</sub> perd, E<sub>c</sub> le gagne. <strong>Avec frottement</strong>, E<sub>m</sub> diminue :
+              l&apos;énergie perdue part en chaleur.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

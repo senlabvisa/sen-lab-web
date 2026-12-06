@@ -119,14 +119,12 @@ export function PoidsMasse3eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au marché, on suspend un sac d&apos;<strong>arachides</strong> à un <strong>dynamomètre</strong> : le
-              ressort s&apos;allonge et l&apos;aiguille indique une force en newtons. Cette force, c&apos;est le{' '}
-              <strong>poids</strong>.
+              Au marché, on suspend un sac d&apos;<strong>arachides</strong> à un <strong>dynamomètre</strong> : il
+              indique son <strong>poids</strong>, en newtons.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> découvrir la relation <strong>P = m · g</strong> et comprendre la différence
-              entre la <strong>masse</strong> (en kg, invariable) et le <strong>poids</strong> (en newtons, qui dépend du
-              lieu).
+              <strong>Objectif :</strong> découvrir <strong>P = m · g</strong> et distinguer <strong>masse</strong> et{' '}
+              <strong>poids</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -147,8 +145,7 @@ export function PoidsMasse3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            On transporte le même sac d&apos;arachides de la Terre vers la Lune. Selon toi, qu&apos;est-ce qui{' '}
-            <strong>change</strong> ?
+            On emporte le même sac de la Terre vers la Lune.
           </p>
           <QcmStep
             label="Mon hypothèse : en allant sur la Lune, ce qui change c'est…"
@@ -178,8 +175,7 @@ export function PoidsMasse3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais varier la masse et choisis le lieu. Observe le ressort qui s&apos;allonge et le poids lu. Tourne la
-            scène avec ta souris / ton doigt.
+            Règle la masse, change de lieu et enregistre tes pesées.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -239,8 +235,7 @@ export function PoidsMasse3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare tes pesées. À masse égale, le poids change avec le lieu (car g change) : la{' '}
-            <strong>masse reste la même</strong>, le <strong>poids varie</strong>.
+            Compare le poids d&apos;une même masse selon le lieu.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -351,10 +346,9 @@ export function PoidsMasse3eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le <strong>poids</strong> se calcule par <strong>P = m · g</strong> (en newtons). Un{' '}
-              <strong>dynamomètre</strong> mesure une force : le poids. La <strong>masse</strong> (en kg) ne change
-              jamais, mais le poids dépend du lieu car <strong>g</strong> varie : 9,8 sur Terre, 9,78 à Dakar, 1,6 sur la
-              Lune.
+              Le <strong>poids</strong> (en newtons) se calcule par <strong>P = m · g</strong>. La{' '}
+              <strong>masse</strong> (en kg) ne change pas, mais le poids dépend du lieu car <strong>g</strong> varie
+              (9,8 N/kg sur Terre, 1,6 N/kg sur la Lune).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

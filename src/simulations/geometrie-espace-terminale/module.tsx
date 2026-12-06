@@ -205,15 +205,12 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Sur le chantier de <strong>Diamniadio</strong>, un bloc de béton cubique doit être taillé selon un plan
-              précis pour recevoir une <strong>toiture inclinée</strong> qui portera un panneau solaire. On repère le
-              bloc dans le repère <strong>(A ; ı⃗, ȷ⃗, k⃗)</strong> : c&apos;est le cube ABCDEFGH dont les sommets ont
-              pour coordonnées des 0 et des 1.
+              À <strong>Diamniadio</strong>, on taille un bloc de béton cubique selon un plan pour poser une toiture
+              inclinée.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> piloter le plan de coupe <strong>(P) : ax + by + cz + d = 0</strong> grâce à
-              son <strong>vecteur normal n⃗(a ; b ; c)</strong> et au nombre d, puis observer la{' '}
-              <strong>section</strong> du cube — triangle, quadrilatère, pentagone ou hexagone.
+              <strong>Objectif :</strong> orienter le plan <strong>ax + by + cz + d = 0</strong> et observer la
+              section du cube.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -233,10 +230,6 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : quand on coupe un cube par un plan, quelles formes la{' '}
-            <strong>section</strong> peut-elle prendre ?
-          </p>
           <QcmStep
             label="Mon hypothèse : la section d'un cube par un plan est…"
             tone="violet"
@@ -266,10 +259,7 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle le vecteur normal <strong>n⃗(a ; b ; c)</strong> — la flèche rouge, toujours perpendiculaire à la
-            section orange — puis fais glisser <strong>d</strong> pour déplacer le plan. Tourne la scène avec ta souris
-            ou ton doigt. Essaie d&apos;obtenir un <strong>triangle</strong>, un <strong>quadrilatère</strong> et un{' '}
-            <strong>hexagone</strong>.
+            Règle <strong>n⃗(a ; b ; c)</strong> et <strong>d</strong> pour obtenir trois formes de section.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -299,7 +289,7 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
               className="slider-lab w-full"
             />
             <p className="mt-1 text-[11px] text-ink/55">
-              Le plan coupe le cube seulement si d est entre{' '}
+              Coupe le cube si d est entre{' '}
               <span className="font-mono">{range.dMin.toFixed(2)}</span> et{' '}
               <span className="font-mono">{range.dMax.toFixed(2)}</span>.
             </p>
@@ -335,8 +325,7 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
           </div>
           {!valide && (
             <p className="mt-2 rounded-xl bg-rose-50 p-2 text-xs text-rose-800 ring-1 ring-rose-100">
-              n⃗(0 ; 0 ; 0) est le vecteur nul : ce n&apos;est plus l&apos;équation d&apos;un plan. Remets au moins une
-              composante non nulle.
+              n⃗ nul : ce n&apos;est plus un plan. Remets une composante non nulle.
             </p>
           )}
 
@@ -361,7 +350,7 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Les coupes que tu as enregistrées (cube d&apos;arête 1, donc aires en unités d&apos;aire) :
+            Tes coupes (cube d&apos;arête 1) :
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -392,17 +381,9 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
             </table>
           </div>
           <div className="mt-3 space-y-2 text-sm">
-            <p className="rounded-xl bg-violet-50 p-3 text-violet-900 ring-1 ring-violet-100">
-              <strong>Ce qu&apos;il faut retenir.</strong> Le triplet (a ; b ; c) est un{' '}
-              <strong>vecteur normal</strong> au plan : il donne son orientation. Le nombre d ne change pas
-              l&apos;orientation, il fait <strong>glisser</strong> le plan parallèlement à lui-même — c&apos;est pour ça
-              que la section change de forme quand tu bouges d.
-            </p>
             <p className="rounded-xl bg-sky-50 p-3 text-sky-900 ring-1 ring-sky-100">
-              <strong>Droite et plan.</strong> La grande diagonale (AG) a pour représentation paramétrique{' '}
-              <span className="font-mono">x = t, y = t, z = t</span> (t ∈ ℝ), de vecteur directeur u⃗(1 ; 1 ; 1). Elle
-              est <strong>parallèle</strong> au plan exactement quand n⃗·u⃗ = a + b + c = 0. Avec ton réglage actuel,
-              a + b + c = <span className="font-mono">{a + b + c}</span> →{' '}
+              (AG) : <span className="font-mono">x = t, y = t, z = t</span> est parallèle au plan ⟺ a + b + c = 0.
+              Ici a + b + c = <span className="font-mono">{a + b + c}</span> →{' '}
               <strong>
                 {droite.kind === 'secante'
                   ? `sécante (elle coupe le plan en t = ${droite.t.toFixed(2)})`
@@ -413,10 +394,9 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
               .
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-amber-900 ring-1 ring-amber-100">
-              <strong>Plan et plan.</strong> Ton plan est parallèle à la base (ABC) si n⃗ est colinéaire à k⃗(0 ; 0 ; 1),
-              c&apos;est-à-dire si a = b = 0. Sinon, l&apos;angle entre les deux plans est celui de leurs normales :
-              ici <span className="font-mono">{Number.isFinite(base.angle) ? `${base.angle.toFixed(0)}°` : '—'}</span>.
-              Un panneau solaire à Dakar se cale autour de 15°, la latitude de la ville.
+              Angle avec la base (ABC) :{' '}
+              <span className="font-mono">{Number.isFinite(base.angle) ? `${base.angle.toFixed(0)}°` : '—'}</span>{' '}
+              (panneau solaire à Dakar : ≈ 15°).
             </p>
           </div>
           <div className="mt-5 flex justify-end gap-2">
@@ -491,22 +471,19 @@ export function GeometrieEspaceTerminale({ onComplete, busy }: SimulationModuleP
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              Un plan de l&apos;espace s&apos;écrit <strong>ax + by + cz + d = 0</strong> et{' '}
-              <strong>n⃗(a ; b ; c)</strong> lui est <strong>normal</strong>. Faire varier a, b, c fait{' '}
-              <strong>pivoter</strong> le plan ; faire varier d le fait <strong>glisser</strong>.
-            </p>
-            <p>
-              La section d&apos;un cube est un polygone de <strong>3 à 6 côtés</strong> (jamais plus : le cube n&apos;a
-              que 6 faces). La distance d&apos;un point au plan vaut{' '}
-              <strong>|ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²)</strong>, et une droite de vecteur directeur u⃗ est
-              parallèle au plan si et seulement si <strong>n⃗·u⃗ = 0</strong>.
-            </p>
-            <div className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-violet-100">
-              <strong>Détail du score :</strong> formes de section trouvées {Math.min(20, formes.size * 5)}/20 · coupes
-              enregistrées {Math.min(10, coupes.length * 4)}/10 · hypothèse {hypo === 'poly36' ? 8 : 0}/8 · QCM{' '}
-              {(qNormal === 'normal' ? 22 : 0) + (qDist === 'formule' ? 22 : 0) + (qDroite === 'somme0' ? 18 : 0)}/62.
-            </div>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>n⃗(a ; b ; c)</strong> est normal au plan <strong>ax + by + cz + d = 0</strong> ; d le fait
+                glisser.
+              </li>
+              <li>
+                La section d&apos;un cube a <strong>3 à 6 côtés</strong>.
+              </li>
+              <li>
+                d(M ; P) = <strong>|ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²)</strong> ; droite ∥ plan ⟺{' '}
+                <strong>n⃗·u⃗ = 0</strong>.
+              </li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>
