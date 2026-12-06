@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { LabScene, Organe3D } from '@/components/lab3d';
 import { AttributionModele } from '@/components/anatomie/attribution-modele';
+import { BoutonPleinEcran, CLASSES_REPLI, usePleinEcran } from '@/components/lab/plein-ecran';
 import { modeleUrl, type Organe } from '@/lib/anatomie/organes';
 import { cn } from '@/lib/cn';
 
@@ -70,6 +71,9 @@ export default function Visionneuse({
   const [cleReset, setCleReset] = useState(0);
   const [selectionLocale, setSelectionLocale] = useState<string | null>(null);
   const { active, progress } = useProgress();
+  // Plein écran de TOUTE la visionneuse (outils et fiches compris), pas du
+  // seul canvas : d'où `agrandir={false}` sur la scène.
+  const pleinEcran = usePleinEcran<HTMLDivElement>();
 
   // Composant contrôlé si la page fournit `pointActif`, autonome sinon.
   const selectionId = pointActif !== undefined ? pointActif : selectionLocale;
@@ -113,9 +117,17 @@ export default function Visionneuse({
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-3xl ring-1 ring-night-100">
-        <div className="h-[420px] w-full sm:h-[520px]">
+      <div
+        ref={pleinEcran.ref}
+        className={cn(
+          'relative overflow-hidden rounded-3xl bg-[#FBF7F4] ring-1 ring-night-100',
+          pleinEcran.actif && 'rounded-none',
+          pleinEcran.repli && CLASSES_REPLI,
+        )}
+      >
+        <div className={cn('w-full', pleinEcran.actif ? 'h-full' : 'h-[420px] sm:h-[520px]')}>
           <LabScene
+            agrandir={false}
             cameraPosition={[0, 0, DISTANCE_DEPART]}
             fov={42}
             minDistance={3.5}
@@ -279,7 +291,14 @@ export default function Visionneuse({
           ))}
         </ul>
 
-        <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium italic text-night-500 ring-1 ring-night-100">
+        <BoutonPleinEcran
+          actif={pleinEcran.actif}
+          onClick={pleinEcran.basculer}
+          libelle="la pièce"
+          className="absolute right-3 top-3"
+        />
+
+        <span className="pointer-events-none absolute right-14 top-3.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium italic text-night-500 ring-1 ring-night-100">
           <CircleDot className="h-3 w-3" />
           {organe.nomScientifique}
         </span>
