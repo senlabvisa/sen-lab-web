@@ -134,12 +134,12 @@ export function Digestion5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le riz du <strong>thiéboudiène</strong> et le mil du <strong>laax</strong> sont pleins d&apos;<strong>amidon</strong>. Cette
-              molécule est bien trop grosse pour traverser la paroi de ton intestin : ton corps doit d&apos;abord la découper.
+              Le riz du <strong>thiéboudiène</strong> est plein d&apos;<strong>amidon</strong>, trop gros pour traverser la
+              paroi de ton intestin.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> suivre le bol alimentaire dans le tube digestif, repérer <strong>où</strong> les nutriments passent
-              dans le sang, et <strong>prouver</strong> que la salive digère l&apos;amidon.
+              <strong>Objectif :</strong> suivre le bol alimentaire et <strong>prouver</strong> que la salive digère
+              l&apos;amidon.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -160,12 +160,10 @@ export function Digestion5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Au labo, tu prépares deux tubes d&apos;empois d&apos;amidon de mil. Dans le premier tu ajoutes de la <strong>salive</strong>, dans le
-            second de l&apos;<strong>eau</strong>. Tu les laisses 20 minutes à 37 °C, puis tu verses de l&apos;<strong>eau iodée</strong>.
+            Amidon + <strong>salive</strong> ou amidon + <strong>eau</strong> : 20 min à 37 °C, puis eau iodée.
           </p>
           <p className="mb-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-100">
-            <strong>Rappel :</strong> l&apos;eau iodée devient <strong>bleu-noir</strong> s&apos;il y a de l&apos;amidon, et reste
-            <strong> jaune-orangé</strong> s&apos;il n&apos;y en a plus.
+            Eau iodée : <strong>bleu-noir</strong> = amidon présent ; <strong>jaune-orangé</strong> = plus d&apos;amidon.
           </p>
           <QcmStep
             label="Selon toi, dans quel tube l'eau iodée restera JAUNE-ORANGÉ ?"
@@ -195,10 +193,7 @@ export function Digestion5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Clique sur chaque organe : le bol alimentaire <strong>parcourt le tube</strong> jusqu&apos;à lui, puis il est brassé et rétrécit,
-            car il est digéré. L&apos;organe étudié est <strong>entouré et éclairé</strong>, les autres sont mis en retrait. À gauche de la
-            scène, la fiche te donne le <strong>temps de séjour</strong> réel dans chaque organe. Tourne l&apos;appareil digestif avec ta
-            souris / ton doigt. <strong>Visite les 5 organes.</strong>
+            Clique sur les 5 organes pour y suivre le bol alimentaire.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -236,9 +231,7 @@ export function Digestion5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle la durée d&apos;incubation à 37 °C (la température du corps) : en bas à gauche, la <strong>courbe verte</strong> se trace
-            et montre combien il reste d&apos;amidon minute après minute. Verse ensuite l&apos;<strong>eau iodée</strong> et observe la couleur
-            des deux tubes. Enregistre au moins <strong>deux</strong> essais.
+            Règle la durée, verse l&apos;eau iodée et note au moins <strong>deux</strong> essais.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -373,10 +366,8 @@ export function Digestion5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Trajet : <strong>bouche → œsophage → estomac → intestin grêle → gros intestin</strong>. Des <strong>enzymes</strong> contenues
-              dans les sucs digestifs découpent les gros aliments en <strong>nutriments</strong>. Ton expérience l&apos;a prouvé : avec la
-              salive, l&apos;amidon disparaît (l&apos;eau iodée ne bleuit plus). L&apos;<strong>absorption</strong> a lieu dans l&apos;
-              <strong>intestin grêle</strong> ; le <strong>gros intestin</strong> récupère l&apos;eau.
+              Les <strong>enzymes</strong> (comme celle de la salive) découpent les aliments en <strong>nutriments</strong>.
+              Ceux-ci passent dans le sang au niveau de l&apos;<strong>intestin grêle</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
               <strong>Ton score :</strong> {Math.min(25, seen.size * 5)}/25 pour l&apos;exploration des organes,{' '}

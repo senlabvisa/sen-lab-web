@@ -97,12 +97,10 @@ export function ForcesEquilibre2nde({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À la fête du village, deux équipes s&apos;affrontent au <strong>tir à la corde</strong>. Le nœud au milieu de la corde
-              ne bouge que si une équipe tire plus fort que l&apos;autre.
+              À la fête du village, deux équipes s&apos;affrontent au <strong>tir à la corde</strong>.
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> trouver à quelle condition sur les forces F₁ et F₂ le nœud reste{' '}
-              <strong>en équilibre</strong> (immobile).
+              <strong>Objectif :</strong> trouver quand le nœud reste <strong>en équilibre</strong> (immobile).
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -122,9 +120,6 @@ export function ForcesEquilibre2nde({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
             <Badge tone="physique">1/3</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Si les deux équipes tirent avec <strong>exactement la même force</strong>, que fait le nœud du milieu ?
-          </p>
           <QcmStep
             label="À forces égales, le nœud…"
             tone="science"
@@ -153,8 +148,7 @@ export function ForcesEquilibre2nde({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="physique">2/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais varier F₁ (équipe bleue, gauche) et F₂ (équipe verte, droite). Observe les vecteurs et le nœud.{' '}
-            <strong>Trouve la position d&apos;équilibre</strong> (nœud vert, centré).
+            Règle F₁ et F₂ et <strong>trouve l&apos;équilibre</strong> (nœud vert, centré).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
@@ -244,8 +238,8 @@ export function ForcesEquilibre2nde({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un corps est en <strong>équilibre</strong> quand la somme des forces est nulle. Pour deux forces : <strong>même intensité</strong>,{' '}
-              <strong>sens opposés</strong>. Sinon, le corps se déplace dans le sens de la force la plus grande (la résultante).
+              Deux forces se compensent (<strong>équilibre</strong>) si elles ont la <strong>même intensité</strong> et des{' '}
+              <strong>sens opposés</strong>. Sinon, le corps part dans le sens de la force la plus grande.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

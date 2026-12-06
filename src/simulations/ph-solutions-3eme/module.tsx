@@ -143,8 +143,7 @@ export function PhSolutions3eme({ onComplete, busy }: SimulationModuleProps) {
               <strong>savon</strong> et l&apos;eau de cendre sont <strong>basiques</strong>.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> explorer l&apos;échelle de pH (de 0 à 14) et reconnaître si une solution est
-              acide, neutre ou basique grâce à la couleur de l&apos;indicateur (le BBT).
+              <strong>Objectif :</strong> reconnaître une solution acide, neutre ou basique grâce au pH et au BBT.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -164,9 +163,6 @@ export function PhSolutions3eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : le <strong>jus de citron</strong> a un pH de 2. Selon toi, c&apos;est une solution…
-          </p>
           <QcmStep
             label="Mon hypothèse : une solution de pH 2 (le citron) est…"
             tone="amber"
@@ -195,8 +191,7 @@ export function PhSolutions3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Déplace le curseur de pH et observe la couleur du liquide dans le bécher. Repère-toi sur l&apos;échelle
-            colorée. Tourne la scène avec ta souris / ton doigt.
+            Déplace le curseur de pH et observe la couleur du liquide.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -246,8 +241,7 @@ export function PhSolutions3eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici quelques solutions du quotidien et leur pH. Remarque : plus le pH est petit, plus la solution est
-            acide.
+            Plus le pH est petit, plus la solution est acide.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -362,10 +356,8 @@ export function PhSolutions3eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le <strong>pH</strong> va de 0 à 14. Une solution est <strong>acide si pH &lt; 7</strong> (citron,
-              bissap), <strong>neutre si pH = 7</strong> (eau pure) et <strong>basique si pH &gt; 7</strong> (savon).
-              Plus le pH est <strong>petit</strong>, plus c&apos;est acide. Le BBT est jaune en acide, vert au neutre,
-              bleu en basique.
+              Une solution est <strong>acide si pH &lt; 7</strong>, <strong>neutre si pH = 7</strong> et{' '}
+              <strong>basique si pH &gt; 7</strong>. Plus le pH est <strong>petit</strong>, plus c&apos;est acide.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

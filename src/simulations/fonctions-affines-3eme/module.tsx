@@ -145,10 +145,6 @@ export function FonctionsAffines3eme({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si on <strong>augmente l&apos;abonnement b</strong> (en gardant le prix du kWh fixe), que fait la droite
-            dans le repère ?
-          </p>
           <QcmStep
             label="Quand b augmente, la droite…"
             tone="violet"
@@ -177,8 +173,7 @@ export function FonctionsAffines3eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Bouge <strong>a</strong> (la pente) et <strong>b</strong> (l&apos;ordonnée à l&apos;origine). Observe : le point violet (0 ; b)
-            est là où la droite coupe l&apos;axe vertical ; le triangle vert/orange montre que si tu avances de +1, tu montes de a.
+            Bouge <strong>a</strong> et <strong>b</strong>, et regarde comment la droite se déplace.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -219,9 +214,6 @@ export function FonctionsAffines3eme({ onComplete, busy }: SimulationModuleProps
               />
             </div>
           </div>
-          <div className="mt-3 rounded-xl bg-violet-50 p-3 text-xs text-ink/70 ring-1 ring-violet-100">
-            <strong>Observe :</strong> b déplace la droite verticalement (translation), a change son inclinaison. Combinaisons essayées : {tried.size}
-          </div>
           <div className="mt-4 flex justify-end">
             <Button variant="gradient" disabled={tried.size < 3} onClick={() => setStep('application')}>
               {tried.size < 3 ? `Essaie ${3 - tried.size} réglage(s) de plus` : 'Appliquer à la facture'}
@@ -238,11 +230,8 @@ export function FonctionsAffines3eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <div className="mb-4 rounded-xl bg-violet-50 p-3 text-sm text-ink/80 ring-1 ring-violet-100">
-            Chez <strong>M. Diop</strong> à Pikine, le tarif Senelec est{' '}
-            <span className="font-mono">y = {PRIX_KWH}·x + {ABONNEMENT}</span> (prix du kWh = {PRIX_KWH} F, abonnement = {ABONNEMENT} F).
-            <p className="mt-2">
-              Combien paiera-t-il pour <strong>{APP_X} kWh</strong> consommés ce mois-ci ?
-            </p>
+            Tarif de <strong>M. Diop</strong> à Pikine : <span className="font-mono">y = {PRIX_KWH}·x + {ABONNEMENT}</span>.
+            Combien paie-t-il pour <strong>{APP_X} kWh</strong> ?
           </div>
           <div className="space-y-2">
             <Label htmlFor="appAns">Montant en F CFA</Label>

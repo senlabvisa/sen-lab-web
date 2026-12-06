@@ -205,19 +205,16 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au <strong>marché de Tilène</strong>, la balance du vendeur de mangues affiche{' '}
-              <span className="font-mono font-bold text-amber-700">3,25 kg</span>. Le sac du voisin, lui, affiche{' '}
-              <span className="font-mono font-bold text-amber-700">3,7 kg</span>. Ces nombres à virgule s&apos;appellent
-              des <strong>nombres décimaux</strong>.
+              Au <strong>marché de Tilène</strong>, la balance affiche{' '}
+              <span className="font-mono font-bold text-amber-700">3,25 kg</span> ; le sac du voisin,{' '}
+              <span className="font-mono font-bold text-amber-700">3,7 kg</span>.
             </p>
             <p className="rounded-xl bg-white/70 p-3 text-center font-mono text-base font-bold text-amber-700 ring-1 ring-amber-100">
               3,25 = 3 + 2/10 + 5/100 = 325/100
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> passer d&apos;une <strong>fraction</strong> à son{' '}
-              <strong>écriture décimale</strong> par la division, reconnaître les rangs (
-              <strong>dixièmes, centièmes, millièmes</strong>), placer un décimal sur une{' '}
-              <strong>droite graduée</strong> et <strong>comparer</strong> deux décimaux sans se tromper.
+              <strong>Objectif :</strong> passer d&apos;une <strong>fraction</strong> à un <strong>décimal</strong>,
+              puis placer et <strong>comparer</strong> des décimaux.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -238,8 +235,8 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fatou repart avec <strong className="font-mono">3,25 kg</strong> de mangues. Moussa repart avec{' '}
-            <strong className="font-mono">3,7 kg</strong>. Ils paient le même prix au kilo : 750 F CFA.
+            Fatou a <strong className="font-mono">3,25 kg</strong> de mangues, Moussa{' '}
+            <strong className="font-mono">3,7 kg</strong>.
           </p>
           <QcmStep
             label="Avant de manipuler : qui a le plus de mangues ?"
@@ -270,9 +267,7 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compose un nombre avec les trois curseurs (unités, dixièmes, centièmes), puis <strong>zoome</strong> : chaque
-            intervalle orange devient la droite du dessous. En bas, les deux réglettes montrent la <strong>même</strong>{' '}
-            unité coupée en 10 puis en 100. Tourne la scène avec ta souris ou ton doigt.
+            Compose un nombre avec les curseurs, puis <strong>zoome</strong> jusqu&apos;aux centièmes.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -346,13 +341,12 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
               = {u} + {d}/10 + {c}/100 = {cents}/100
             </div>
             <div className="mt-1 text-xs text-ink/60">
-              Fraction décimale : <strong>{cents}/100</strong> — le dénominateur 100 se lit « centièmes ».
+              Fraction décimale : <strong>{cents}/100</strong>
             </div>
           </div>
 
           <div className="mt-3 rounded-xl bg-white p-3 text-xs text-ink/70 ring-1 ring-night-100">
-            <strong>Observe :</strong> entre 3 et 4 il y a 10 dixièmes ; entre 3,2 et 3,3 il y a 10 centièmes. On peut
-            toujours zoomer d&apos;un rang. Nombres essayés : <strong>{tried.size}</strong> · Zoom le plus fin atteint :{' '}
+            Nombres essayés : <strong>{tried.size}</strong> · Zoom le plus fin atteint :{' '}
             <strong>{['unité', 'dixième', 'centième'][maxZoom]}</strong> · Relevés notés : <strong>{records.length}</strong>
           </div>
 
@@ -393,8 +387,8 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
           >
             <strong>Ton hypothèse :</strong>{' '}
             {hypo === 'moussa'
-              ? 'juste ! 3,7 = 3,70 : Moussa a 70 centièmes de kilo en plus des 3 kg, Fatou seulement 25.'
-              : 'à corriger. On compare rang par rang : mêmes unités (3 et 3), puis les dixièmes — 7 dixièmes contre 2 dixièmes. Donc 3,7 > 3,25. Écris 3,7 = 3,70 pour bien voir : 70 centièmes > 25 centièmes.'}
+              ? 'juste ! 3,7 = 3,70 et 70 centièmes > 25 centièmes.'
+              : 'à corriger : 3,7 = 3,70 et 70 centièmes > 25 centièmes, donc 3,7 > 3,25.'}
           </div>
 
           <h4 className="mb-2 text-sm font-semibold text-ink">Tes relevés, rangés dans l&apos;ordre croissant</h4>
@@ -430,18 +424,14 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
             </table>
           </div>
           <p className="mt-2 text-xs text-ink/60">
-            Le plus grand de tes nombres est surligné. Pour ranger des décimaux : on compare les{' '}
-            <strong>unités</strong>, puis les <strong>dixièmes</strong>, puis les <strong>centièmes</strong> — jamais la
-            longueur de l&apos;écriture.
+            Pour ranger : compare les <strong>unités</strong>, puis les <strong>dixièmes</strong>, puis les{' '}
+            <strong>centièmes</strong>.
           </p>
 
           <h4 className="mb-2 mt-5 text-sm font-semibold text-ink">
             Banc de division : de la fraction à l&apos;écriture décimale
           </h4>
-          <p className="mb-2 text-xs text-ink/60">
-            Clique sur une fraction : on divise le numérateur par le dénominateur. Parfois la division{' '}
-            <strong>tombe juste</strong>, parfois elle ne s&apos;arrête <strong>jamais</strong>.
-          </p>
+          <p className="mb-2 text-xs text-ink/60">Clique sur une fraction pour diviser le numérateur par le dénominateur.</p>
           <div className="flex flex-wrap gap-2">
             {DIVISIONS.map((x) => {
               const k = `${x.num}/${x.den}`;
@@ -469,8 +459,7 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
                   </>
                 ) : (
                   <>
-                    <strong>Quotient non exact</strong> — la division est illimitée. On donne une{' '}
-                    <strong>valeur approchée</strong> : {activeDiv.num}/{activeDiv.den} ≈ {activeDiv.approx} (au
+                    <strong>Quotient non exact</strong> : {activeDiv.num}/{activeDiv.den} ≈ {activeDiv.approx} (au
                     centième). {activeDiv.why}
                   </>
                 )}
@@ -482,10 +471,9 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
             </div>
           )}
           <div className="mt-2 rounded-xl bg-violet-50 p-3 text-xs text-ink/80 ring-1 ring-violet-100">
-            <strong>Règle :</strong> une fraction a une écriture décimale <strong>exacte</strong> seulement si son
-            dénominateur (simplifié) ne contient que des facteurs <strong>2</strong> et <strong>5</strong> — 2, 4, 5, 8,
-            10, 20, 25, 100… Sinon (3, 6, 7, 9…), la division ne s&apos;arrête pas : on écrit «&nbsp;≈&nbsp;» et on
-            arrondit. Fractions testées : <strong>{divTried.size}</strong>/{DIVISIONS.length}
+            <strong>Règle :</strong> écriture décimale <strong>exacte</strong> seulement si le dénominateur (simplifié)
+            ne contient que des facteurs <strong>2</strong> et <strong>5</strong>. Fractions testées :{' '}
+            <strong>{divTried.size}</strong>/{DIVISIONS.length}
           </div>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -562,25 +550,10 @@ export function FractionsDecimaux5eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour écrire une fraction sous forme décimale, on <strong>divise</strong> le numérateur par le
-              dénominateur. Quand le dénominateur ne contient que des <strong>2</strong> et des <strong>5</strong>, le
-              quotient est <strong>exact</strong> : <span className="font-mono">1/4 = 0,25</span>,{' '}
-              <span className="font-mono">1/8 = 0,125</span>. Sinon il est seulement{' '}
-              <strong>approché</strong> : <span className="font-mono">1/3 ≈ 0,333…</span>
-            </p>
-            <p>
-              Les <strong>fractions décimales</strong> se lisent directement :{' '}
-              <span className="font-mono">3/10 = 0,3</span>, <span className="font-mono">25/100 = 0,25</span>,{' '}
-              <span className="font-mono">125/1000 = 0,125</span>. Ton dernier nombre,{' '}
-              <span className="font-mono">{fr(value, 2)}</span>, s&apos;écrit aussi{' '}
-              <span className="font-mono">{cents}/100</span> et vaut environ{' '}
-              <span className="font-mono">{Math.round(cents / 100)}</span> à l&apos;unité près.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-amber-100">
-              <strong>Le piège à éviter :</strong> <span className="font-mono">3,25 &lt; 3,7</span> ! On ne compare pas
-              25 et 7 comme des entiers. On compare <strong>rang par rang</strong> : unités, puis dixièmes, puis
-              centièmes. Ajoute des zéros pour aligner : <span className="font-mono">3,25</span> contre{' '}
-              <span className="font-mono">3,70</span>.
+              Fraction → décimal : on <strong>divise</strong> ; le quotient est <strong>exact</strong> si le
+              dénominateur simplifié ne contient que des 2 et des 5 (<span className="font-mono">1/4 = 0,25</span>), sinon{' '}
+              <strong>approché</strong> (<span className="font-mono">1/3 ≈ 0,333…</span>). Pour comparer, on va{' '}
+              <strong>rang par rang</strong> : <span className="font-mono">3,25 &lt; 3,70</span>.
             </p>
             <div className="rounded-xl bg-white/70 p-3 text-xs text-ink/70 ring-1 ring-amber-100">
               <strong>Détail du score :</strong> nombres composés {parts.explore}/12 · zoom jusqu&apos;au centième{' '}

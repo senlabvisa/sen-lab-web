@@ -112,13 +112,12 @@ export function OptiqueLentilles4eme({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Une <strong>lentille convergente</strong> (loupe, verre de lunettes, objectif d&apos;un téléphone) fait
-              converger les rayons de lumière. D&apos;un objet réel éloigné, elle forme une vraie image sur un écran,
-              mais <strong>renversée</strong> — comme au fond de ton œil.
+              Loupe, verre de lunettes, objectif de téléphone : tous contiennent une{' '}
+              <strong>lentille convergente</strong>.
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> déplacer l&apos;objet sur le banc d&apos;optique et observer comment la taille
-              et le sens de l&apos;image changent. Tu traceras les <strong>rayons particuliers</strong>.
+              <strong>Objectif :</strong> déplacer l&apos;objet sur le banc d&apos;optique et observer la taille et le
+              sens de l&apos;image.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -139,8 +138,7 @@ export function OptiqueLentilles4eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="science">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : un objet est placé bien <strong>devant</strong> une lentille convergente. Selon toi,
-            comment sera l&apos;image obtenue sur un écran de l&apos;autre côté ?
+            Un objet est placé bien devant une lentille convergente, l&apos;écran de l&apos;autre côté.
           </p>
           <QcmStep
             label="Mon hypothèse : l'image sera…"
@@ -169,10 +167,7 @@ export function OptiqueLentilles4eme({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="science">2/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Éloigne ou rapproche l&apos;objet (la bougie) de la lentille. Suis les rayons particuliers jusqu&apos;à
-            l&apos;image. Tourne la scène avec ta souris / ton doigt.
-          </p>
+          <p className="mb-3 text-sm text-ink/70">Déplace la bougie et note au moins 3 positions.</p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
               <LensScene focal={FOCAL} objectDist={objDist} />
@@ -218,7 +213,7 @@ export function OptiqueLentilles4eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour chaque position de l&apos;objet, l&apos;image change. Compare avec la distance focale f&apos; = {FOCAL.toFixed(1)}.
+            Compare chaque position à la distance focale f&apos; = {FOCAL.toFixed(1)}.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -247,8 +242,8 @@ export function OptiqueLentilles4eme({ onComplete, busy }: SimulationModuleProps
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-blue-50 p-3 text-xs text-blue-900 ring-1 ring-blue-100">
-            Relation de conjugaison : <strong>1/OA&apos; − 1/OA = 1/f&apos;</strong>. Au-delà de 2f&apos;, l&apos;image
-            réelle est plus petite ; entre F&apos; et 2f&apos;, elle est plus grande.
+            <strong>1/OA&apos; − 1/OA = 1/f&apos;</strong> · au-delà de 2f&apos; : image plus petite ; entre F&apos; et
+            2f&apos; : plus grande.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -326,9 +321,9 @@ export function OptiqueLentilles4eme({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Une lentille convergente forme d&apos;un objet réel éloigné une image <strong>réelle et renversée</strong>.
-              Rayon parallèle ⇒ passe par <strong>F&apos;</strong> ; rayon par le centre optique ⇒ <strong>non dévié</strong>.
-              C&apos;est le principe de l&apos;œil et de l&apos;appareil photo.
+              D&apos;un objet éloigné, une lentille convergente donne une image <strong>réelle et renversée</strong>.
+              Rayon parallèle ⇒ passe par <strong>F&apos;</strong> ; rayon par le centre optique ⇒{' '}
+              <strong>non dévié</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

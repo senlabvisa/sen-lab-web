@@ -123,12 +123,12 @@ export function EquationsSecondDegre2nde({ onComplete, busy }: SimulationModuleP
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un ballon frappé au stade, l&apos;arche d&apos;un <strong>pont</strong>, une <strong>antenne parabolique</strong> :
-              partout la même courbe, la <strong>parabole</strong>, donnée par f(x) = a x² + b x + c.
+              Un ballon frappé au stade, l&apos;arche d&apos;un <strong>pont</strong> : partout une{' '}
+              <strong>parabole</strong>, f(x) = a x² + b x + c.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> comprendre comment le discriminant <strong>Δ = b² − 4ac</strong> décide du nombre de
-              points où la parabole coupe l&apos;axe Ox (les <strong>racines</strong>), et où se trouve le <strong>sommet</strong>.
+              <strong>Objectif :</strong> voir comment <strong>Δ = b² − 4ac</strong> fixe le nombre de{' '}
+              <strong>racines</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -148,9 +148,6 @@ export function EquationsSecondDegre2nde({ onComplete, busy }: SimulationModuleP
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, une parabole f(x) = a x² + b x + c coupe-t-elle l&apos;axe Ox (le sol) ?
-          </p>
           <QcmStep
             label="Mon hypothèse : une parabole coupe l'axe Ox…"
             tone="violet"
@@ -179,8 +176,8 @@ export function EquationsSecondDegre2nde({ onComplete, busy }: SimulationModuleP
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais varier les coefficients et observe la parabole. Vise les 3 situations : <strong>Δ &gt; 0</strong> (2 racines),
-            <strong> Δ = 0</strong> (sommet sur l&apos;axe) et <strong>Δ &lt; 0</strong> (aucune racine). Tourne la scène avec ta souris / ton doigt.
+            Règle a, b, c pour obtenir <strong>Δ &gt; 0</strong>, <strong>Δ = 0</strong> puis{' '}
+            <strong>Δ &lt; 0</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -235,7 +232,7 @@ export function EquationsSecondDegre2nde({ onComplete, busy }: SimulationModuleP
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le signe du discriminant Δ commande tout. Voici le résumé des trois situations.
+            Le signe de Δ décide de tout.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">

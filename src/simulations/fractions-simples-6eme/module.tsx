@@ -163,17 +163,14 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Autour du bol de <strong>thiéboudiène</strong>, ou quand on coupe une{' '}
-              <strong>tapalapa</strong> pour les frères et sœurs, on partage. Pour que ce soit juste, il faut des{' '}
-              <strong>parts égales</strong>.
+              Autour du bol de <strong>thiéboudiène</strong>, un partage juste se fait en <strong>parts égales</strong>.
             </p>
             <p className="rounded-xl bg-white/70 p-3 text-center font-mono text-lg font-bold text-amber-700 ring-1 ring-amber-100">
               3/4 &nbsp;=&nbsp; 3 parts prises sur 4 parts égales
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> comprendre le <strong>dénominateur</strong> (le nombre du bas : en combien de
-              parts égales on coupe) et le <strong>numérateur</strong> (le nombre du haut : combien de parts on prend),
-              puis placer la fraction sur une <strong>demi-droite graduée</strong>.
+              <strong>Objectif :</strong> comprendre <strong>numérateur</strong> et <strong>dénominateur</strong>, puis
+              placer une fraction sur une demi-droite.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -194,8 +191,7 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : on prend <strong>la même galette</strong>. Au lieu de la couper en{' '}
-            <strong>4</strong> parts égales, on la coupe en <strong>8</strong> parts égales.
+            On coupe <strong>la même galette</strong> en <strong>8</strong> parts égales au lieu de <strong>4</strong>.
           </p>
           <QcmStep
             label="Chaque part devient alors…"
@@ -226,9 +222,7 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Coupe la galette de gauche (curseur du <strong>dénominateur</strong>), colorie des parts (curseur du{' '}
-            <strong>numérateur</strong>). En bas, la même fraction est placée sur la <strong>demi-droite graduée</strong>{' '}
-            entre 0 et 1. Compare avec la galette témoin à droite. Tourne la scène avec ta souris ou ton doigt.
+            Coupe et colorie la galette, puis compare-la à la galette témoin.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -294,22 +288,18 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
             <div className="mt-1 text-xs text-ink/70">
               {diff === 0 ? (
                 <>
-                  Les deux galettes ont la <strong>même quantité coloriée</strong> : ce sont des{' '}
-                  <strong>fractions équivalentes</strong>.
+                  Même quantité coloriée : <strong>fractions équivalentes</strong>.
                 </>
               ) : (
                 <>
-                  {num}/{den} est {diff > 0 ? 'plus grand' : 'plus petit'} que {temoin.num}/{temoin.den} — regarde les
-                  deux points sur la demi-droite.
+                  {num}/{den} est {diff > 0 ? 'plus grand' : 'plus petit'} que {temoin.num}/{temoin.den}.
                 </>
               )}
             </div>
           </div>
 
           <div className="mt-3 rounded-xl bg-white p-3 text-xs text-ink/70 ring-1 ring-night-100">
-            <strong>Observe :</strong> quand le dénominateur augmente, chaque part devient plus petite (la galette, elle,
-            ne grandit pas). Découpages essayés : <strong>{tried.size}</strong> · Observations notées :{' '}
-            <strong>{records.length}</strong>
+            Découpages essayés : <strong>{tried.size}</strong> · Observations notées : <strong>{records.length}</strong>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -347,8 +337,8 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
           >
             <strong>Ton hypothèse :</strong>{' '}
             {hypo === 'plus-petite'
-              ? 'juste ! En coupant la même galette en 8 au lieu de 4, chaque part est deux fois plus petite.'
-              : 'à corriger. La galette ne change pas de taille : si on la coupe en 8 au lieu de 4, chaque part devient deux fois plus PETITE. Un grand dénominateur = de petites parts.'}
+              ? 'juste ! En 8 parts au lieu de 4, chaque part est deux fois plus petite.'
+              : 'à corriger : en 8 parts au lieu de 4, chaque part est deux fois plus PETITE.'}
           </div>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
@@ -383,18 +373,15 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
           </div>
 
           <div className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-ink/80 ring-1 ring-violet-100">
-            <strong>À retenir :</strong> sur la même galette,{' '}
-            <span className="font-mono">1/2 &gt; 1/4 &gt; 1/8</span> — plus le dénominateur est grand, plus la part est
+            <span className="font-mono">1/2 &gt; 1/4 &gt; 1/8</span> : plus le dénominateur est grand, plus la part est
             petite.
             {equivalentFound ? (
               <p className="mt-2 text-action-700">
-                Tu as trouvé une <strong>fraction équivalente</strong> écrite avec un autre dénominateur : deux écritures
-                différentes, la même quantité (comme 2/4 et 1/2).
+                Bravo : tu as trouvé une <strong>fraction équivalente</strong> (comme 2/4 = 1/2).
               </p>
             ) : (
               <p className="mt-2 text-amber-800">
-                Astuce : reviens à la galette et cherche une fraction <strong>égale au témoin</strong> mais avec un autre
-                dénominateur (par exemple 2/4 pour le témoin 1/2).
+                Astuce : cherche une fraction <strong>égale au témoin</strong> avec un autre dénominateur (ex. 2/4 pour 1/2).
               </p>
             )}
           </div>
@@ -472,16 +459,9 @@ export function FractionsSimples6eme({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Une fraction, c’est un <strong>partage en parts égales</strong>. Le{' '}
-              <strong>dénominateur</strong> dit en combien de parts égales on coupe le tout ; le{' '}
-              <strong>numérateur</strong> dit combien de parts on prend. Sans parts égales, pas de fraction !
-            </p>
-            <p>
-              Plus le dénominateur est grand, plus chaque part est <strong>petite</strong> :{' '}
-              <span className="font-mono">1/2 &gt; 1/4 &gt; 1/8</span>. Et deux écritures différentes peuvent désigner la
-              même quantité : <span className="font-mono">2/4 = 1/2</span> — sur la demi-droite graduée, elles tombent au
-              même point. Ta dernière fraction <span className="font-mono">{num}/{den}</span> s’écrit aussi{' '}
-              <span className="font-mono">{simplified}</span>.
+              Le <strong>dénominateur</strong> dit en combien de parts égales on coupe ; le <strong>numérateur</strong>,
+              combien on en prend. Plus le dénominateur est grand, plus la part est <strong>petite</strong>, et{' '}
+              <span className="font-mono">{num}/{den}</span> = <span className="font-mono">{simplified}</span>.
             </p>
             <div className="rounded-xl bg-white/70 p-3 text-xs text-ink/70 ring-1 ring-amber-100">
               <strong>Détail du score :</strong> exploration des découpages {Math.min(20, tried.size * 4)}/20 ·

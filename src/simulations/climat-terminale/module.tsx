@@ -131,24 +131,13 @@ export function ClimatTerminale({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À <strong>Saint-Louis</strong>, la mer grignote la <strong>Langue de Barbarie</strong>. Dans le{' '}
-              <strong>Saloum</strong>, le sel envahit les rizières. Au <strong>Ferlo</strong>, le désert avance et la{' '}
-              <strong>Grande Muraille Verte</strong> essaie de le retenir. Un même moteur derrière ces trois scènes : le
-              <strong> bilan radiatif</strong> de la planète.
-            </p>
-            <p>
-              La Terre reçoit en moyenne <strong>340 W/m²</strong> du Soleil. Elle en renvoie une partie tout de suite
-              (l&apos;<strong>albédo</strong>) et réémet le reste en <strong>infrarouge</strong>. Les gaz à effet de
-              serre (CO₂, vapeur d&apos;eau, CH₄) absorbent cet infrarouge et en renvoient une partie vers le sol.
-            </p>
-            <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Attention :</strong> l&apos;effet de serre <strong>naturel</strong> est indispensable à la vie —
-              sans lui, la surface serait à <strong>−18 °C</strong> au lieu de <strong>+14 °C</strong>. C&apos;est son{' '}
-              <strong>renforcement</strong> par nos émissions qui pose problème.
+              À <strong>Saint-Louis</strong>, la mer grignote la <strong>Langue de Barbarie</strong> ; au{' '}
+              <strong>Ferlo</strong>, le désert avance. Derrière ces scènes : le <strong>bilan radiatif</strong> de la
+              planète.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> régler la concentration de CO₂ (de {CO2_PREINDUSTRIEL} ppm, avant
-              l&apos;industrialisation, à 800 ppm) et mesurer la <strong>température d&apos;équilibre</strong> au sol.
+              <strong>Objectif :</strong> régler le CO₂ (de {CO2_PREINDUSTRIEL} à 800 ppm) et mesurer la{' '}
+              <strong>température d&apos;équilibre</strong> au sol.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -168,9 +157,6 @@ export function ClimatTerminale({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler, fais une prédiction. Tu la vérifieras avec le modèle.
-          </p>
           <QcmStep
             label="Si on double le CO₂ (280 → 560 ppm) sans rien changer d'autre, la température d'équilibre au sol…"
             tone="action"
@@ -200,10 +186,7 @@ export function ClimatTerminale({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Observe les flèches : leur <strong>épaisseur</strong> est proportionnelle au flux d&apos;énergie en W/m².
-            Ajoute du CO₂ : la couche s&apos;opacifie à l&apos;infrarouge, la flèche rouge de{' '}
-            <strong>contre-rayonnement</strong> grossit, et la température monte. Tourne la scène avec ta souris ou ton
-            doigt.
+            Ajoute du CO₂ et suis la flèche rouge de <strong>contre-rayonnement</strong> et la température au sol.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -278,8 +261,7 @@ export function ClimatTerminale({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare tes essais aux repères réels. Le modèle utilisé est le modèle « à une couche atmosphérique » du
-            programme : ΔF = 5,35 × ln(C/C₀) et T d&apos;équilibre donnée par σT⁴.
+            Compare tes essais aux repères (modèle : ΔF = 5,35 × ln(C/C₀), T d&apos;équilibre par σT⁴).
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -351,11 +333,9 @@ export function ClimatTerminale({ onComplete, busy }: SimulationModuleProps) {
           </div>
 
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            Entre −18 °C (sans atmosphère absorbante) et +14 °C (à 280 ppm), il y a{' '}
-            <strong>+{budget(CO2_PREINDUSTRIEL).greenhouse.toFixed(0)} °C</strong> : c&apos;est l&apos;effet de serre{' '}
-            <strong>naturel</strong>, celui qui rend la vie possible. Passer de 280 à {CO2_ACTUEL} ppm ajoute encore{' '}
-            <strong>+{(budget(CO2_ACTUEL).tsC - budget(CO2_PREINDUSTRIEL).tsC).toFixed(1)} °C</strong> à
-            l&apos;équilibre : c&apos;est l&apos;effet de serre <strong>renforcé</strong>.
+            Effet de serre naturel : <strong>+{budget(CO2_PREINDUSTRIEL).greenhouse.toFixed(0)} °C</strong> ; renforcé
+            (280 → {CO2_ACTUEL} ppm) :{' '}
+            <strong>+{(budget(CO2_ACTUEL).tsC - budget(CO2_PREINDUSTRIEL).tsC).toFixed(1)} °C</strong>.
           </p>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -440,29 +420,10 @@ export function ClimatTerminale({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>Bilan radiatif :</strong> la Terre absorbe ≈ <strong>238 W/m²</strong> du Soleil (340 reçus − 102
-              réfléchis par l&apos;albédo) et doit en renvoyer autant vers l&apos;espace. Le sol émet un rayonnement{' '}
-              <strong>infrarouge</strong> ; les gaz à effet de serre l&apos;absorbent et en renvoient une partie vers la
-              surface (<strong>contre-rayonnement</strong>). La surface s&apos;équilibre alors plus haut.
-            </p>
-            <p>
-              <strong>Effet de serre naturel ≈ +{budget(CO2_PREINDUSTRIEL).greenhouse.toFixed(0)} °C</strong> :{' '}
-              {budget(CO2_PREINDUSTRIEL).teffC.toFixed(0)} °C sans lui, +{budget(CO2_PREINDUSTRIEL).tsC.toFixed(0)} °C
-              avec (les manuels retiennent la valeur de référence +33 °C). Il est{' '}
-              <strong>indispensable à la vie</strong>. Ce qui pose problème, c&apos;est son{' '}
-              <strong>renforcement</strong> : le CO₂ est passé de <strong>{CO2_PREINDUSTRIEL} ppm</strong> (avant 1850)
-              à <strong>{CO2_ACTUEL} ppm</strong> aujourd&apos;hui.
-            </p>
-            <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-900 ring-1 ring-rose-100">
-              <strong>Ne confonds pas :</strong> l&apos;effet de serre (piégeage de l&apos;infrarouge par le CO₂) et le
-              trou dans la couche d&apos;ozone (destruction de l&apos;ozone stratosphérique par les CFC, qui laisse
-              passer les UV). Ce sont <strong>deux phénomènes différents</strong>.
-            </p>
-            <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Au Sénégal :</strong> la mer monte et emporte la <strong>Langue de Barbarie</strong> à
-              Saint-Louis ; le sel remonte dans les <strong>rizières du Saloum</strong> et rend les terres stériles ; le
-              désert avance sur le <strong>Ferlo</strong>, que la <strong>Grande Muraille Verte</strong> tente de
-              stabiliser.
+              Les gaz à effet de serre absorbent l&apos;<strong>infrarouge</strong> émis par le sol et en renvoient une
+              partie vers lui (<strong>contre-rayonnement</strong>). L&apos;effet de serre naturel (≈ +
+              {budget(CO2_PREINDUSTRIEL).greenhouse.toFixed(0)} °C) est indispensable ; c&apos;est son{' '}
+              <strong>renforcement</strong> ({CO2_PREINDUSTRIEL} → {CO2_ACTUEL} ppm de CO₂) qui réchauffe le climat.
             </p>
             <p className="rounded-xl bg-slate-50 p-3 text-sm text-ink/70 ring-1 ring-night-100">
               Détail du score : exploration {explorePts}/20 · mesures enregistrées {mesurePts}/10 · hypothèse{' '}

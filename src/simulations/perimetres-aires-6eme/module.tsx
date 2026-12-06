@@ -171,13 +171,8 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À <strong>Kaolack</strong>, ta tante veut clôturer son champ de mil pour le protéger des chèvres. Chez le
-              quincaillier, le <strong>grillage se vend au mètre</strong> : elle doit mesurer le{' '}
-              <strong>tour du champ</strong>.
-            </p>
-            <p>
-              À la maison, on veut <strong>carreler la cour</strong>. Le <strong>carrelage se vend au mètre carré</strong> :
-              là, il faut mesurer la <strong>surface</strong>.
+              À <strong>Kaolack</strong>, le <strong>grillage se vend au mètre</strong> (le tour du champ) ; le{' '}
+              <strong>carrelage, au mètre carré</strong> (la surface).
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
               <div className="rounded-xl bg-white/70 p-3 text-center ring-1 ring-violet-100">
@@ -192,8 +187,8 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
               </div>
             </div>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> ne plus jamais confondre le <strong>périmètre</strong> (une longueur, en m) et
-              l&apos;<strong>aire</strong> (une surface, en m²) — et découvrir un piège que presque tout le monde rate.
+              <strong>Objectif :</strong> ne plus confondre le <strong>périmètre</strong> (en m) et l&apos;
+              <strong>aire</strong> (en m²).
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -214,8 +209,7 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Deux voisins achètent <strong>exactement la même longueur de grillage</strong> et clôturent chacun un champ
-            rectangulaire. Leurs deux champs ont donc le <strong>même périmètre</strong>.
+            Deux champs rectangulaires sont clôturés avec <strong>la même longueur de grillage</strong>.
           </p>
           <QcmStep
             label="Alors, leurs deux champs ont…"
@@ -246,10 +240,7 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Sur le papier quadrillé, <strong>un carreau = 1 m²</strong>. Le <strong>rouleau de grillage orange</strong>{' '}
-            court le long du <strong>contour</strong> : sa course, c&apos;est le périmètre. Le{' '}
-            <strong>carreau jaune</strong> compte les carreaux de 1 m² : c&apos;est l&apos;aire. Tourne la scène avec ta
-            souris ou ton doigt.
+            Règle L et l (<strong>un carreau = 1 m²</strong>), puis affiche le champ témoin.
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
@@ -327,19 +318,19 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
             </div>
             {compare && (
               <p className="mt-2 text-xs text-ink/70">
-                Le champ témoin mesure{' '}
+                Témoin{' '}
                 <strong>
                   {ref.L} m × {ref.l} m
                 </strong>{' '}
-                : P = 2 × ({ref.L} + {ref.l}) = <strong>{perimetre} m</strong>, exactement comme le tien. Mais son aire
-                vaut <strong>{aireRef} m²</strong> contre <strong>{aire} m²</strong> pour le tien. Compte les carreaux !
+                : même périmètre (<strong>{perimetre} m</strong>), mais <strong>{aireRef} m²</strong> contre{' '}
+                <strong>{aire} m²</strong>.
               </p>
             )}
           </div>
 
           <div className="mt-3 rounded-xl bg-white p-3 text-xs text-ink/70 ring-1 ring-night-100">
-            <strong>Observe :</strong> si tu augmentes L de 1 m et que tu diminues l de 1 m, le périmètre ne bouge pas —
-            mais l&apos;aire, elle, change ! Terrains essayés : <strong>{essais.length}</strong>
+            <strong>Astuce :</strong> L + 1 et l − 1 gardent le même périmètre. Terrains essayés :{' '}
+            <strong>{essais.length}</strong>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
@@ -378,8 +369,8 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
           >
             <strong>Ton hypothèse :</strong>{' '}
             {hypo === 'non'
-              ? 'juste ! Même périmètre ne veut pas dire même aire. Le contour ne dit rien sur la surface enfermée.'
-              : "à corriger. Deux champs peuvent demander la MÊME longueur de grillage et pourtant n'avoir pas du tout la même surface. Le périmètre mesure le contour, pas l'intérieur."}
+              ? 'juste ! Même périmètre ne veut pas dire même aire.'
+              : 'à corriger : même périmètre ne veut pas dire même aire.'}
           </div>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
@@ -418,32 +409,30 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
           <div className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-ink/80 ring-1 ring-violet-100">
             {preuve ? (
               <>
-                <strong>Tu l&apos;as prouvé toi-même :</strong> ton terrain{' '}
+                <strong>Ta preuve :</strong>{' '}
                 <span className="font-mono">
                   {preuve.a.L} × {preuve.a.l}
                 </span>{' '}
-                et ton terrain{' '}
+                et{' '}
                 <span className="font-mono">
                   {preuve.b.L} × {preuve.b.l}
                 </span>{' '}
-                ont le même périmètre (<strong>{2 * (preuve.a.L + preuve.a.l)} m</strong> de grillage) mais des aires
-                différentes : <strong>{preuve.a.L * preuve.a.l} m²</strong> contre{' '}
-                <strong>{preuve.b.L * preuve.b.l} m²</strong>.
+                : même périmètre (<strong>{2 * (preuve.a.L + preuve.a.l)} m</strong>), aires{' '}
+                <strong>{preuve.a.L * preuve.a.l} m²</strong> et <strong>{preuve.b.L * preuve.b.l} m²</strong>.
               </>
             ) : (
               <>
-                <strong>Le contre-exemple à retenir :</strong> <span className="font-mono">12 m × 6 m</span> et{' '}
-                <span className="font-mono">17 m × 1 m</span> demandent tous les deux{' '}
-                <strong>36 m de grillage</strong> (même périmètre), mais le premier fait <strong>72 m²</strong> et le
-                second seulement <strong>17 m²</strong>. Même contour, quatre fois plus de surface !
+                <strong>Contre-exemple :</strong> <span className="font-mono">12 m × 6 m</span> et{' '}
+                <span className="font-mono">17 m × 1 m</span> : même périmètre (<strong>36 m</strong>), aires{' '}
+                <strong>72 m²</strong> et <strong>17 m²</strong>.
               </>
             )}
           </div>
 
           <div className="mt-4 rounded-xl bg-white p-3 ring-1 ring-night-100">
             <p className="mb-2 text-sm text-ink/80">
-              <strong>Défi.</strong> Le champ de ta tante à Kaolack mesure <strong>{DEFI_L} m sur {DEFI_l} m</strong>.
-              Combien de <strong>mètres de grillage</strong> doit-elle acheter pour faire tout le tour ?
+              <strong>Défi :</strong> champ de <strong>{DEFI_L} m sur {DEFI_l} m</strong>. Combien de{' '}
+              <strong>mètres de grillage</strong> pour en faire le tour ?
             </p>
             <Label htmlFor="defi">Périmètre (en m)</Label>
             <Input
@@ -457,8 +446,8 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
             {defi.trim() !== '' && (
               <p className={'mt-2 text-xs ' + (defiOk ? 'text-action-700' : 'text-alert-700')}>
                 {defiOk
-                  ? `✓ Exact : P = 2 × (${DEFI_L} + ${DEFI_l}) = ${DEFI_P} m. À ${PRIX_GRILLAGE.toLocaleString('fr-FR')} F CFA le mètre, cela fait ${(DEFI_P * PRIX_GRILLAGE).toLocaleString('fr-FR')} F CFA. (Son aire, elle, vaut ${DEFI_L * DEFI_l} m².)`
-                  : `Réessaie : additionne d'abord la longueur et la largeur, puis multiplie par 2 (les deux longueurs et les deux largeurs).`}
+                  ? `✓ Exact : P = 2 × (${DEFI_L} + ${DEFI_l}) = ${DEFI_P} m, soit ${(DEFI_P * PRIX_GRILLAGE).toLocaleString('fr-FR')} F CFA à ${PRIX_GRILLAGE.toLocaleString('fr-FR')} F CFA le mètre.`
+                  : `Réessaie : additionne L et l, puis multiplie par 2.`}
               </p>
             )}
           </div>
@@ -495,21 +484,6 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
-            <div className="rounded-xl bg-emerald-50 p-3 text-ink/75 ring-1 ring-emerald-100">
-              <strong>Exemples chiffrés.</strong> Cour carrée de 7 m de côté : P = 4 × 7 = <strong>28 m</strong>, A = 7 ×
-              7 = <strong>49 m²</strong>. Bassin circulaire de rayon 5 m (π ≈ 3,14) : P = 2 × 3,14 × 5 ={' '}
-              <strong>31,4 m</strong>, A = 3,14 × 5 × 5 = <strong>78,5 m²</strong>. Voile triangulaire de base 8 m et de
-              hauteur 3 m : A = (8 × 3) ÷ 2 = <strong>12 m²</strong>.
-            </div>
-            <div className="rounded-xl bg-amber-50 p-3 text-ink/75 ring-1 ring-amber-100">
-              <strong>Unités.</strong> Un périmètre est une <strong>longueur</strong> : m, mais aussi km, dm, cm, mm. Une
-              aire est une <strong>surface</strong> : m², km², cm²… <br />
-              1 m² = 10 000 cm² (car 1 m = 100 cm et 100 × 100 = 10 000) · 1 ha (hectare) = 10 000 m² · 1 km² = 1 000 000
-              m². Un champ de 1 ha, c&apos;est un carré de 100 m de côté.
-            </div>
           </div>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -586,27 +560,11 @@ export function PerimetresAires6eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le <strong>périmètre</strong> est la <strong>longueur du contour</strong> : on l&apos;exprime en{' '}
-              <strong>mètres</strong>, c&apos;est ce qu&apos;on achète quand on achète du grillage. Pour un rectangle,{' '}
-              <span className="font-mono">P = 2 × (L + l)</span> ; pour un carré,{' '}
-              <span className="font-mono">P = 4 × c</span> ; pour un disque,{' '}
-              <span className="font-mono">P = 2 × π × r</span>.
-            </p>
-            <p>
-              L&apos;<strong>aire</strong> est la <strong>surface couverte</strong> : on l&apos;exprime en{' '}
-              <strong>mètres carrés</strong>, c&apos;est ce qu&apos;on achète quand on achète du carrelage. Pour un
-              rectangle, <span className="font-mono">A = L × l</span> ; pour un carré,{' '}
-              <span className="font-mono">A = c × c</span> ; pour un triangle,{' '}
-              <span className="font-mono">A = (base × hauteur) ÷ 2</span> ; pour un disque,{' '}
-              <span className="font-mono">A = π × r × r</span> (avec π ≈ 3,14).
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
-              <strong>Le piège à ne plus jamais rater :</strong> deux terrains de{' '}
-              <strong>même périmètre</strong> peuvent avoir des <strong>aires très différentes</strong>. Ton dernier
-              terrain de <span className="font-mono">{longueur} m × {largeur} m</span> a un périmètre de{' '}
-              <strong>{perimetre} m</strong> et une aire de <strong>{aire} m²</strong> ; le terrain témoin de{' '}
-              <span className="font-mono">{ref.L} m × {ref.l} m</span> a le <strong>même périmètre</strong> mais une aire
-              de <strong>{aireRef} m²</strong>.
+              Le <strong>périmètre</strong> est la longueur du contour, en <strong>m</strong> (le grillage) ; l&apos;
+              <strong>aire</strong> est la surface couverte, en <strong>m²</strong> (le carrelage). Même périmètre ne veut
+              pas dire même aire : <span className="font-mono">{longueur} × {largeur}</span> et{' '}
+              <span className="font-mono">{ref.L} × {ref.l}</span> ont {perimetre} m de contour, mais {aire} m² et{' '}
+              {aireRef} m².
             </p>
             <div className="rounded-xl bg-white/70 p-3 text-xs text-ink/70 ring-1 ring-violet-100">
               <strong>Détail du score :</strong> exploration des terrains {ptsExplore}/15 · contre-exemple observé{' '}

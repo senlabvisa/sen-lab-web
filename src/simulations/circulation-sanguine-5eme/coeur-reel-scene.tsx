@@ -12,6 +12,11 @@ import { ORGANE_PAR_ID, modeleUrl } from '@/lib/anatomie/organes';
  * cœur quand il en voit un. Cette scène montre donc la même chose sur la pièce
  * anatomique, avec les mêmes noms de cavités aux mêmes endroits — l'aller-retour
  * entre les deux vues est tout l'intérêt.
+ *
+ * Le modèle (Z-Anatomy / BodyParts3D, CC BY-SA 4.0) a de vraies cavités : la
+ * coupe ouvre les quatre chambres et montre les valves. Pendant la coupe, la
+ * rotation s'arrête pour que l'élève ait le temps de les nommer. L'attribution
+ * de licence est affichée sous la scène par le module du TP.
  */
 export default function CoeurReelScene({ coupe = false }: { coupe?: boolean }) {
   const coeur = ORGANE_PAR_ID.coeur;
@@ -29,8 +34,12 @@ export default function CoeurReelScene({ coupe = false }: { coupe?: boolean }) {
     >
       <Organe3D
         src={modeleUrl('coeur')}
-        autoRotate={pointActif === null}
+        autoRotate={pointActif === null && !coupe}
         coupe={coupe}
+        // Ouvrir ou refermer la coupe remet le cœur de face : la tranche passe
+        // alors par les quatre cavités, pas par un angle de hasard.
+        cleReset={coupe ? 1 : 0}
+        couleurCoupe={coeur.accent}
         points={coeur.pointsInteret}
         pointActif={pointActif}
         onPointClick={(id) => setPointActif((actuel) => (actuel === id ? null : id))}

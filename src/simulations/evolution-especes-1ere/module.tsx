@@ -163,14 +163,12 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À <strong>Richard-Toll</strong>, dans la vallée du fleuve Sénégal, le paludisme est transmis par le moustique{' '}
-              <em>Anopheles gambiae</em>. Après plusieurs années d&apos;épandages, les entomologistes constatent que de plus en
-              plus de moustiques <strong>survivent à l&apos;insecticide</strong>.
+              À <strong>Richard-Toll</strong>, de plus en plus de moustiques <em>Anopheles gambiae</em>{' '}
+              <strong>survivent à l&apos;insecticide</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> mesurer, sur 20 générations, comment la fréquence de l&apos;allèle de résistance{' '}
-              <strong>kdr</strong> évolue selon la <strong>pression de sélection</strong>. Au départ, cet allèle est rare :{' '}
-              <strong>p(R) = 2 %</strong>.
+              <strong>Objectif :</strong> suivre l&apos;allèle de résistance <strong>kdr</strong> (2 % au départ) sur 20
+              générations.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -190,10 +188,6 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : d&apos;où vient, selon toi, l&apos;allèle de résistance <strong>kdr</strong> présent chez ces
-            moustiques ?
-          </p>
           <QcmStep
             label="Mon hypothèse : l'allèle de résistance…"
             tone="action"
@@ -222,8 +216,7 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un <strong>graphique</strong>, fais varier la <strong>pression de sélection</strong> et avance les{' '}
-            <strong>générations</strong>. Tourne la scène avec ta souris ou ton doigt.
+            Choisis un graphique, règle la pression de sélection et avance les générations.
           </p>
 
           <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -280,7 +273,6 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
                 onChange={(e) => setGeneration(Number(e.target.value))}
                 className="slider-lab w-full"
               />
-              <p className="mt-1 text-[11px] text-ink/50">Une génération d&apos;Anopheles dure environ 3 semaines.</p>
             </div>
           </div>
 
@@ -309,8 +301,7 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Relevés du laboratoire pour une pression <strong>s = {pression.toFixed(1)}</strong>, comparés à une zone{' '}
-            <strong>sans traitement</strong> (s = 0).
+            <strong>s = {pression.toFixed(1)}</strong> comparé à une zone sans traitement (s = 0).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <table className="w-full text-sm">
@@ -341,19 +332,16 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
             {pression === 0 ? (
               <>
-                <strong>Sans pression de sélection</strong>, la fréquence de l&apos;allèle kdr ne bouge pas : elle reste à 2 %.
-                L&apos;allèle est bien là, mais rien ne le favorise.
+                <strong>Sans pression de sélection</strong>, la fréquence de kdr reste à 2 %.
               </>
             ) : gDemi !== null ? (
               <>
-                Avec s = {pression.toFixed(1)}, l&apos;allèle R dépasse <strong>50 %</strong> dès la{' '}
-                <strong>génération {gDemi}</strong>, soit environ {Math.round((gDemi * 3) / 4.3)} mois de terrain. Sans
-                traitement, il serait resté à 2 %.
+                Avec s = {pression.toFixed(1)}, R dépasse <strong>50 %</strong> dès la <strong>génération {gDemi}</strong>{' '}
+                (≈ {Math.round((gDemi * 3) / 4.3)} mois).
               </>
             ) : (
               <>
-                Avec s = {pression.toFixed(1)}, l&apos;allèle R monte mais reste sous 50 % après {N_MAX} générations : la
-                pression est trop faible pour trier vite.
+                Avec s = {pression.toFixed(1)}, R reste sous 50 % après {N_MAX} générations.
               </>
             )}
           </p>
@@ -431,9 +419,8 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La <strong>mutation kdr précède</strong> l&apos;insecticide : elle apparaît au hasard, sans lien avec le besoin du
-              moustique. L&apos;insecticide n&apos;est qu&apos;une <strong>pression de sélection</strong> : il provoque une{' '}
-              <strong>reproduction différentielle</strong>, et c&apos;est elle qui fait dériver la fréquence allélique.
+              La <strong>mutation kdr</strong> apparaît au hasard, <strong>avant</strong> l&apos;insecticide. Celui-ci
+              n&apos;est qu&apos;une <strong>pression de sélection</strong> : les résistants se reproduisent plus.
             </p>
             <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
               <Stat label="Exploration" value={`${Math.min(20, pressuresTried.size * 5)}/20`} />
@@ -444,11 +431,6 @@ export function EvolutionEspeces1ere({ onComplete, busy }: SimulationModuleProps
                 value={`${(qTri === 'tri' ? 20 : 0) + (qNulle === 'stable' ? 15 : 0) + (qHetero === 'heterozygotes' ? 15 : 0)}/50`}
               />
             </div>
-            <p className="text-sm">
-              Bilan de terrain : l&apos;allèle S ne disparaît jamais tout à fait, car il reste <strong>caché chez les
-              hétérozygotes RS</strong>. C&apos;est pourquoi les programmes de lutte contre le paludisme{' '}
-              <strong>alternent les familles d&apos;insecticides</strong> et associent les moustiquaires imprégnées.
-            </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

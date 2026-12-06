@@ -110,14 +110,12 @@ export function SuitesArithGeo1ere({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Chaque mois, ton épargne grandit. Si tu ajoutes toujours la <strong>même somme</strong>, c&apos;est une
-              suite <strong>arithmétique</strong> (on ajoute la raison r). Si la banque ajoute des intérêts qui se
-              cumulent, ton argent est <strong>multiplié</strong> chaque mois : c&apos;est une suite{' '}
-              <strong>géométrique</strong> (on multiplie par la raison q).
+              Ton épargne grandit : on <strong>ajoute</strong> la même somme (suite <strong>arithmétique</strong>,
+              raison r) ou on <strong>multiplie</strong> par un taux (suite <strong>géométrique</strong>, raison q).
             </p>
             <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-              <strong>Objectif :</strong> placer les termes (n ; uₙ) dans un repère et comprendre pourquoi
-              l&apos;arithmétique trace une <strong>droite</strong> alors que la géométrique <strong>s&apos;envole</strong>.
+              <strong>Objectif :</strong> voir pourquoi l&apos;arithmétique trace une <strong>droite</strong> et la
+              géométrique <strong>s&apos;envole</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -138,7 +136,7 @@ export function SuitesArithGeo1ere({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            On part du même premier terme. Au bout de quelques mois, quelle épargne sera la <strong>plus grande</strong> ?
+            Même premier terme au départ.
           </p>
           <QcmStep
             label="Mon hypothèse : sur la durée, la plus grande croissance vient de la suite…"
@@ -168,8 +166,7 @@ export function SuitesArithGeo1ere({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis le type de suite, le premier terme u₀ et la raison. Observe le nuage de points (n ; uₙ). Tourne la
-            scène avec ta souris / ton doigt.
+            Choisis le type de suite, u₀ et la raison, puis observe les points (n ; uₙ).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-sky-100">
             <div className="aspect-[4/3] w-full">
@@ -284,8 +281,7 @@ export function SuitesArithGeo1ere({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Même départ u₀ = {u0}. À gauche on <strong>ajoute</strong> r = {r} ; à droite on <strong>multiplie</strong>{' '}
-            par q = {q}. Regarde comme l&apos;écart se creuse.
+            Même départ u₀ = {u0} : on <strong>ajoute</strong> r = {r} ou on <strong>multiplie</strong> par q = {q}.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -314,8 +310,7 @@ export function SuitesArithGeo1ere({ onComplete, busy }: SimulationModuleProps) 
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-            <strong>À retenir :</strong> arithmétique = points <strong>alignés</strong> (uₙ = u₀ + n·r). Géométrique =
-            croissance <strong>exponentielle</strong> si q &gt; 1 (uₙ = u₀·qⁿ).
+            uₙ = u₀ + n·r (points <strong>alignés</strong>) · uₙ = u₀·qⁿ (<strong>exponentielle</strong> si q &gt; 1).
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -389,14 +384,9 @@ export function SuitesArithGeo1ere({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>Arithmétique</strong> : uₙ₊₁ = uₙ + r, donc <strong>uₙ = u₀ + n·r</strong> — les points sont
-              alignés (fonction affine de n). <strong>Géométrique</strong> : uₙ₊₁ = uₙ × q, donc{' '}
-              <strong>uₙ = u₀·qⁿ</strong> — croissance exponentielle si q &gt; 1, décroissance si 0 &lt; q &lt; 1.
-            </p>
-            <p className="text-sm text-ink/60">
-              C&apos;est pourquoi les intérêts <strong>composés</strong> (géométriques) battent les intérêts{' '}
-              <strong>simples</strong> (arithmétiques) sur la durée — même principe que la croissance d&apos;une
-              population.
+              <strong>Arithmétique</strong> : <strong>uₙ = u₀ + n·r</strong>, points alignés.{' '}
+              <strong>Géométrique</strong> : <strong>uₙ = u₀·qⁿ</strong>, croissance exponentielle si q &gt; 1,
+              décroissance si 0 &lt; q &lt; 1.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

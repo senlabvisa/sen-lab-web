@@ -12,6 +12,9 @@ import {
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import { ARButton, XR } from '@react-three/xr';
 import { ACESFilmicToneMapping } from 'three';
+import { InkOutline } from '@/components/lab3d/stylise';
+import { BoutonPleinEcran, CLASSES_REPLI, usePleinEcran } from '@/components/lab/plein-ecran';
+import { cn } from '@/lib/cn';
 
 /**
  * <LabScene> — wrapper Canvas R3F générique partagé par les TPs Lab Premium.
@@ -29,12 +32,20 @@ import { ACESFilmicToneMapping } from 'three';
  *    en dernier recours (matériel scolaire, page galerie à 6 canvas)
  *  - Environment HDR **preset** toujours opt-in via `environment` (⚠ fetch CDN)
  *  - Mode AR via @react-three/xr opt-in (enableAR={true})
+ *  - Bouton « Agrandir » : la scène passe en plein écran (repli CSS sur iPhone),
+ *    position réglable ou désactivable via `agrandir`
  *
  * Doit être chargé via `next/dynamic({ ssr: false })`.
  */
 
 export type LabSceneProps = {
   children: ReactNode;
+  /**
+   * Trait d'encre autour des objets et sur leurs arêtes (post-traitement) :
+   * la scène se lit comme une planche illustrée. Ajoute une passe de normales,
+   * donc à réserver aux TP où le schéma compte (électricité, mécanismes).
+   */
+  ink?: boolean;
   background?: string;
   cameraPosition?: [number, number, number];
   fov?: number;
@@ -65,6 +76,11 @@ export type LabSceneProps = {
   maxDpr?: number;
   /** Dégradation automatique du dpr / postFx si le framerate s'effondre. true par défaut. */
   adaptive?: boolean;
+  /**
+   * Bouton « Agrandir » (plein écran de la scène). En bas à droite par défaut ;
+   * `false` le retire (vignettes, galeries).
+   */
+  agrandir?: 'bas-droite' | 'haut-droite' | false;
 };
 
 /** Tier machine détecté une seule fois côté client (pas de WebGL probing). */
@@ -108,7 +124,7 @@ function StudioEnvironment({ resolution, intensity }: { resolution: number; inte
 
 export function LabScene({
   children,
-  background = '#F5F3FF',
+  background = '#FAF7F0',
   cameraPosition = [0, 1.5, 6],
   fov = 45,
   minDistance = 2,
@@ -125,8 +141,11 @@ export function LabScene({
   shadowMapSize,
   maxDpr,
   adaptive = true,
+  ink = false,
+  agrandir = 'bas-droite',
 }: LabSceneProps) {
   const [tier] = useState(detectTier);
+  const pleinEcran = usePleinEcran<HTMLDivElement>();
 
   const dprCeiling = maxDpr ?? (tier === 'high' ? 2 : 1.5);
   const shadowSize = shadowMapSize ?? (tier === 'high' ? 2048 : 1024);
@@ -224,7 +243,8 @@ export function LabScene({
       />
 
       {effectsOn && (
-        <EffectComposer multisampling={0}>
+        <EffectComposer multisampling={0} enableNormalPass={ink}>
+          {ink ? <InkOutline /> : <></>}
           <Bloom intensity={0.35} luminanceThreshold={0.9} luminanceSmoothing={0.4} mipmapBlur />
           <Vignette eskil={false} offset={0.15} darkness={0.4} />
         </EffectComposer>
@@ -233,10 +253,25 @@ export function LabScene({
   );
 
   return (
-    <div className="relative h-full w-full">
+    <div
+      ref={pleinEcran.ref}
+      className={cn('relative h-full w-full', pleinEcran.repli && CLASSES_REPLI)}
+      style={pleinEcran.actif ? { background } : undefined}
+    >
+      {agrandir && (
+        <BoutonPleinEcran
+          actif={pleinEcran.actif}
+          onClick={pleinEcran.basculer}
+          className={cn(
+            'absolute z-10',
+            agrandir === 'haut-droite' ? 'right-3 top-3' : 'bottom-3 right-3',
+            enableAR && agrandir === 'haut-droite' && 'top-14',
+          )}
+        />
+      )}
       {enableAR && (
         <ARButton
-          className="absolute right-3 top-3 z-10 rounded-full bg-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-soft hover:bg-violet-700"
+          className="absolute right-3 top-3 z-10 rounded-full bg-lab-600 px-3 py-1.5 text-xs font-bold text-white shadow-soft hover:bg-lab-700"
           sessionInit={{ optionalFeatures: ['local-floor'] }}
         />
       )}

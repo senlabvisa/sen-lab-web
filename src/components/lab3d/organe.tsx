@@ -11,16 +11,21 @@
  * ┌──────────────────────────────────────────────────────────────────────────┐
  * │ CONTRAINTES RESPECTÉES ICI                                              │
  * │                                                                          │
- * │ • Aucun CDN. `useGLTF(url, false, …)` désactive Draco, dont le décodeur  │
- * │   est sinon téléchargé depuis gstatic.com — ce qui casserait le mode     │
- * │   100 % hors-ligne. Nos modèles sont compressés en meshopt, dont le      │
- * │   décodeur est embarqué dans le bundle.                                  │
+ * │ • Aucun CDN. Le décodeur Draco est servi par l'application elle-même    │
+ * │   (`public/draco/`, copié de three) : drei irait sinon le chercher sur  │
+ * │   gstatic.com, ce qui casserait le mode 100 % hors-ligne. Les modèles    │
+ * │   compressés en meshopt restent lisibles (décodeur dans le bundle).      │
  * │ • Repère normalisé. Chaque modèle est ramené dans un cube d'arête        │
  * │   TAILLE_NORMEE centré sur l'origine, quelle que soit son échelle        │
  * │   d'origine : les points d'intérêt de `lib/anatomie/organes.ts` ont      │
  * │   donc le même sens pour les neuf organes.                               │
  * │ • Matériaux clonés par instance : le fil de fer ou la coupe d'un TP ne   │
  * │   déteint pas sur l'atlas ouvert dans un autre onglet du même cache.     │
+ * │ • Deux sortes de modèles. Une ENVELOPPE unique (pièces générées pour le │
+ * │   projet) ou un modèle ANATOMIQUE en maillages nommés (« aorte »,        │
+ * │   « ventricule-gauche »…, tirés de Z-Anatomy / BodyParts3D) : celui-ci  │
+ * │   a de vraies cavités, que la coupe révèle, et chaque structure peut     │
+ * │   être isolée (`isoler`). Le composant reconnaît seul le cas.            │
  * │ • <Organe3D> appelle useFrame : il doit être enfant de <LabScene>.       │
  * └──────────────────────────────────────────────────────────────────────────┘
  *
@@ -52,6 +57,7 @@ import {
   type Object3D,
   type Vector3Tuple,
 } from 'three';
+import { tissuDe, versTissu } from './tissu';
 import { Tag3D, type Tone } from './annotations';
 
 /**
@@ -60,6 +66,12 @@ import { Tag3D, type Tone } from './annotations';
  * reprendre `lib/anatomie/organes.ts`.
  */
 export const TAILLE_NORMEE = 3.8;
+
+/**
+ * Décodeur Draco servi localement (voir l'en-tête). Seule la version wasm est
+ * copiée : tous les navigateurs capables de WebGL la prennent en charge.
+ */
+const DECODEUR_DRACO = '/draco/';
 
 /** Orientation de départ : l'organe est vu de trois quarts, pas de face. */
 const POSE_INITIALE: Vector3Tuple = [0.05, -0.28, 0];
@@ -70,6 +82,8 @@ export type PointOrgane = {
   detail: string;
   position: Vector3Tuple;
   couleur: string;
+  /** Maillage nommé sur lequel poser la pastille (modèle anatomique). */
+  structure?: string;
 };
 
 export type Organe3DProps = {
@@ -87,6 +101,11 @@ export type Organe3DProps = {
   filDeFer?: boolean;
   /** Rend les tissus translucides pour voir les repères situés derrière. */
   transparence?: boolean;
+  /**
+   * Nom d'un maillage du modèle : il reste opaque, tout le reste passe en mode
+   * fantôme. Ignoré si le modèle n'a pas de structure de ce nom.
+   */
+  isoler?: string | null;
   /** Matière de la tranche pendant la coupe. Un ton sourd de l'organe convient. */
   couleurCoupe?: string;
   /**
@@ -177,6 +196,17 @@ function poserSurLaSurface(points: readonly PointOrgane[], racine: Object3D): Ve
   const cibles = points.map((point) => new Vector3(...point.position));
   if (cibles.length === 0) return cibles;
 
+  // Un repère qui nomme sa structure n'est posé que sur elle : sur un modèle
+  // anatomique, la valve mitrale est DANS le cœur, et le sommet le plus proche
+  // appartiendrait sinon à la paroi qui l'entoure.
+  const noms = new Set<string>();
+  racine.traverse((enfant) => {
+    if (enfant instanceof Mesh) noms.add(enfant.name);
+  });
+  const structures = points.map((point) =>
+    point.structure && noms.has(point.structure) ? point.structure : null,
+  );
+
   const directions = cibles.map((cible) => cible.clone().normalize());
   const paliers: (Candidat | null)[][] = cibles.map(() => CONES_DIRECTION.map(() => null));
 
@@ -197,6 +227,7 @@ function poserSurLaSurface(points: readonly PointOrgane[], racine: Object3D): Ve
       sommet.fromBufferAttribute(positions, i).applyMatrix4(locale);
       const rayon = sommet.length();
       for (let h = 0; h < cibles.length; h += 1) {
+        if (structures[h] && structures[h] !== enfant.name) continue;
         const distance = sommet.distanceToSquared(cibles[h]);
         const cosinus = rayon > 1e-5 ? sommet.dot(directions[h]) / rayon : 1;
         for (let t = 0; t < CONES_DIRECTION.length; t += 1) {
@@ -256,7 +287,7 @@ function pourChaqueMateriau(objet: Object3D, fn: (materiau: Material) => void) {
  */
 function usePiecePreparee(src: string, points: readonly PointOrgane[]) {
   const gl = useThree((state) => state.gl);
-  const { scene } = useGLTF(src, false);
+  const { scene } = useGLTF(src, DECODEUR_DRACO);
 
   return useMemo(() => {
     const copie = scene.clone(true);
@@ -284,6 +315,16 @@ function usePiecePreparee(src: string, points: readonly PointOrgane[]) {
     copie.scale.setScalar(facteur);
     copie.position.copy(centre.multiplyScalar(-facteur));
 
+    // Matière « tissu » : reflet satiné, vernis humide, grain organique
+    // procédural (voir lab3d/tissu.ts). Le facteur de normalisation règle la
+    // finesse du grain, identique d'un organe à l'autre.
+    copie.traverse((enfant) => {
+      if (!(enfant instanceof Mesh)) return;
+      enfant.material = Array.isArray(enfant.material)
+        ? enfant.material.map((m) => versTissu(m, facteur))
+        : versTissu(enfant.material, facteur);
+    });
+
     /**
      * La projection des repères a besoin d'un parent NEUTRE.
      *
@@ -297,37 +338,64 @@ function usePiecePreparee(src: string, points: readonly PointOrgane[]) {
     const racine = new Group();
     racine.add(copie);
 
-    return { piece: racine, positions: poserSurLaSurface(points, racine) };
+    // Structures nommées : plus d'un maillage = modèle anatomique, avec intérieur.
+    const structures: string[] = [];
+    copie.traverse((enfant) => {
+      if (enfant instanceof Mesh && enfant.name && !structures.includes(enfant.name)) {
+        structures.push(enfant.name);
+      }
+    });
+
+    return { piece: racine, structures, positions: poserSurLaSurface(points, racine) };
   }, [scene, gl, points]);
 }
 
 /**
- * Le modèle lui-même : rendu, outils, doublure de coupe.
+ * Une structure est « fantôme » quand une autre est isolée, ou quand toute la
+ * pièce est en transparence. La structure isolée reste opaque même en mode
+ * transparence : c'est elle qu'on veut voir.
+ */
+function estFantome(nom: string, isolee: string | null, transparence: boolean) {
+  return isolee ? nom !== isolee : transparence;
+}
+
+/** Les matériaux d'un maillage, qu'il en porte un ou plusieurs. */
+function materiauxDe(maillage: Mesh): Material[] {
+  return Array.isArray(maillage.material) ? maillage.material : [maillage.material];
+}
+
+/**
+ * Le modèle lui-même : rendu, outils, doublure de coupe, isolement.
  *
- * ⚠ Ce que ces modèles SONT, et ce qu'ils ne sont pas.
- * Chaque .glb est un maillage unique — une enveloppe extérieure, sans aucune
- * géométrie interne : ni cavités du cœur, ni lobes séparés. Deux conséquences
- * qu'aucune astuce de rendu ne lèvera :
- *   • couper la pièce ne peut pas révéler les quatre cavités : elles n'existent
- *     pas dans le fichier. La coupe montre une SECTION DE L'ENVELOPPE, et
- *     l'interface doit le dire (voir la mention dans la visionneuse).
- *   • isoler une structure nommée est impossible : il n'y a qu'un seul objet.
- * Pour l'intérieur d'un organe, la scène schématique du TP reste l'outil juste.
+ * Deux sortes de pièces passent par ici.
+ *   • Une ENVELOPPE (un seul maillage, sans géométrie interne) : la coupe
+ *     montre une section de la coque, et l'interface doit le dire — elle ne
+ *     peut pas révéler des cavités absentes du fichier.
+ *   • Un modèle ANATOMIQUE en maillages nommés (cœur Z-Anatomy : oreillettes,
+ *     ventricules à parois épaisses, valves, piliers, gros vaisseaux). Ses
+ *     cavités existent vraiment : la coupe les ouvre, et `isoler` laisse une
+ *     structure opaque pendant que les autres passent en fantôme.
  */
 function Piece({
   piece,
+  structures,
   coupe,
   filDeFer,
   transparence,
+  isoler,
   couleurCoupe,
 }: {
   piece: Object3D;
+  structures: readonly string[];
   coupe: boolean;
   filDeFer: boolean;
   transparence: boolean;
+  isoler: string | null;
   couleurCoupe: string;
 }) {
   const gl = useThree((state) => state.gl);
+  const anatomique = structures.length > 1;
+  const isolee = isoler && structures.includes(isoler) ? isoler : null;
 
   /**
    * Le plan retire la moitié AVANT de la pièce et garde celle du fond : la
@@ -350,21 +418,26 @@ function Piece({
    *
    * Sans elle, une pièce coupée laisse voir sa propre surface extérieure par
    * l'intérieur — éclairée comme une surface exposée. L'élève lit alors « objet
-   * creux et cassé » plutôt que « organe tranché ». La doublure donne à la
-   * tranche l'aspect d'une matière, sans prétendre montrer des structures
-   * internes qui n'existent pas dans le maillage.
+   * creux et cassé » plutôt que « organe tranché ». Sur un modèle anatomique,
+   * la doublure remplit aussi l'épaisseur des parois entre endocarde et
+   * épicarde, et la lumière des vaisseaux : chaque structure y prend sa propre
+   * teinte assombrie (muscle brun-rouge, aorte rouge, artère pulmonaire bleue).
    *
    * `clone` partage les géométries : seuls les matériaux sont nouveaux.
    */
   const doublure = useMemo(() => {
-    // L'appelant fournit la couleur de l'organe ; on l'assombrit ici. Une
-    // tranche rendue dans la teinte vive de la surface se lit « plastique »,
+    // Une tranche rendue dans la teinte vive de la surface se lit « plastique »,
     // alors que la même teinte assombrie se lit « matière ».
-    const teinte = new Color(couleurCoupe).multiplyScalar(0.45);
+    const teinteCommune = new Color(couleurCoupe).multiplyScalar(0.45);
 
     const copie = piece.clone(true);
     copie.traverse((enfant) => {
       if (!(enfant instanceof Mesh)) return;
+      const source = materiauxDe(enfant)[0];
+      const teinte =
+        anatomique && source instanceof MeshStandardMaterial
+          ? source.color.clone().multiplyScalar(0.5)
+          : teinteCommune;
       enfant.material = new MeshStandardMaterial({
         color: teinte,
         roughness: 0.95,
@@ -374,7 +447,7 @@ function Piece({
       enfant.frustumCulled = false;
     });
     return copie;
-  }, [piece, couleurCoupe]);
+  }, [piece, couleurCoupe, anatomique]);
 
   // Le découpage local doit être activé sur le renderer, sinon
   // `material.clippingPlanes` est ignoré silencieusement.
@@ -383,40 +456,64 @@ function Piece({
   }, [gl, coupe]);
 
   useEffect(() => {
-    pourChaqueMateriau(doublure, (materiau) => {
-      materiau.clippingPlanes = coupe ? [planCoupe] : null;
-      materiau.needsUpdate = true;
+    doublure.traverse((enfant) => {
+      if (!(enfant instanceof Mesh)) return;
+      // Une structure fantôme n'a pas de doublure : on doit voir au travers.
+      enfant.visible = !estFantome(enfant.name, isolee, transparence);
+      for (const materiau of materiauxDe(enfant)) {
+        materiau.clippingPlanes = coupe ? [planCoupe] : null;
+        materiau.needsUpdate = true;
+      }
     });
-  }, [doublure, coupe, planCoupe]);
+  }, [doublure, coupe, planCoupe, isolee, transparence]);
 
   useEffect(() => {
-    pourChaqueMateriau(piece, (materiau) => {
-      materiau.clippingPlanes = coupe ? [planCoupe] : null;
-      if (materiau instanceof MeshStandardMaterial) materiau.wireframe = filDeFer;
-      // Les faces internes sont rendues par la doublure, avec sa propre matière :
-      // la pièce elle-même reste en face avant.
-      materiau.side = FrontSide;
-      materiau.transparent = transparence;
-      materiau.opacity = transparence ? 0.42 : 1;
-      // Sans cette ligne, une surface translucide masque quand même ce qui est
-      // derrière elle : elle continue d'écrire dans le tampon de profondeur.
-      materiau.depthWrite = !transparence;
-      materiau.needsUpdate = true;
+    piece.traverse((enfant) => {
+      if (!(enfant instanceof Mesh)) return;
+      const fantome = estFantome(enfant.name, isolee, transparence);
+      for (const materiau of materiauxDe(enfant)) {
+        materiau.clippingPlanes = coupe ? [planCoupe] : null;
+        if (materiau instanceof MeshStandardMaterial) materiau.wireframe = filDeFer;
+        // Les faces internes sont rendues par la doublure, avec sa propre
+        // matière : la pièce elle-même reste en face avant.
+        materiau.side = FrontSide;
+        materiau.transparent = fantome;
+        // Matière tissu : la transparence passe par le mode fantôme (Fresnel),
+        // animé dans useFrame ; l'opacité globale reste à 1.
+        materiau.opacity = fantome && !tissuDe(materiau) ? 0.42 : 1;
+        // Sans cette ligne, une surface translucide masque quand même ce qui
+        // est derrière elle : elle continue d'écrire dans le tampon de
+        // profondeur.
+        materiau.depthWrite = !fantome;
+        materiau.needsUpdate = true;
+      }
     });
-  }, [piece, coupe, filDeFer, transparence, planCoupe]);
+  }, [piece, coupe, filDeFer, isolee, transparence, planCoupe]);
 
   // Glissement du plan : 0 = pièce entière, ~1,1 = coupe à mi-hauteur.
+  // Fondu du mode fantôme, au même rythme, structure par structure.
   useFrame((_, delta) => {
     const cible = coupe ? 0 : TAILLE_NORMEE;
     const pas = Math.min(1, delta * 3.2);
     planCoupe.constant += (cible - planCoupe.constant) * pas;
+    piece.traverse((enfant) => {
+      if (!(enfant instanceof Mesh)) return;
+      const fantome = estFantome(enfant.name, isolee, transparence) ? 1 : 0;
+      for (const materiau of materiauxDe(enfant)) {
+        const t = tissuDe(materiau);
+        if (t) t.uFantome.value += (fantome - t.uFantome.value) * pas;
+      }
+    });
   });
 
   return (
     <>
       <primitive object={piece} />
-      {/* La doublure ne coûte une passe de rendu que pendant la coupe. */}
-      {coupe && <primitive object={doublure} />}
+      {/* Sur une enveloppe, la doublure ne coûte une passe de rendu que pendant
+          la coupe. Sur un modèle anatomique, elle reste là : les orifices des
+          valves et les bouts de vaisseaux laissent toujours voir l'intérieur
+          (sauf en fil de fer, où elle masquerait le maillage). */}
+      {(coupe || (anatomique && !filDeFer)) && <primitive object={doublure} />}
     </>
   );
 }
@@ -532,6 +629,7 @@ export function Organe3D({
   coupe = false,
   filDeFer = false,
   transparence = false,
+  isoler = null,
   couleurCoupe = '#7A3B3B',
   distance,
   cleReset = 0,
@@ -542,7 +640,7 @@ export function Organe3D({
   position = [0, 0, 0],
 }: Organe3DProps) {
   const pivot = useRef<Group>(null);
-  const { piece, positions } = usePiecePreparee(src, points);
+  const { piece, structures, positions } = usePiecePreparee(src, points);
 
   useEffect(() => {
     pivot.current?.rotation.set(...POSE_INITIALE);
@@ -563,9 +661,11 @@ export function Organe3D({
       <group ref={pivot} rotation={POSE_INITIALE}>
         <Piece
           piece={piece}
+          structures={structures}
           coupe={coupe}
           filDeFer={filDeFer}
           transparence={transparence}
+          isoler={isoler}
           couleurCoupe={couleurCoupe}
         />
         {points.map((point, index) => (

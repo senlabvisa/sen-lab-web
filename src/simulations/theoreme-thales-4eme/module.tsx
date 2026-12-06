@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight, CheckCircle2, Move, Ruler, Sparkles, Sun, Triangle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Move, Sparkles, Sun, Triangle } from 'lucide-react';
 import type { SimulationModuleProps } from '@senlabvisa/shared-types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -101,14 +101,13 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Comment connaître la hauteur d&apos;un grand <strong>fromager</strong> ou d&apos;un <strong>poteau</strong> sans
-              y grimper ? Sous le soleil, l&apos;objet et son <strong>ombre</strong> dessinent des triangles « emboîtés »
-              de même forme.
+              Comment mesurer un grand <strong>fromager</strong> sans y grimper ? Avec son <strong>ombre</strong>, il
+              dessine des triangles « emboîtés » de même forme.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
               <Sun className="mr-1 inline h-4 w-4" />
-              <strong>Objectif :</strong> comprendre que deux droites parallèles découpent des longueurs
-              <strong> proportionnelles</strong> — la base du théorème de Thalès, l&apos;outil de la mesure indirecte.
+              <strong>Objectif :</strong> voir que deux parallèles découpent des longueurs{' '}
+              <strong>proportionnelles</strong> (Thalès).
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -129,8 +128,7 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Deux droites se coupent en A. On les coupe par deux droites <strong>parallèles</strong> : (BC) et (MN).
-            Si on glisse M le long de (AB), d&apos;après toi, que deviennent les rapports AM/AB, AN/AC et MN/BC ?
+            (MN) est <strong>parallèle</strong> à (BC). M glisse sur (AB) : que deviennent AM/AB, AN/AC et MN/BC ?
           </p>
           <QcmStep
             label="Mon hypothèse : en déplaçant M, ces trois rapports…"
@@ -160,8 +158,7 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais glisser M sur (AB) : la parallèle (MN) suit. Observe les trois afficheurs verts — ils donnent
-            AM/AB, AN/AC et MN/BC. Tourne la scène avec ta souris / ton doigt.
+            Fais glisser M sur (AB) et compare les trois rapports pour 3 positions.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -189,10 +186,6 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
             <Stat label="AN / AC" value={ratio.toFixed(2)} />
             <Stat label="MN / BC" value={ratioMN.toFixed(2)} />
           </div>
-          <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            <Ruler className="mr-1 inline h-4 w-4" />
-            Les trois rapports restent <strong>identiques</strong> quelle que soit la position de M : c&apos;est l&apos;égalité de Thalès.
-          </div>
           <div className="mt-4 flex justify-end">
             <Button variant="gradient" disabled={positionsTried.size < 3} onClick={() => setStep('mesures')}>
               {positionsTried.size < 3
@@ -211,7 +204,7 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour chaque position de M, les trois rapports sont égaux. Vérifie-le sur tes relevés.
+            Compare les trois rapports pour chaque position de M.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -238,10 +231,6 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm text-ink/70">
-            Conclusion : <strong>AM/AB = AN/AC = MN/BC</strong>. Cette égalité permet de trouver une longueur inconnue
-            (par exemple BC, la hauteur réelle d&apos;un arbre) à partir des trois autres.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Retester
@@ -319,8 +308,8 @@ export function TheoremeThales4eme({ onComplete, busy }: SimulationModuleProps) 
           <div className="space-y-3 text-ink/80">
             <p>
               Si <strong>(MN) // (BC)</strong> avec M sur (AB) et N sur (AC), alors
-              <strong> AM/AB = AN/AC = MN/BC</strong>. On s&apos;en sert pour calculer une longueur qu&apos;on ne peut pas
-              mesurer directement : la hauteur d&apos;un arbre, d&apos;un poteau, d&apos;un bâtiment grâce à son ombre.
+              <strong> AM/AB = AN/AC = MN/BC</strong>. On s&apos;en sert pour calculer une longueur inaccessible, comme
+              la hauteur d&apos;un arbre.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

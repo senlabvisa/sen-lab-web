@@ -14,8 +14,8 @@ html, body {
 }
 
 body {
-  background: #FAFAFA;
-  color: #0F172A;
+  background: #FAF7F0;
+  color: #1C1A16;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -61,17 +61,17 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 2px 6px rgba(30, 64, 175, 0.35);
 }
 
-/* Variante slider lab (violet) — utilisée dans Quiz Builder, Pricing-like */
+/* Variante slider lab (vert baobab) — utilisée dans Quiz Builder, Pricing-like */
 input[type="range"].slider-lab {
-  background: #DDD6FE;
+  background: #CDEBD9;
 }
 input[type="range"].slider-lab::-webkit-slider-thumb {
-  background: #8B5CF6;
-  box-shadow: 0 2px 6px rgba(139, 92, 246, 0.45);
+  background: #00853F;
+  box-shadow: 0 2px 6px rgba(0, 133, 63, 0.45);
 }
 input[type="range"].slider-lab::-moz-range-thumb {
-  background: #8B5CF6;
-  box-shadow: 0 2px 6px rgba(139, 92, 246, 0.45);
+  background: #00853F;
+  box-shadow: 0 2px 6px rgba(0, 133, 63, 0.45);
 }
 
 /* Scrollbar discret */
@@ -98,9 +98,9 @@ input[type="range"].slider-lab::-moz-range-thumb {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* Focus ring — violet pour les nouvelles pages, bleu pour legacy */
+/* Focus ring — vert pour les nouvelles pages, bleu pour legacy */
 *:focus-visible {
-  outline: 2px solid #8B5CF6;
+  outline: 2px solid #00853F;
   outline-offset: 2px;
   border-radius: 6px;
 }

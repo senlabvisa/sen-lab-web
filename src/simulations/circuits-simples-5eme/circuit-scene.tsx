@@ -7,6 +7,7 @@ import { LabBench } from '@/components/lab3d/environment';
 import { Battery, Bulb, Switch, Wire } from '@/components/lab3d/electric';
 import { SceneLabel, Tag3D, Readout } from '@/components/lab3d/annotations';
 import { Animate } from '@/components/lab3d/anim';
+import { PaperGrid } from '@/components/lab3d/stylise';
 
 /**
  * Scène 3D — circuits électriques simples (Physique-Chimie, 5ème).
@@ -53,33 +54,42 @@ export default function CircuitScene({ mode, closed, grilled }: CircuitSceneProp
   // Tracé des fils (boucle fermée). Couleur = courant ou non.
   const wires = useMemo(() => {
     const onColor = WIRE_ON;
-    const segs: { pts: Vector3Tuple[]; on: boolean }[] = [];
+    // Intensités (A) pour le courant lumineux : deux lampes en série laissent
+    // passer moins de courant qu'une seule ; en dérivation, le tronc commun
+    // porte la SOMME des courants des branches (loi des nœuds).
+    const I_SERIE = 0.2;
+    const I_BRANCHE = 0.3;
+    const iSerie = seriesCurrent ? I_SERIE : 0;
+    const i1 = lit1 ? I_BRANCHE : 0;
+    const i2 = lit2 ? I_BRANCHE : 0;
+    const segs: { pts: Vector3Tuple[]; on: boolean; i: number }[] = [];
     if (mode === 'serie') {
       // pile (+) → interrupteur → lampe1 → lampe2 → pile (-) : UNE seule boucle
-      segs.push({ pts: [[batPos[0], batPos[1] + 0.9, 0], [batPos[0], swPos[1], 0], [swPos[0] - 0.4, swPos[1], 0]], on: closed });
-      segs.push({ pts: [[swPos[0] + 0.4, swPos[1], 0], [lamp1[0], swPos[1], 0], [lamp1[0], lamp1[1] + 0.45, 0]], on: seriesCurrent });
-      segs.push({ pts: [[lamp1[0], lamp1[1] - 0.45, 0], [lamp1[0], lamp2[1] + 0.45, 0]], on: seriesCurrent });
-      segs.push({ pts: [[lamp2[0], lamp2[1] - 0.45, 0], [lamp2[0], batPos[1] - 0.9, 0], [batPos[0], batPos[1] - 0.9, 0]], on: seriesCurrent });
+      segs.push({ pts: [[batPos[0], batPos[1] + 0.9, 0], [batPos[0], swPos[1], 0], [swPos[0] - 0.4, swPos[1], 0]], on: closed, i: iSerie });
+      segs.push({ pts: [[swPos[0] + 0.4, swPos[1], 0], [lamp1[0], swPos[1], 0], [lamp1[0], lamp1[1] + 0.45, 0]], on: seriesCurrent, i: iSerie });
+      segs.push({ pts: [[lamp1[0], lamp1[1] - 0.45, 0], [lamp1[0], lamp2[1] + 0.45, 0]], on: seriesCurrent, i: iSerie });
+      segs.push({ pts: [[lamp2[0], lamp2[1] - 0.45, 0], [lamp2[0], batPos[1] - 0.9, 0], [batPos[0], batPos[1] - 0.9, 0]], on: seriesCurrent, i: iSerie });
     } else {
       // pile (+) → interrupteur → NŒUD ; deux branches parallèles vers la pile (-)
       const nodeX = 0.7;
-      segs.push({ pts: [[batPos[0], batPos[1] + 0.9, 0], [batPos[0], swPos[1], 0], [swPos[0] - 0.4, swPos[1], 0]], on: closed });
-      segs.push({ pts: [[swPos[0] + 0.4, swPos[1], 0], [nodeX, swPos[1], 0]], on: closed });
+      segs.push({ pts: [[batPos[0], batPos[1] + 0.9, 0], [batPos[0], swPos[1], 0], [swPos[0] - 0.4, swPos[1], 0]], on: closed, i: i1 + i2 });
+      segs.push({ pts: [[swPos[0] + 0.4, swPos[1], 0], [nodeX, swPos[1], 0]], on: closed, i: i1 + i2 });
       // branche haute (lampe1)
-      segs.push({ pts: [[nodeX, swPos[1], 0], [nodeX, lamp1[1], 0], [lamp1[0] - 0.28, lamp1[1], 0]], on: closed });
-      segs.push({ pts: [[lamp1[0] + 0.28, lamp1[1], 0], [lamp1[0] + 0.7, lamp1[1], 0], [lamp1[0] + 0.7, batPos[1] - 0.9, 0]], on: lit1 });
+      segs.push({ pts: [[nodeX, swPos[1], 0], [nodeX, lamp1[1], 0], [lamp1[0] - 0.28, lamp1[1], 0]], on: closed, i: i1 });
+      segs.push({ pts: [[lamp1[0] + 0.28, lamp1[1], 0], [lamp1[0] + 0.7, lamp1[1], 0], [lamp1[0] + 0.7, batPos[1] - 0.9, 0]], on: lit1, i: i1 });
       // branche basse (lampe2)
-      segs.push({ pts: [[nodeX, swPos[1], 0], [nodeX, lamp2[1], 0], [lamp2[0] - 0.28, lamp2[1], 0]], on: closed });
-      segs.push({ pts: [[lamp2[0] + 0.28, lamp2[1], 0], [lamp2[0] + 0.7, lamp2[1], 0], [lamp2[0] + 0.7, batPos[1] - 0.9, 0]], on: lit2 });
+      segs.push({ pts: [[nodeX, swPos[1], 0], [nodeX, lamp2[1], 0], [lamp2[0] - 0.28, lamp2[1], 0]], on: closed, i: i2 });
+      segs.push({ pts: [[lamp2[0] + 0.28, lamp2[1], 0], [lamp2[0] + 0.7, lamp2[1], 0], [lamp2[0] + 0.7, batPos[1] - 0.9, 0]], on: lit2, i: i2 });
       // retour commun vers la pile (-)
-      segs.push({ pts: [[lamp2[0] + 0.7, batPos[1] - 0.9, 0], [batPos[0], batPos[1] - 0.9, 0]], on: lit1 || lit2 });
+      segs.push({ pts: [[lamp2[0] + 0.7, batPos[1] - 0.9, 0], [batPos[0], batPos[1] - 0.9, 0]], on: lit1 || lit2, i: i1 + i2 });
     }
     return segs.map((s) => ({ ...s, color: s.on ? onColor : WIRE_OFF }));
   }, [mode, closed, seriesCurrent, lit1, lit2, batPos, swPos, lamp1, lamp2]);
 
   return (
-    <LabScene cameraPosition={[0, 0.4, 7.2]} background="#FEF3C7" minDistance={4.5} maxDistance={12} groundY={GROUND_Y}>
-      <LabBench y={GROUND_Y} color="#E7D8B8" size={24} />
+    <LabScene cameraPosition={[0, 0.4, 7.2]} background="#F4EEE1" minDistance={4.5} maxDistance={12} groundY={GROUND_Y} ink>
+      <LabBench y={GROUND_Y} color="#E3D6BA" size={24} />
+      <PaperGrid y={GROUND_Y} inner={4} outer={11} />
 
       {/* Pile Woyofal */}
       <Battery position={batPos} voltage={4.5} />
@@ -104,9 +114,10 @@ export default function CircuitScene({ mode, closed, grilled }: CircuitSceneProp
       </mesh>
       <Tag3D position={[lamp2[0] + 0.95, lamp2[1] + 0.1, 0]} label={grilled === 2 ? 'L2 grillée' : 'Lampe L2'} tone="physique" />
 
-      {/* Fils en boucle fermée */}
-      {wires.map((w, i) => (
-        <Wire key={i} points={w.pts} color={w.color} radius={0.05} />
+      {/* Fils : le courant y circule en bandes lumineuses. En dérivation, le
+          tronc commun brille et défile plus vite que chaque branche. */}
+      {wires.map((w, k) => (
+        <Wire key={k} points={w.pts} color={w.color} radius={0.05} current={w.i} maxCurrent={0.6} />
       ))}
 
       {/* Scintillement des filaments allumés */}

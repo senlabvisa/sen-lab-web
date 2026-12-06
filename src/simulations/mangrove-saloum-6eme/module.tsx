@@ -160,19 +160,12 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À <strong>Toubacouta</strong> et à <strong>Foundiougne</strong>, les bras de mer (les{' '}
-              <strong>bolongs</strong>) sont bordés d&apos;une forêt qui a les pieds dans l&apos;eau salée : la{' '}
-              <strong>mangrove</strong>. Ses arbres, les <strong>palétuviers</strong>, vivent dans une eau{' '}
-              <strong>saumâtre</strong> (≈ 25 g de sel par litre) et dans une vase molle.
-            </p>
-            <p>
-              Deux fois par jour, la <strong>marée</strong> monte puis redescend d&apos;environ{' '}
-              <strong>1,5 m</strong> : les racines sont tantôt noyées, tantôt à l&apos;air libre.
+              À <strong>Toubacouta</strong>, les <strong>bolongs</strong> sont bordés de <strong>mangrove</strong> :
+              des <strong>palétuviers</strong> qui poussent dans l&apos;eau salée et la vase. Deux fois par jour, la{' '}
+              <strong>marée</strong> noie puis découvre leurs racines.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> pilote la marée pour comprendre comment le palétuvier respire et se
-              tient debout, compte les <strong>juvéniles</strong> abrités entre ses racines, puis mesure le{' '}
-              <strong>recul de la berge</strong> avec et sans palétuviers.
+              <strong>Objectif :</strong> piloter la marée et mesurer à quoi servent les palétuviers.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -193,9 +186,8 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Autour du <strong>palétuvier blanc</strong> (Avicennia), des centaines de petites pointes sortent de la
-            vase : ce sont les <strong>pneumatophores</strong>. À marée basse elles sont à l&apos;air, à marée haute
-            elles sont sous l&apos;eau.
+            Autour du <strong>palétuvier blanc</strong>, de petites pointes sortent de la vase : les{' '}
+            <strong>pneumatophores</strong>.
           </p>
           <QcmStep
             label="Mon hypothèse : ces pointes servent à…"
@@ -226,8 +218,7 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais monter et descendre la marée, puis coupe les palétuviers pour comparer. Tourne la scène avec ta
-            souris ou ton doigt. Tu dois enregistrer <strong>3 relevés</strong>.
+            Fais varier la marée, coupe les palétuviers et note <strong>3 relevés</strong>.
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
@@ -296,8 +287,7 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
           </div>
           {!cible && (
             <p className="mt-2 text-xs text-ink/50">
-              Pour un relevé valable : descends la marée sous 15 %, ou monte-la au-dessus de 85 %, ou coupe les
-              palétuviers.
+              Relevé valable : marée sous 15 %, au-dessus de 85 %, ou palétuviers coupés.
             </p>
           )}
         </Card>
@@ -312,8 +302,8 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare les lignes : que se passe-t-il pour les <strong>juvéniles</strong> quand la marée monte ? Et
-            pour la <strong>berge</strong> quand on coupe les palétuviers ?
+            Compare les <strong>juvéniles</strong> et le <strong>recul de la berge</strong> d&apos;une ligne à
+            l&apos;autre.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -343,11 +333,6 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            Une berge boisée recule d&apos;environ <strong>0,3 m par an</strong> ; la même berge sans palétuviers
-            recule d&apos;environ <strong>3,2 m par an</strong>, soit <strong>10 fois plus vite</strong>. C&apos;est
-            pourquoi les villages du Saloum <strong>reboisent</strong> la mangrove avec des propagules.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Retourner sur le terrain
@@ -430,21 +415,18 @@ export function MangroveSaloum6eme({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="svt">SVT · 6ème</Badge>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              Le <strong>palétuvier rouge</strong> se tient dans la vase grâce à ses{' '}
-              <strong>racines-échasses</strong> ; le <strong>palétuvier blanc</strong> respire par ses{' '}
-              <strong>pneumatophores</strong>, qui doivent sortir de l&apos;eau à marée basse.
-            </p>
-            <p>
-              À marée haute, les <strong>juvéniles</strong> de poissons et de crevettes entrent se cacher entre les
-              racines : la mangrove est leur <strong>nurserie</strong>. Ce lacis de racines freine aussi le courant
-              et retient la vase : la berge recule <strong>10 fois moins vite</strong>.
-            </p>
-            <p>
-              Les menaces sont réelles : coupe du bois, <strong>salinisation</strong> (sel de Fatick), barrages qui
-              réduisent l&apos;eau douce. D&apos;où le <strong>reboisement communautaire</strong> et le Parc National
-              du Delta du Saloum.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Racines-échasses</strong> pour tenir dans la vase, <strong>pneumatophores</strong> pour
+                respirer à marée basse.
+              </li>
+              <li>
+                La mangrove est la <strong>nurserie</strong> des juvéniles de poissons et de crevettes.
+              </li>
+              <li>
+                Ses racines retiennent la vase : la berge recule <strong>10 fois moins vite</strong>.
+              </li>
+            </ul>
             <div className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
               <strong>Ton score :</strong> {Math.min(30, faits * 10)}/30 pour tes relevés ·{' '}
               {hypo === 'respirer' ? 10 : 0}/10 pour ton hypothèse ·{' '}

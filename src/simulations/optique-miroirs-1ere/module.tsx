@@ -113,13 +113,12 @@ export function OptiqueMiroirs1ere({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le rétroviseur bombé d&apos;un car rapide montre tout le boulevard en petit : c&apos;est un miroir{' '}
-              <strong>convexe</strong>. L&apos;antenne parabolique, elle, est <strong>creuse</strong> et concentre
-              les ondes en un point, son <strong>foyer</strong>.
+              Le rétroviseur bombé d&apos;un car rapide est <strong>convexe</strong>. L&apos;antenne parabolique,
+              <strong> creuse</strong>, concentre les ondes en son <strong>foyer</strong>.
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> comprendre pourquoi un miroir <strong>concave</strong> est convergent et un
-              miroir <strong>convexe</strong> divergent, et où se forme l&apos;image (foyer f = R/2).
+              <strong>Objectif :</strong> comparer miroir <strong>concave</strong> (convergent) et{' '}
+              <strong>convexe</strong> (divergent), et situer l&apos;image.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -139,9 +138,6 @@ export function OptiqueMiroirs1ere({ onComplete, busy }: SimulationModuleProps) 
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : pour voir le plus large possible dans un rétroviseur, quel miroir choisit-on ?
-          </p>
           <QcmStep
             label="Mon hypothèse : pour élargir le champ de vision, on utilise un miroir…"
             tone="science"
@@ -170,8 +166,7 @@ export function OptiqueMiroirs1ere({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Bascule entre les deux miroirs et déplace l&apos;objet. Observe les rayons réfléchis et l&apos;image
-            formée. Tourne la scène avec ta souris / ton doigt.
+            Bascule entre les deux miroirs et déplace l&apos;objet.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
@@ -228,7 +223,7 @@ export function OptiqueMiroirs1ere({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare ce que font les deux miroirs sur un même objet réel.
+            Compare les deux miroirs pour un même objet réel.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -332,10 +327,9 @@ export function OptiqueMiroirs1ere({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le miroir <strong>concave</strong> est <strong>convergent</strong> (foyer réel devant) : objet au-delà
-              du foyer → image réelle et renversée. Le miroir <strong>convexe</strong> est <strong>divergent</strong>{' '}
-              (foyer virtuel derrière) : image toujours virtuelle, droite et réduite. Dans les deux cas{' '}
-              <strong>f = R/2</strong>.
+              <strong>Concave</strong> = <strong>convergent</strong> : objet au-delà du foyer → image réelle et
+              renversée. <strong>Convexe</strong> = <strong>divergent</strong> : image virtuelle, droite et réduite ;
+              dans les deux cas <strong>f = R/2</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

@@ -42,22 +42,22 @@ const MODES: { key: WaterMode; label: string; hint: string }[] = [
   {
     key: 'modele',
     label: 'Géométrie',
-    hint: 'Ouvre le rapporteur (curseur ci-dessous) jusqu’à superposer les deux rayons aux liaisons O–H, puis enregistre ta mesure.',
+    hint: 'Ouvre le rapporteur jusqu’à superposer ses rayons aux liaisons O–H, puis enregistre.',
   },
   {
     key: 'polarite',
     label: 'Polarité',
-    hint: 'L’oxygène attire les électrons des deux liaisons : il porte une charge partielle négative δ−, chaque hydrogène une charge partielle positive δ+. La molécule a donc un pôle « + » et un pôle « − ».',
+    hint: 'L’oxygène attire les électrons : il porte δ−, chaque hydrogène porte δ+.',
   },
   {
     key: 'solvant',
     label: 'Eau + sel',
-    hint: 'Dans l’eau salée, le sel NaCl se sépare en ions Na⁺ et Cl⁻. Les molécules d’eau tournent leur côté δ− vers Na⁺ et leur côté δ+ vers Cl⁻ : le sel se dissout.',
+    hint: 'Le côté δ− de l’eau entoure Na⁺, le côté δ+ entoure Cl⁻ : le sel se dissout.',
   },
   {
     key: 'synthese',
     label: 'Électrolyse',
-    hint: 'Avec un courant électrique, l’eau se décompose : 2 H₂O → 2 H₂ + O₂. Compte les atomes : 4 H et 2 O à gauche, 4 H et 2 O à droite. Rien ne se perd.',
+    hint: '2 H₂O → 2 H₂ + O₂ : 4 H et 2 O de chaque côté, rien ne se perd.',
   },
 ];
 
@@ -145,17 +145,11 @@ export function MoleculeEau4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L’eau du robinet de la <strong>SDE</strong>, l’eau d’un <strong>forage du Ferlo</strong>, l’eau
-              dessalée de l’usine des <strong>Mamelles</strong>, l’eau du <strong>fleuve Sénégal</strong> : c’est
-              toujours la même molécule, <strong>H₂O</strong>.
-            </p>
-            <p>
-              Un atome d’oxygène + deux atomes d’hydrogène, tenus par des <strong>liaisons covalentes</strong>. Mais
-              les trois atomes ne sont <em>pas alignés</em> : la molécule est <strong>coudée</strong>.
+              Eau de la <strong>SDE</strong>, d’un <strong>forage du Ferlo</strong> ou du{' '}
+              <strong>fleuve Sénégal</strong> : c’est toujours la même molécule, <strong>H₂O</strong>.
             </p>
             <p className="rounded-xl bg-science-50 p-3 text-sm text-science-700 ring-1 ring-science-100">
-              <strong>Objectif :</strong> mesurer l’angle H–O–H avec un rapporteur virtuel, puis expliquer pourquoi
-              cette forme rend l’eau <strong>polaire</strong> — et donc capable de dissoudre le sel.
+              <strong>Objectif :</strong> mesurer l’angle H–O–H et comprendre pourquoi l’eau dissout le sel.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -175,9 +169,6 @@ export function MoleculeEau4eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de mesurer : à ton avis, comment les 3 atomes de la molécule d’eau sont-ils placés&nbsp;?
-          </p>
           <QcmStep
             label="Mon hypothèse : dans la molécule H₂O, les atomes H–O–H sont…"
             tone="violet"
@@ -207,8 +198,7 @@ export function MoleculeEau4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Tourne la scène avec ta souris / ton doigt. Passe en revue les <strong>4 vues</strong> de la molécule
-            d’eau.
+            Explore les <strong>4 vues</strong> et mesure l’angle H–O–H au rapporteur.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-science-100">
             <div className="aspect-[4/3] w-full">
@@ -295,7 +285,7 @@ export function MoleculeEau4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare ton relevé à la valeur de référence, puis retiens la carte d’identité de la molécule d’eau.
+            Compare ton relevé à la valeur de référence.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -428,11 +418,9 @@ export function MoleculeEau4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La molécule d’eau s’écrit <strong>H₂O</strong> : 1 atome d’oxygène lié à 2 atomes d’hydrogène par deux{' '}
-              <strong>liaisons covalentes</strong> (≈ 96 pm). Elle est <strong>coudée</strong> :{' '}
-              <strong>angle H–O–H ≈ 104,5°</strong>. L’oxygène attire plus les électrons, il porte <strong>δ−</strong>{' '}
-              et les hydrogènes <strong>δ+</strong> : l’eau est <strong>polaire</strong>, c’est pourquoi elle dissout
-              le sel. Par électrolyse : <strong>2 H₂O → 2 H₂ + O₂</strong>.
+              <strong>H₂O</strong> est <strong>coudée</strong> (angle H–O–H ≈ 104,5°), avec deux{' '}
+              <strong>liaisons covalentes</strong> O–H. O porte <strong>δ−</strong> et les H <strong>δ+</strong> :
+              l’eau est <strong>polaire</strong>, c’est pourquoi elle dissout le sel.
             </p>
             <p className="text-sm text-ink/60">
               Détail du score : exploration des vues {Math.min(20, seen.size * 5)}/20 · précision de ta mesure{' '}

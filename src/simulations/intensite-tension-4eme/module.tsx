@@ -108,13 +108,11 @@ export function IntensiteTension4eme({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans ton école, l&apos;électricité fait briller les lampes. Pour vérifier une installation, on utilise deux
-              appareils : l&apos;<strong>ampèremètre</strong> (intensité, en ampères <strong>A</strong>) et le{' '}
-              <strong>voltmètre</strong> (tension, en volts <strong>V</strong>).
+              Pour vérifier une installation, on utilise l&apos;<strong>ampèremètre</strong> (intensité, en{' '}
+              <strong>A</strong>) et le <strong>voltmètre</strong> (tension, en <strong>V</strong>).
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> brancher chaque appareil au bon endroit, puis observer comment l&apos;intensité
-              et la tension varient quand on change la pile.
+              <strong>Objectif :</strong> mesurer U et I et voir comment elles varient avec la pile.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -134,10 +132,6 @@ export function IntensiteTension4eme({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, si on prend une pile de tension plus grande, l&apos;
-            <strong>intensité</strong> du courant qui traverse l&apos;ampoule va…
-          </p>
           <QcmStep
             label="Mon hypothèse : avec une tension plus grande, l'intensité…"
             tone="violet"
@@ -166,9 +160,8 @@ export function IntensiteTension4eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Regarde le circuit : l&apos;<strong>ampèremètre est en série</strong> (sur le fil), le{' '}
-            <strong>voltmètre en dérivation</strong> (aux bornes de l&apos;ampoule). Règle la tension de la pile et
-            observe les aiguilles. Tourne la scène avec ta souris / ton doigt.
+            Ampèremètre <strong>en série</strong>, voltmètre <strong>en dérivation</strong> : règle la pile et note 3
+            mesures.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
@@ -214,8 +207,7 @@ export function IntensiteTension4eme({ onComplete, busy }: SimulationModuleProps
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici tes relevés. Compare : quand la tension <strong>U</strong> augmente, que fait l&apos;intensité{' '}
-            <strong>I</strong> ?
+            Quand <strong>U</strong> augmente, que fait <strong>I</strong> ?
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -240,10 +232,6 @@ export function IntensiteTension4eme({ onComplete, busy }: SimulationModuleProps
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            On lit la tension <strong>U en volts (V)</strong> sur le voltmètre, l&apos;intensité{' '}
-            <strong>I en ampères (A)</strong> sur l&apos;ampèremètre. Plus U est grande, plus I est grande.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Retester
@@ -316,10 +304,8 @@ export function IntensiteTension4eme({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;<strong>ampèremètre</strong> se branche <strong>en série</strong> : il mesure l&apos;intensité{' '}
-              <strong>I</strong> en <strong>ampères (A)</strong>. Le <strong>voltmètre</strong> se branche{' '}
-              <strong>en dérivation</strong> : il mesure la tension <strong>U</strong> en <strong>volts (V)</strong>. Plus
-              U augmente, plus I augmente et plus l&apos;ampoule brille.
+              <strong>Ampèremètre en série</strong> : intensité I en ampères (A). <strong>Voltmètre en dérivation</strong>{' '}
+              : tension U en volts (V) ; plus U augmente, plus I augmente.
             </p>
             <p className="text-sm text-ink/60">
               Score = exploration des tensions ({Math.min(25, voltsTried.size * 6)}/25) + tes bonnes réponses.

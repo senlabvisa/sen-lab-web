@@ -227,14 +227,12 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour poser un <strong>toit en tôle</strong>, le charpentier assemble des <strong>fermes triangulaires</strong> :
-              trois barres, trois clous, et la structure ne se déforme plus. Même forme sur la{' '}
-              <strong>voile des pirogues</strong> de Soumbédioune.
+              Pour un <strong>toit en tôle</strong>, le charpentier assemble des <strong>fermes triangulaires</strong> :
+              trois barres, trois clous, et rien ne se déforme.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> découvrir que les trois angles d&apos;un triangle font{' '}
-              <strong>toujours 180°</strong>, et qu&apos;avec certaines longueurs le triangle est{' '}
-              <strong>impossible à fermer</strong>.
+              <strong>Objectif :</strong> vérifier que les angles font <strong>toujours 180°</strong> et trouver un
+              triangle <strong>impossible</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -255,8 +253,7 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : le charpentier fabrique des fermes plates, d&apos;autres très pointues. Que devient la{' '}
-            <strong>somme des trois angles</strong> quand la forme change ?
+            Le charpentier fabrique des fermes plates ou très pointues.
           </p>
           <QcmStep
             label="Mon hypothèse : Â + B̂ + Ĉ…"
@@ -286,9 +283,8 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle les longueurs <strong>a = BC</strong>, <strong>b = CA</strong>, <strong>c = AB</strong> (1 carreau = 1 cm).
-            Regarde les trois angles, puis le <strong>report des trois angles bout à bout</strong> sous la figure : ils forment
-            un angle plat. Essaie aussi un triangle <strong>impossible</strong>.
+            Règle <strong>a = BC</strong>, <strong>b = CA</strong>, <strong>c = AB</strong> (1 carreau = 1 cm), puis essaie un
+            triangle <strong>impossible</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -348,13 +344,13 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
           >
             {cur.possible ? (
               <>
-                <strong>Inégalité triangulaire respectée :</strong> chaque côté est plus court que la somme des deux autres
-                ({a} &lt; {b} + {c}, {b} &lt; {a} + {c}, {c} &lt; {a} + {b}).
+                <strong>Inégalité triangulaire respectée :</strong> {a} &lt; {b} + {c}, {b} &lt; {a} + {c}, {c} &lt;{' '}
+                {a} + {b}.
               </>
             ) : (
               <>
                 <strong>Triangle impossible :</strong> le côté le plus long dépasse la somme des deux autres — il manque{' '}
-                {fr(cur.gap)} cm. Les deux barres courtes ont beau pivoter, elles ne se rejoignent jamais.
+                {fr(cur.gap)} cm.
               </>
             )}
           </div>
@@ -383,7 +379,7 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
 
           <p className="mb-3 text-sm text-ink/70">
-            Voici tous les triangles que tu as construits. Regarde la dernière colonne : la somme ne bouge jamais.
+            Regarde la dernière colonne : la somme ne bouge jamais.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -409,8 +405,7 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
           </div>
 
           <p className="mb-3 mt-5 text-sm text-ink/70">
-            Dans un triangle, trois familles de droites se coupent chacune en un seul point. Trace-les sur le triangle{' '}
-            <span className="font-mono">{a}-{b}-{c}</span>.
+            Trace les droites remarquables du triangle <span className="font-mono">{a}-{b}-{c}</span>.
           </p>
           <div className="mb-3 flex flex-wrap gap-2">
             {PRESETS.filter((p) => p.key !== 'imp').map((p) => (
@@ -512,20 +507,13 @@ export function Triangles5eme({ onComplete, busy }: SimulationModuleProps) {
           <div className="space-y-3 text-ink/80">
             <ul className="space-y-1.5 text-sm">
               <li>
-                <strong>Somme des angles :</strong> Â + B̂ + Ĉ = <strong>180°</strong> dans tout triangle — les trois angles
-                mis bout à bout forment un angle plat.
+                Â + B̂ + Ĉ = <strong>180°</strong> dans tout triangle.
               </li>
               <li>
-                <strong>Inégalité triangulaire :</strong> a &lt; b + c (et pareil pour b et c). Sinon les barres ne se
-                rejoignent pas : le triangle est impossible.
+                Triangle possible seulement si a &lt; b + c (idem pour b et c).
               </li>
               <li>
-                <strong>Nature :</strong> équilatéral = 3 côtés égaux et 3 angles de 60° ; isocèle = 2 côtés égaux et les 2
-                angles de la base égaux ; rectangle = un angle de 90°.
-              </li>
-              <li>
-                <strong>Droites remarquables :</strong> médianes → G (centre de gravité), médiatrices → O (centre du cercle
-                circonscrit), hauteurs → H (orthocentre).
+                Médianes → <strong>G</strong>, médiatrices → <strong>O</strong>, hauteurs → <strong>H</strong>.
               </li>
             </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />

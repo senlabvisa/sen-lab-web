@@ -98,7 +98,7 @@ export function AdnExtraction2nde({ onComplete, busy }: SimulationModuleProps) {
               <strong>alcool</strong>, on peut extraire l&apos;ADN — la molécule de la vie — et le voir à l&apos;œil nu.
             </p>
             <p className="rounded-xl bg-pink-50 p-3 text-sm text-pink-900 ring-1 ring-pink-100">
-              <strong>Objectif :</strong> comprendre où se trouve l&apos;ADN dans la cellule et à quoi sert chaque ingrédient du protocole.
+              <strong>Objectif :</strong> trouver où est l&apos;ADN et à quoi sert chaque ingrédient.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -119,7 +119,7 @@ export function AdnExtraction2nde({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">1/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            La dernière étape consiste à verser de l&apos;<strong>alcool froid</strong>. Selon toi, à quoi sert-il ?
+            Dernière étape : on verse de l&apos;<strong>alcool froid</strong>.
           </p>
           <QcmStep
             label="L'alcool sert à…"
@@ -149,8 +149,7 @@ export function AdnExtraction2nde({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/3</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avance étape par étape. Observe le mélange dans le bécher. <strong>Va jusqu&apos;à l&apos;étape 4</strong> pour voir l&apos;ADN
-            précipiter.
+            Avance jusqu&apos;à l&apos;<strong>étape 4</strong> pour voir l&apos;ADN précipiter.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-pink-100">
             <div className="aspect-[4/3] w-full">

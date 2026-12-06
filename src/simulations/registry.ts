@@ -204,3 +204,14 @@ export const SIMULATION_MODULES: Record<string, ComponentType<SimulationModulePr
 export function getModule(slug: string): ComponentType<SimulationModuleProps> | null {
   return SIMULATION_MODULES[slug] ?? null;
 }
+
+/**
+ * TP au format « établi » (<LabWorkbench>) : ils embarquent leurs propres
+ * micro-leçons (prédire → observer → expliquer), donc la page TP les affiche en
+ * pleine largeur, sans les 5 étapes génériques ni le panneau guide.
+ */
+export const WORKBENCH_SLUGS: ReadonlySet<string> = new Set(['loi-dohm-3eme']);
+
+export function isWorkbench(slug: string): boolean {
+  return WORKBENCH_SLUGS.has(slug);
+}

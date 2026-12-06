@@ -238,15 +238,11 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La <strong>Réserve de Bandia</strong>, sur la route de Mbour, protège une forêt sèche où l&apos;on a
-              réintroduit girafes et rhinocéros. Mais on ne juge pas la santé d&apos;une réserve en comptant les grands
-              animaux : on mesure d&apos;abord les <strong>ligneux</strong> — les arbres et arbustes qui les nourrissent
-              et les abritent.
+              La <strong>Réserve de Bandia</strong>, sur la route de Mbour, protège une forêt sèche. Sa santé se mesure
+              d&apos;abord à ses <strong>ligneux</strong> : les arbres et arbustes.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> échantillonner la végétation avec des <strong>quadrats de 25 m × 25 m</strong>{' '}
-              posés le long d&apos;un transect, puis calculer la richesse spécifique S et l&apos;indice de diversité de
-              Shannon H&apos; dans trois secteurs de la réserve.
+              <strong>Objectif :</strong> compter les ligneux par quadrats et calculer S et H&apos; dans trois secteurs.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -266,10 +262,6 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de compter quoi que ce soit : selon toi, où trouveras-tu le <strong>plus d&apos;espèces d&apos;arbres
-            différentes</strong> ?
-          </p>
           <QcmStep
             label="Mon hypothèse : la diversité des ligneux est la plus grande…"
             tone="action"
@@ -298,9 +290,7 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un secteur, puis augmente le nombre de quadrats posés. Chaque <strong>jalon coloré</strong> est un
-            pied d&apos;arbre relevé ; sa couleur donne son espèce. Surveille la <strong>courbe d&apos;accumulation</strong>{' '}
-            au fond : quand elle s&apos;aplatit, tu as assez échantillonné. Tourne la scène avec ta souris ou ton doigt.
+            Choisis un secteur et ajoute des quadrats jusqu&apos;à ce que la courbe d&apos;accumulation s&apos;aplatisse.
           </p>
           <div className="mb-3 flex flex-wrap gap-2">
             {ZONE_KEYS.map((k) => (
@@ -350,9 +340,6 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
             <Stat label="Shannon H'" value={cur.shannon.toFixed(2)} />
             <Stat label="Équitabilité E" value={cur.equitability.toFixed(2)} />
           </div>
-          <div className="mt-3 rounded-xl bg-emerald-50/70 p-3 text-xs text-emerald-900 ring-1 ring-emerald-100">
-            <strong>{z.name} —</strong> {z.note}
-          </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
             <Button variant="soft" size="sm" onClick={saveRecord}>
               <ClipboardList className="h-4 w-4" /> Enregistrer le relevé de ce secteur
@@ -372,8 +359,7 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            H&apos; = − Σ pᵢ ln(pᵢ) avec pᵢ = nᵢ/N l&apos;abondance relative de l&apos;espèce i. E = H&apos; / ln(S)
-            vaut 1 quand toutes les espèces sont également représentées.
+            H&apos; = − Σ pᵢ ln(pᵢ) avec pᵢ = nᵢ/N ; E = H&apos; / ln(S) (1 = espèces également représentées).
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -405,11 +391,6 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
                 })}
               </tbody>
             </table>
-          </div>
-          <div className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-            Du cœur protégé vers la lisière construite, <strong>N, S et H&apos; diminuent ensemble</strong> : moins de
-            pieds, moins d&apos;espèces, et une poignée d&apos;espèces résistantes (neem, jujubier) qui prennent toute la
-            place. C&apos;est la signature de la <strong>dégradation de l&apos;habitat</strong>.
           </div>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -489,15 +470,9 @@ export function BiodiversiteBandia2nde({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La biodiversité se <strong>mesure</strong> : quadrats de surface connue, comptage par espèce, puis calcul
-              de la richesse <strong>S</strong> et de l&apos;indice de Shannon{' '}
-              <strong>H&apos; = − Σ pᵢ ln pᵢ</strong>. La courbe d&apos;accumulation indique quand l&apos;échantillonnage
-              est suffisant.
-            </p>
-            <p>
-              À Bandia, du cœur protégé vers la lisière de la route de Mbour, S et H&apos; s&apos;effondrent : la coupe
-              de bois et l&apos;urbanisation laissent la place à quelques espèces pionnières. Protéger un habitat, c&apos;est
-              protéger la diversité qu&apos;il abrite.
+              On mesure la biodiversité par quadrats : richesse <strong>S</strong> et indice de Shannon{' '}
+              <strong>H&apos; = − Σ pᵢ ln pᵢ</strong>. À Bandia, S et H&apos; chutent du cœur protégé vers la lisière
+              dégradée.
             </p>
             <div className="rounded-xl bg-white/70 p-3 text-xs text-ink/70 ring-1 ring-emerald-100">
               <strong>Détail du score :</strong> secteurs relevés {recorded.length}/3 → {recorded.length * 10}/30 ·

@@ -208,17 +208,13 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;hémoglobine transporte l&apos;oxygène dans ton sang. Elle contient une protéine, la{' '}
-              <strong>bêta-globine</strong>, fabriquée à partir d&apos;un gène : une portion d&apos;<strong>ADN</strong>.
-            </p>
-            <p>
-              Au Sénégal, on estime que près d&apos;une personne sur dix porte le <strong>trait drépanocytaire</strong>{' '}
-              (forme AS, en bonne santé). La forme SS, elle, provoque la <strong>drépanocytose</strong> : les globules
-              rouges se déforment en faucille. L&apos;origine ? Une seule base changée dans le gène.
+              Au Sénégal, près d&apos;une personne sur dix porte le <strong>trait drépanocytaire</strong> (AS). La{' '}
+              <strong>drépanocytose</strong> (SS) vient d&apos;une seule base changée dans le gène de la{' '}
+              <strong>bêta-globine</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> transcrire le gène en ARNm, le traduire en protéine au ribosome, puis comparer
-              l&apos;effet de trois mutations d&apos;une seule base sur la protéine obtenue.
+              <strong>Objectif :</strong> passer de l&apos;ADN à la protéine, puis tester trois mutations d&apos;une
+              base.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -238,10 +234,6 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : un gène contient des milliers de bases. Si <strong>une seule</strong> base est
-            remplacée par une autre, que se passe-t-il pour la protéine fabriquée ?
-          </p>
           <QcmStep
             label="Mon hypothèse : remplacer une seule base dans un gène…"
             tone="action"
@@ -270,10 +262,7 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Regarde d&apos;abord le <strong>film de la synthèse</strong> : l&apos;ADN s&apos;ouvre, l&apos;ARN polymérase
-            écrit l&apos;ARNm, puis le ribosome le lit codon par codon. Ensuite, refais-le toi-même : <strong>transcris</strong>{' '}
-            tout le gène (21 nucléotides), puis <strong>traduis</strong> l&apos;ARNm codon par codon. Enfin, provoque
-            chaque mutation et recommence la traduction. Tourne la scène avec ta souris ou ton doigt.
+            Regarde le film, puis <strong>transcris</strong>, <strong>traduis</strong> et teste chaque mutation.
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
@@ -325,7 +314,7 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
             </Button>
             {cine ? (
               <span className="self-center text-xs text-action-700">
-                Le film se déroule tout seul : suis la légende « Ce que tu observes ».
+                Suis la légende « Ce que tu observes ».
               </span>
             ) : (
               nt < 21 && <span className="self-center text-xs text-ink/50">Termine la transcription pour traduire.</span>
@@ -450,8 +439,7 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici les quatre versions du 7ᵉ codon que tu as traduites. Ce codon donne l&apos;acide aminé n° 6 de la
-            bêta-globine mature (la méthionine initiale est retirée après la synthèse).
+            Le 7ᵉ codon donne l&apos;acide aminé n° 6 (la méthionine initiale est retirée).
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full min-w-[560px] text-sm">
@@ -481,20 +469,14 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
               <p className="mb-1 font-semibold">Le code génétique est redondant</p>
-              <p className="text-xs">
-                Plusieurs codons donnent le même acide aminé : GAA et GAG donnent tous deux l&apos;acide glutamique ;
-                GUU, GUC, GUA et GUG donnent tous la valine. C&apos;est pourquoi certaines mutations sont muettes.
-              </p>
+              <p className="text-xs">GAA et GAG donnent tous deux l&apos;acide glutamique : la mutation est muette.</p>
             </div>
             <div className="rounded-2xl bg-rose-50 p-3 text-sm text-rose-900 ring-1 ring-rose-100">
               <p className="mb-1 flex items-center gap-1.5 font-semibold">
                 <HeartPulse className="h-4 w-4" /> Drépanocytose au Sénégal
               </p>
               <p className="text-xs">
-                L&apos;acide glutamique est hydrophile, la valine est hydrophobe : les hémoglobines S s&apos;assemblent
-                en fibres et déforment le globule rouge en faucille. Le <strong>dépistage néonatal</strong> et le{' '}
-                <strong>conseil génétique</strong> permettent une prise en charge précoce et un accompagnement des
-                familles.
+                Avec la valine (hydrophobe), les hémoglobines S forment des fibres qui déforment le globule en faucille.
               </p>
             </div>
           </div>
@@ -579,14 +561,9 @@ export function GenetiqueMoleculaireTerminale({ onComplete, busy }: SimulationMo
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>Transcription :</strong> l&apos;ARN polymérase lit le brin transcrit et construit l&apos;ARNm par
-              complémentarité (A→U, T→A, G→C, C→G). <strong>Traduction :</strong> le ribosome lit l&apos;ARNm codon par
-              codon et enfile les acides aminés selon le code génétique.
-            </p>
-            <p>
-              Une <strong>mutation ponctuelle</strong> peut être silencieuse (GAG→GAA, Glu inchangé), faux-sens
-              (GAG→GUG, Glu remplacé par Val : c&apos;est la <strong>drépanocytose</strong>) ou non-sens (GAG→UAG :
-              protéine tronquée).
+              L&apos;ADN est <strong>transcrit</strong> en ARNm par complémentarité (A→U, T→A, G→C, C→G), puis{' '}
+              <strong>traduit</strong> codon par codon au ribosome. Une <strong>mutation ponctuelle</strong> peut être
+              silencieuse, faux-sens (GAG→GUG : <strong>drépanocytose</strong>) ou non-sens (codon stop).
             </p>
             <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
               <strong>Détail du score :</strong> transcription complète 10 · traduction de référence 10 · 3 mutations

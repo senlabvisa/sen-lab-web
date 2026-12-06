@@ -8,19 +8,19 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-science-700 text-white shadow-soft hover:bg-science-800 hover:shadow-glow',
+          'bg-lab-600 text-white shadow-soft hover:bg-lab-700 hover:shadow-lab-glow',
         gradient:
-          'bg-science-gradient text-white shadow-soft hover:shadow-glow',
+          'bg-lab-gradient text-white shadow-soft hover:shadow-lab-glow',
         success:
-          'bg-action-700 text-white shadow-soft hover:bg-action-700/90',
+          'bg-lab-700 text-white shadow-soft hover:bg-lab-800',
         outline:
-          'border border-ink/15 bg-white text-ink hover:border-science-300 hover:bg-science-50 hover:text-science-700',
+          'border border-ink/15 bg-white text-ink hover:border-lab-300 hover:bg-lab-50 hover:text-lab-700',
         ghost:
           'bg-transparent text-ink hover:bg-ink/5',
         soft:
-          'bg-science-50 text-science-700 hover:bg-science-100',
+          'bg-lab-50 text-lab-700 hover:bg-lab-100',
         danger:
-          'bg-danger text-white hover:bg-danger/90',
+          'bg-hibiscus-600 text-white hover:bg-hibiscus-700',
       },
       size: {
         md: 'h-11 px-5 text-base',

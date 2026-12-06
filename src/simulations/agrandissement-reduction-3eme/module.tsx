@@ -105,13 +105,10 @@ export function AgrandissementReduction3eme({ onComplete, busy }: SimulationModu
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour la maquette d&apos;une ville comme <strong>Diamniadio</strong>, on <strong>réduit</strong> les
-              bâtiments par un coefficient k. Quand tu <strong>agrandis</strong> une photo, tu la multiplies par un k
-              plus grand que 1.
+              La maquette de <strong>Diamniadio</strong> <strong>réduit</strong> les bâtiments par un coefficient k.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> régler le coefficient k et observer son effet sur les{' '}
-              <strong>longueurs</strong>, les <strong>aires</strong> et le <strong>volume</strong> d&apos;une maison.
+              <strong>Objectif :</strong> voir comment k change les longueurs, les aires et le volume.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -131,10 +128,6 @@ export function AgrandissementReduction3eme({ onComplete, busy }: SimulationModu
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si on multiplie toutes les <strong>longueurs</strong> d&apos;une figure par k, par
-            combien penses-tu que son <strong>aire</strong> est multipliée ?
-          </p>
           <QcmStep
             label="Mon hypothèse : quand les longueurs sont ×k, l'aire est multipliée par…"
             tone="violet"
@@ -163,8 +156,7 @@ export function AgrandissementReduction3eme({ onComplete, busy }: SimulationModu
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Déplace le curseur k. L&apos;image (à droite) grandit ou rétrécit. Observe les afficheurs : longueurs ×k,
-            aire ×k², volume ×k³. Tourne la scène avec ta souris / ton doigt.
+            Déplace le curseur k et compare les longueurs, l&apos;aire et le volume.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -215,8 +207,7 @@ export function AgrandissementReduction3eme({ onComplete, busy }: SimulationModu
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour chaque coefficient k que tu as testé : l&apos;aire est ×k² et le volume ×k³. Remarque comme le volume
-            grandit (ou diminue) bien plus vite que les longueurs.
+            Compare : le volume change bien plus vite que les longueurs.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -313,8 +304,8 @@ export function AgrandissementReduction3eme({ onComplete, busy }: SimulationModu
           <div className="space-y-3 text-ink/80">
             <p>
               Dans un rapport k : les <strong>longueurs sont ×k</strong>, les <strong>aires ×k²</strong> et les{' '}
-              <strong>volumes ×k³</strong>. Si <strong>k &gt; 1</strong> c&apos;est un agrandissement ; si{' '}
-              <strong>0 &lt; k &lt; 1</strong> c&apos;est une réduction (comme la maquette de Diamniadio).
+              <strong>volumes ×k³</strong>. <strong>k &gt; 1</strong> : agrandissement ;{' '}
+              <strong>0 &lt; k &lt; 1</strong> : réduction.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

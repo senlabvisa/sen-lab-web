@@ -129,12 +129,11 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
           <div className="space-y-3 text-ink/80">
             <p>
               Au marché de Dakar, on garde la viande et le poisson <strong>au frais</strong> : au froid, les réactions
-              qui les abîment sont bien plus <strong>lentes</strong>. La cinétique chimique étudie la{' '}
-              <strong>vitesse des réactions</strong>.
+              qui les abîment sont bien plus <strong>lentes</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> régler la <strong>température</strong> et la <strong>concentration</strong>,
-              observer la courbe d&apos;avancement x(t), et trouver ce qui rend une réaction plus rapide.
+              <strong>Objectif :</strong> trouver comment la <strong>température</strong> et la{' '}
+              <strong>concentration</strong> changent la vitesse d&apos;une réaction.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -154,9 +153,6 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si tu <strong>chauffes</strong> le mélange, à ton avis la réaction va se passer…
-          </p>
           <QcmStep
             label="Mon hypothèse : en augmentant la température, la réaction sera…"
             tone="amber"
@@ -185,8 +181,7 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais varier la température et la concentration. Observe l&apos;effervescence dans la fiole et la courbe
-            d&apos;avancement. Tourne la scène avec ta souris / ton doigt.
+            Fais varier la température et la concentration, puis observe la fiole et la courbe x(t).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -245,9 +240,6 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
             <div className="h-2 w-full overflow-hidden rounded-full bg-violet-100">
               <div className="h-full rounded-full bg-violet-600 transition-all" style={{ width: `${speedIdx}%` }} />
             </div>
-            <p className="mt-1 text-[11px] text-ink/55">
-              Plus la température et la concentration sont élevées, plus la vitesse est grande et plus t½ est court.
-            </p>
           </div>
           <div className="mt-4 flex items-center justify-between gap-2">
             <span className="text-xs text-ink/50">{explored.size} réglage(s) testé(s)</span>
@@ -267,10 +259,6 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
             </CardTitle>
             <Badge tone="science">3/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Voici ce que tu as observé. Le réglage le plus rapide est celui où la température{' '}
-            <strong>et</strong> la concentration sont les plus élevées.
-          </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Obs
               title="↑ Température"
@@ -283,10 +271,6 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
             <Obs
               title="Au cours du temps"
               body="La vitesse diminue : les réactifs s'épuisent, la courbe atteint un palier."
-            />
-            <Obs
-              title="Au frais (Dakar)"
-              body="Réactions ralenties : c'est pourquoi la nourriture se conserve mieux au froid."
             />
           </div>
           {fastest && (
@@ -367,10 +351,9 @@ export function CinetiqueChimiqueTerminale({ onComplete, busy }: SimulationModul
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La <strong>vitesse diminue</strong> au cours du temps (réactifs épuisés) : x(t) atteint un{' '}
-              <strong>palier</strong>. On l&apos;augmente avec la <strong>température</strong> ou la{' '}
-              <strong>concentration</strong> ; un <strong>catalyseur</strong> accélère sans être consommé et le{' '}
-              <strong>t½</strong> diminue quand la vitesse augmente.
+              La vitesse augmente avec la <strong>température</strong> et la <strong>concentration</strong> ; un{' '}
+              <strong>catalyseur</strong> accélère sans être consommé. Au cours du temps, elle{' '}
+              <strong>diminue</strong> et x(t) atteint un <strong>palier</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

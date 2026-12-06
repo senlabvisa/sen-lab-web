@@ -192,14 +192,12 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Match sur le terrain sablonneux du quartier : tu glisses et tu te fais une <strong>éraflure au genou</strong>.
-              Du sable et des milliers de microbes entrent dans la plaie. Trois jours plus tard, tout va bien : ton corps
-              s&apos;est défendu <em>tout seul</em>.
+              Match sur le terrain sablonneux du quartier : une <strong>éraflure au genou</strong>, et des microbes
+              entrent. Trois jours plus tard, ton corps s&apos;est défendu <em>tout seul</em>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> observer les <strong>défenses non spécifiques</strong> (barrière cutanée,
-              phagocytose) puis les <strong>défenses spécifiques</strong> (anticorps, lymphocytes T), et mesurer la{' '}
-              <strong>mémoire immunitaire</strong> qui explique le rappel du vaccin.
+              <strong>Objectif :</strong> observer les défenses du corps et la <strong>mémoire immunitaire</strong> du
+              vaccin.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -220,8 +218,7 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Au poste de santé, on te donne une <strong>2ᵉ dose</strong> du même vaccin (le rappel). Avant de manipuler :
-            à ton avis, que fait le taux d&apos;anticorps dans ton sang après ce rappel ?
+            Au poste de santé, on te fait le <strong>rappel</strong> (2ᵉ dose) du même vaccin.
           </p>
           <QcmStep
             label="Mon hypothèse : après le rappel, le taux d'anticorps…"
@@ -252,8 +249,8 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Observe <strong>les trois vues</strong> et compare <strong>la 1re rencontre</strong> avec{' '}
-            <strong>le rappel du vaccin</strong>. Tourne la scène avec ta souris ou ton doigt.
+            Explore <strong>les trois vues</strong>, en <strong>1re rencontre</strong> puis{' '}
+            <strong>après le rappel</strong>.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -294,8 +291,7 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
 
           {view === 'phagocytose' && (
             <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-900 ring-1 ring-emerald-100">
-              La fiche « <strong>La phagocytose, temps par temps</strong> » à gauche de la scène commente le film en
-              direct : lis le temps affiché (1/4, 2/4…) et regarde ce que fait le macrophage au même moment.
+              Suis la fiche « <strong>La phagocytose, temps par temps</strong> » à gauche de la scène.
             </p>
           )}
 
@@ -364,10 +360,8 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici le <strong>taux d&apos;anticorps</strong> jour après jour. Déplace le curseur : la courbe{' '}
-            <strong>se construit sous tes yeux</strong>. La courbe bleue est la <strong>réponse primaire</strong>{' '}
-            (1re rencontre), la verte la <strong>réponse secondaire</strong> (après le rappel) — quand tu passes à la
-            secondaire, la primaire reste en <strong>trace estompée</strong> pour que tu puisses comparer.
+            Déplace le curseur et compare la <strong>réponse primaire</strong> (bleue) à la{' '}
+            <strong>secondaire</strong> (verte).
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
@@ -445,11 +439,7 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
 
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
             <Syringe className="mr-1 inline h-4 w-4" />
-            Lors de la 1re rencontre, il faut environ <strong>{protPrim?.toFixed(0)} jours</strong> avant d&apos;être
-            protégé : le temps que les lymphocytes B se multiplient. Après le rappel, les{' '}
-            <strong>lymphocytes mémoire</strong> réagissent en <strong>{protSec?.toFixed(0)} jours</strong> seulement.
-            C&apos;est exactement pour cela que le <strong>PEV</strong> (Programme élargi de vaccination) prévoit
-            plusieurs doses : pentavalent à 6, 10 et 14 semaines, vaccin contre la rougeole à 9 mois puis à 15 mois.
+            D&apos;où les rappels du <strong>PEV</strong> : pentavalent à 6, 10 et 14 semaines.
           </p>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -535,23 +525,20 @@ export function SystemeImmunitaire3eme({ onComplete, busy }: SimulationModulePro
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              Tes <strong>défenses non spécifiques</strong> agissent contre tous les microbes, tout de suite : la{' '}
-              <strong>peau intacte</strong> les bloque dehors, et si une plaie s&apos;ouvre, l&apos;
-              <strong>inflammation</strong> appelle les phagocytes qui pratiquent la <strong>phagocytose</strong> en
-              4 temps (adhésion, ingestion, digestion, rejet des débris).
-            </p>
-            <p>
-              Tes <strong>défenses spécifiques</strong> arrivent ensuite : les <strong>lymphocytes B</strong> deviennent
-              des plasmocytes et fabriquent des <strong>anticorps</strong> qui ne se fixent que sur{' '}
-              <strong>un seul antigène</strong> ; les <strong>lymphocytes T</strong> détruisent les cellules infectées.
-            </p>
-            <p>
-              Les <strong>lymphocytes mémoire</strong> gardent le souvenir de l&apos;antigène : à la 2ᵉ rencontre tu es
-              protégé en <strong>{protSec?.toFixed(0)} jours</strong> au lieu de <strong>{protPrim?.toFixed(0)}</strong>,
-              avec un pic <strong>{(picSec.valeur / picPrim.valeur).toFixed(0)} fois</strong> plus élevé. C&apos;est tout
-              le principe du <strong>rappel vaccinal</strong> du PEV.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Non spécifiques</strong>, immédiates : la <strong>peau</strong>, puis la{' '}
+                <strong>phagocytose</strong>.
+              </li>
+              <li>
+                <strong>Spécifiques</strong> : les <strong>anticorps</strong> (un seul antigène) et les{' '}
+                <strong>lymphocytes T</strong>.
+              </li>
+              <li>
+                <strong>Lymphocytes mémoire</strong> : après le rappel, protégé en {protSec?.toFixed(0)} jours au lieu
+                de {protPrim?.toFixed(0)}.
+              </li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

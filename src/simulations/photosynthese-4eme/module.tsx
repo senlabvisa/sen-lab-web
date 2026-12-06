@@ -136,18 +136,12 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le Sénégal reçoit près de <strong>3 000 heures de soleil par an</strong>. Les manguiers de la{' '}
-              <strong>Casamance</strong>, les rizières de la vallée et les baobabs du Sine-Saloum s&apos;en servent pour
-              fabriquer eux-mêmes leur nourriture : c&apos;est la <strong>photosynthèse</strong>.
-            </p>
-            <p>
-              Sur la paillasse, tu poses un brin d&apos;<strong>élodée</strong> (une plante d&apos;eau douce) au fond
-              d&apos;un bécher, puis tu approches une lampe réglable. Des bulles montent de ses feuilles : tu vas les
-              compter.
+              Le Sénégal reçoit près de <strong>3 000 heures de soleil par an</strong> : les manguiers de{' '}
+              <strong>Casamance</strong> s&apos;en servent pour fabriquer leur nourriture. Ici, une{' '}
+              <strong>élodée</strong> (plante d&apos;eau) sous une lampe.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> montrer que la production de dioxygène dépend de la lumière reçue, et
-              découvrir pourquoi elle finit par plafonner.
+              <strong>Objectif :</strong> montrer que la production de dioxygène dépend de la lumière, puis plafonne.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -167,10 +161,6 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si tu <strong>augmentes</strong> l&apos;éclairement de la lampe, que va-t-il se passer
-            pour les bulles produites par l&apos;élodée ?
-          </p>
           <QcmStep
             label="Mon hypothèse : quand la lumière augmente, le nombre de bulles par minute…"
             tone="action"
@@ -199,8 +189,7 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Déplace le curseur, observe les bulles qui montent de l&apos;élodée, puis <strong>enregistre la mesure</strong>.
-            Le point rouge se place sur le graphe à droite. Tourne la scène avec ta souris / ton doigt.
+            Règle la lampe, puis enregistre le nombre de bulles.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
             <div className="aspect-[4/3] w-full">
@@ -245,7 +234,7 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
             </Button>
           </div>
           <p className="mt-2 text-xs text-ink/50">
-            Astuce : pense à tester l&apos;obscurité (0 %) et un éclairement très fort (100 %).
+            Astuce : teste aussi 0 % et 100 %.
           </p>
         </Card>
       )}
@@ -257,8 +246,7 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare tes valeurs : entre 0 % et 40 % le nombre de bulles grimpe vite, puis il augmente de moins en moins.
-            C&apos;est le <strong>plateau</strong>.
+            Repère le <strong>plateau</strong> : les bulles augmentent de moins en moins.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -288,11 +276,11 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-            Ton hypothèse de départ :{' '}
+            Ton hypothèse :{' '}
             <strong>
               {hypo === 'plus' ? 'les bulles augmentent' : hypo === 'moins' ? 'les bulles diminuent' : 'rien ne change'}
             </strong>{' '}
-            — {hypo === 'plus' ? 'elle est confirmée par tes mesures. ✅' : 'tes mesures montrent le contraire : les bulles augmentent avec la lumière.'}
+            — {hypo === 'plus' ? 'confirmée ✅' : 'non : les bulles augmentent avec la lumière.'}
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -367,19 +355,13 @@ export function Photosynthese4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Éclairée, l&apos;élodée libère du <strong>dioxygène</strong> : plus la lumière est forte, plus les bulles
-              sont nombreuses. Dans le noir, la production s&apos;arrête.
+              Plus la lumière est forte, plus l&apos;élodée libère de <strong>dioxygène</strong>.
             </p>
             <p className="rounded-xl bg-white/70 p-3 text-center font-mono text-sm font-semibold text-emerald-800 ring-1 ring-emerald-100">
               6 CO₂ + 6 H₂O <span className="text-emerald-600">—(lumière, chlorophylle)→</span> C₆H₁₂O₆ + 6 O₂
             </p>
             <p>
-              La courbe finit par former un <strong>plateau</strong> : la lumière n&apos;est alors plus le{' '}
-              <strong>facteur limitant</strong>, c&apos;est le CO₂ dissous ou la température qui freine la plante.
-            </p>
-            <p className="text-sm text-ink/60">
-              Score = exploration ({Math.min(30, points.length * 8)}/30) + hypothèse ({hypo === 'plus' ? 10 : 0}/10) +
-              QCM ({(qGaz === 'o2' ? 20 : 0) + (qEquation === 'co2-h2o' ? 20 : 0) + (qPlateau === 'autre-facteur' ? 20 : 0)}/60).
+              Au <strong>plateau</strong>, le facteur limitant n&apos;est plus la lumière mais le CO₂ ou la température.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

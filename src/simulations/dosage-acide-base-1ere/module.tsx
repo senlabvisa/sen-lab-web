@@ -134,13 +134,12 @@ export function DosageAcideBase1ere({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au marché de Dakar, on veut connaître l&apos;<strong>acidité</strong> d&apos;un jus de bissap. On verse
-              goutte à goutte une base connue (la soude) dans une prise du jus, avec un indicateur : la{' '}
-              <strong>phénolphtaléine</strong>.
+              Quelle est l&apos;<strong>acidité</strong> d&apos;un jus de bissap du marché ? On la dose à la soude,
+              avec la <strong>phénolphtaléine</strong> comme indicateur.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> verser jusqu&apos;à l&apos;<strong>équivalence</strong> — l&apos;instant où le
-              liquide vire de l&apos;incolore au rose — pour repérer le volume Vb qui neutralise tout l&apos;acide.
+              <strong>Objectif :</strong> verser la soude jusqu&apos;au virage au rose (l&apos;
+              <strong>équivalence</strong>) et en déduire Ca.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -161,8 +160,7 @@ export function DosageAcideBase1ere({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            On dose Va = {VA} mL de jus avec de la soude à Cb = {CB} mol/L. Selon toi, vers quel{' '}
-            <strong>volume versé Vb</strong> le liquide va-t-il virer au rose (l&apos;équivalence) ?
+            Données : Va = {VA} mL de jus, soude à Cb = {CB} mol/L.
           </p>
           <QcmStep
             label="Mon hypothèse : le virage a lieu vers…"
@@ -192,9 +190,7 @@ export function DosageAcideBase1ere({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais glisser le curseur pour verser la base. Regarde le niveau de la burette baisser, les gouttes tomber et
-            la <strong>courbe pH = f(Vb) se construire point par point</strong> à droite. Repère le{' '}
-            <strong>virage au rose</strong>. Tourne la scène avec ta souris / ton doigt.
+            Verse la soude avec le curseur et repère le <strong>virage au rose</strong> sur la courbe pH = f(Vb).
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -245,8 +241,7 @@ export function DosageAcideBase1ere({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Au virage, tu as versé <strong>Vb = {VB_EQ} mL</strong> de soude. À cet instant, tout l&apos;acide a réagi :
-            n(acide) = n(base versée).
+            Au virage (<strong>Vb = {VB_EQ} mL</strong>), tout l&apos;acide a réagi : n(acide) = n(base versée).
           </p>
           <div className="space-y-2">
             <Row k="Volume d'acide dosé Va" v={`${VA} mL`} />
@@ -255,10 +250,6 @@ export function DosageAcideBase1ere({ onComplete, busy }: SimulationModuleProps)
             <Row k="Relation à l'équivalence" v="Ca · Va = Cb · Vb" />
             <Row k="Concentration trouvée Ca = Cb·Vb / Va" v={`${CA.toFixed(3)} mol/L`} hi />
           </div>
-          <p className="mt-3 rounded-xl bg-violet-50 p-3 text-xs text-violet-900 ring-1 ring-violet-100">
-            Avant le virage : l&apos;acide est en excès (incolore). Après : la base est en excès (rose). Le saut de pH
-            est brutal autour de l&apos;équivalence.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Reverser
@@ -331,9 +322,8 @@ export function DosageAcideBase1ere({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À l&apos;équivalence, n(acide) = n(base versée), donc <strong>Ca · Va = Cb · Vb</strong>. Le virage de la
-              phénolphtaléine (incolore → rose) repère l&apos;équivalence. Ici Vb = {VB_EQ} mL donne Ca ={' '}
-              {CA.toFixed(3)} mol/L pour le jus.
+              À l&apos;équivalence, <strong>Ca · Va = Cb · Vb</strong> ; le virage de l&apos;indicateur la repère. Ici
+              Vb = {VB_EQ} mL donne Ca = {CA.toFixed(3)} mol/L.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

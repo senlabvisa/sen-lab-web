@@ -139,15 +139,12 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Sur un chantier à <strong>Diamniadio</strong>, le maçon doit tracer un angle parfaitement droit avant de
-              couler les fondations. Sans équerre géante, il utilise une <strong>corde à 13 nœuds</strong> : 12
-              intervalles égaux, qu&apos;il replie en triangle <strong>3 – 4 – 5</strong>. L&apos;angle est droit à tous
-              les coups.
+              À <strong>Diamniadio</strong>, le maçon trace un angle droit avec une <strong>corde à 13 nœuds</strong>{' '}
+              pliée en triangle <strong>3 – 4 – 5</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> construire un vrai carré sur chacun des trois côtés d&apos;un triangle
-              rectangle, compter les carreaux et vérifier que <strong>a² + b² = c²</strong>. Puis utiliser la{' '}
-              <strong>réciproque</strong> pour reconnaître un vrai angle droit.
+              <strong>Objectif :</strong> vérifier <strong>a² + b² = c²</strong> en comptant les carreaux, puis utiliser
+              la réciproque.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -168,9 +165,8 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/5</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            On dessine un triangle <strong>rectangle</strong> et on construit un carré sur chacun de ses côtés :
-            l&apos;aire du carré bleu vaut a², celle du carré orange vaut b², celle du grand carré vaut c². Selon toi,
-            quand on change a et b…
+            Sur chaque côté d&apos;un triangle <strong>rectangle</strong>, on construit un carré : a² (bleu), b²
+            (orange) et c².
           </p>
           <QcmStep
             label="Mon hypothèse : l'aire du grand carré (c²) est…"
@@ -200,9 +196,7 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/5</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle les deux côtés de l&apos;angle droit, <strong>a</strong> et <strong>b</strong>. Compte les carreaux
-            bleus (a²) et orange (b²), puis lance le <strong>transfert</strong> : ils partent tous remplir le grand
-            carré. Tourne la scène avec ta souris / ton doigt.
+            Règle <strong>a</strong> et <strong>b</strong>, puis transfère les carreaux dans le grand carré.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -278,8 +272,7 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">3/5</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici tous les triangles rectangles que tu as construits. Compare la colonne{' '}
-            <strong>a² + b²</strong> et la colonne <strong>c²</strong>.
+            Compare les colonnes <strong>a² + b²</strong> et <strong>c²</strong>.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -317,19 +310,14 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Les deux dernières colonnes sont <strong>toujours égales</strong> : c&apos;est le{' '}
-            <strong>théorème de Pythagore</strong>. Dans un triangle <strong>rectangle</strong> en C,{' '}
-            <strong>AB² = CA² + CB²</strong>, c&apos;est-à-dire <strong>c² = a² + b²</strong> où c est
-            l&apos;hypoténuse, le côté <em>opposé à l&apos;angle droit</em> (et le plus long). Pour trouver c, on prend
-            la racine carrée : c = √(a² + b²) ={' '}
+            <strong>Pythagore :</strong> <strong>c² = a² + b²</strong> (c = hypoténuse), donc c = √(a² + b²) ={' '}
             <strong>
               √{a * a + b * b} ≈ {c.toFixed(2)}
             </strong>
             .
           </p>
           <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-            <strong>Attention :</strong> cette égalité n&apos;est vraie que si le triangle est{' '}
-            <strong>rectangle</strong>. Dans un triangle quelconque, elle est fausse — tu vas le voir tout de suite.
+            <strong>Attention :</strong> vrai seulement dans un triangle <strong>rectangle</strong>.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -351,9 +339,7 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">4/5</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le maçon tend sa corde et forme un triangle de trois longueurs imposées. Le triangle est-il vraiment
-            rectangle ? Choisis un triplet, compare <strong>a² + b²</strong> et <strong>c²</strong> (c = le plus grand
-            côté) et lis l&apos;angle mesuré en C.
+            Choisis un triplet et compare <strong>a² + b²</strong> à <strong>c²</strong> (c = le plus grand côté).
           </p>
           <div className="mb-3 flex flex-wrap gap-2">
             {TRIPLETS.map((t) => (
@@ -388,9 +374,8 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
             />
           </div>
           <div className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            <strong>Réciproque du théorème :</strong> si <strong>c² = a² + b²</strong> (c étant le plus grand côté),
-            alors le triangle est <strong>rectangle</strong>, et l&apos;angle droit est celui <em>opposé</em> au côté c.
-            Sinon, il ne l&apos;est pas : l&apos;angle mesuré s&apos;écarte de 90°.
+            <strong>Réciproque :</strong> si <strong>c² = a² + b²</strong>, le triangle est rectangle (angle droit
+            opposé à c).
           </div>
           <div className="mt-4 flex items-center justify-between gap-2">
             <span className="text-xs text-ink/50">Triplets testés : {tested.size}</span>
@@ -464,19 +449,9 @@ export function Pythagore4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>Théorème de Pythagore :</strong> si le triangle ABC est rectangle en C, alors{' '}
-              <strong>AB² = CA² + CB²</strong>, soit <strong>c² = a² + b²</strong>. Le carré construit sur
-              l&apos;hypoténuse a exactement l&apos;aire des deux autres carrés réunis — tu l&apos;as vu carreau par
-              carreau.
-            </p>
-            <p>
-              <strong>Réciproque :</strong> si <strong>c² = a² + b²</strong> avec c le plus grand côté, alors le
-              triangle est rectangle en C. C&apos;est ce qui rend la <strong>corde à 13 nœuds</strong> (3 – 4 – 5)
-              infaillible sur un chantier.
-            </p>
-            <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Le piège à éviter :</strong> Pythagore ne s&apos;applique <em>que</em> dans un triangle
-              rectangle. Pour 5 – 6 – 7, on a 5² + 6² = 61 ≠ 49 = 7² : le triangle n&apos;est pas rectangle.
+              Dans un triangle <strong>rectangle</strong> seulement : <strong>c² = a² + b²</strong> (c = hypoténuse).{' '}
+              <strong>Réciproque :</strong> si c² = a² + b² (c le plus grand côté), le triangle est rectangle — d&apos;où
+              la corde 3 – 4 – 5.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

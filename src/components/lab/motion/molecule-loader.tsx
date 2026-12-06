@@ -33,8 +33,8 @@ export function MoleculeLoader({
           />
           <defs>
             <radialGradient id="nucleus-grad">
-              <stop offset="0%" stopColor="#A78BFA" />
-              <stop offset="100%" stopColor="#6D28D9" />
+              <stop offset="0%" stopColor="#2FA463" />
+              <stop offset="100%" stopColor="#005A2B" />
             </radialGradient>
           </defs>
         </svg>
@@ -59,8 +59,8 @@ export function MoleculeLoader({
                 top: 0,
                 left: '50%',
                 transform: 'translateX(-50%)',
-                background: ['#8B5CF6', '#10B981', '#F59E0B'][i],
-                boxShadow: `0 0 8px ${['#8B5CF6', '#10B981', '#F59E0B'][i]}`,
+                background: ['#00853F', '#FDEF42', '#E31B23'][i],
+                boxShadow: `0 0 8px ${['#00853F', '#FDEF42', '#E31B23'][i]}`,
               }}
             />
           </motion.div>

@@ -106,13 +106,12 @@ export function ComplexesTerminale({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour l&apos;épreuve de mathématiques du <strong>Bac</strong>, un nombre complexe{' '}
-              <strong>z = a + bi</strong> se lit comme un point <strong>M(a ; b)</strong> du plan d&apos;Argand. La
-              partie réelle est <strong>a = Re(z)</strong>, la partie imaginaire <strong>b = Im(z)</strong>.
+              Un nombre complexe <strong>z = a + bi</strong> se lit comme un point <strong>M(a ; b)</strong> du plan,
+              avec <strong>a = Re(z)</strong> et <strong>b = Im(z)</strong>.
             </p>
             <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-              <strong>Objectif :</strong> déplacer M dans le plan et découvrir ce que sont le <strong>module</strong>{' '}
-              |z| = √(a²+b²) (longueur OM) et l&apos;<strong>argument</strong> arg(z) (angle avec l&apos;axe réel).
+              <strong>Objectif :</strong> déplacer M pour découvrir le <strong>module</strong> |z| et l&apos;
+              <strong>argument</strong> arg(z).
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -132,10 +131,6 @@ export function ComplexesTerminale({ onComplete, busy }: SimulationModuleProps) 
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : sur le dessin, le vecteur <strong>OM</strong> va de l&apos;origine jusqu&apos;au point
-            M. Selon toi, <strong>la longueur de ce vecteur</strong> représente…
-          </p>
           <QcmStep
             label="Mon hypothèse : la longueur du vecteur OM, c'est…"
             tone="violet"
@@ -164,8 +159,7 @@ export function ComplexesTerminale({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle <strong>a = Re(z)</strong> et <strong>b = Im(z)</strong>. Observe le vecteur OM, le module, l&apos;arc
-            de l&apos;argument et le conjugué z̄. Tourne la scène avec ta souris / ton doigt.
+            Règle <strong>a</strong> et <strong>b</strong>, et observe le vecteur OM, son module et son argument.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-sky-100">
             <div className="aspect-[4/3] w-full">
@@ -235,8 +229,7 @@ export function ComplexesTerminale({ onComplete, busy }: SimulationModuleProps) 
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour ton point actuel <strong>z = {a.toFixed(1)}{b < 0 ? ' − ' : ' + '}{Math.abs(b).toFixed(1)}i</strong>,
-            voici le lien entre la géométrie et le calcul.
+            Ton point : <strong>z = {a.toFixed(1)}{b < 0 ? ' − ' : ' + '}{Math.abs(b).toFixed(1)}i</strong>
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -351,9 +344,9 @@ export function ComplexesTerminale({ onComplete, busy }: SimulationModuleProps) 
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;affixe de M est <strong>z = a + bi</strong>. Le module <strong>|z| = √(a²+b²)</strong> est la
-              distance <strong>OM</strong> ; l&apos;argument <strong>arg(z)</strong> est l&apos;angle (Ox, OM). Le
-              conjugué <strong>z̄ = a − bi</strong> est le symétrique de M par rapport à l&apos;axe réel.
+              Le module <strong>|z| = √(a²+b²)</strong> est la distance <strong>OM</strong> ; l&apos;argument{' '}
+              <strong>arg(z)</strong> est l&apos;angle (Ox, OM). Le conjugué <strong>z̄ = a − bi</strong> est le
+              symétrique de M par rapport à l&apos;axe réel.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

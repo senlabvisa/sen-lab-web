@@ -228,14 +228,12 @@ export function ProcreationHumaine3eme({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans les postes de santé du Sénégal, le suivi de la santé de la reproduction et la planification familiale
-              reposent sur une même base scientifique : le <strong>cycle menstruel</strong>. Il dure en moyenne{' '}
-              <strong>28 jours</strong> et se répète du premier jour des règles au premier jour des règles suivantes.
+              Au poste de santé, la planification familiale repose sur le <strong>cycle menstruel</strong>, long
+              d&apos;environ <strong>28 jours</strong>.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> lire les courbes hormonales et thermiques du cycle pour situer l&apos;
-              <strong>ovulation</strong>, puis observer la <strong>rencontre des gamètes</strong>, la{' '}
-              <strong>fécondation</strong> et la <strong>nidation</strong> dans la muqueuse utérine.
+              <strong>Objectif :</strong> situer l&apos;<strong>ovulation</strong> sur les courbes, puis suivre{' '}
+              <strong>fécondation</strong> et <strong>nidation</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -256,8 +254,7 @@ export function ProcreationHumaine3eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="action">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le cycle commence au <strong>jour 1</strong>, premier jour des règles, et dure <strong>28 jours</strong>.
-            Avant d&apos;observer les courbes : selon toi, quel jour l&apos;ovaire libère-t-il l&apos;ovule ?
+            <strong>Jour 1</strong> = premier jour des règles ; le cycle dure <strong>28 jours</strong>.
           </p>
           <QcmStep
             label="Mon hypothèse : l'ovulation a lieu vers le…"
@@ -298,8 +295,8 @@ export function ProcreationHumaine3eme({ onComplete, busy }: SimulationModulePro
 
           <p className="mb-3 text-sm text-ink/70">
             {view === 'cycle'
-              ? 'Fais glisser le curseur du jour 1 au jour 28. Suis les deux courbes hormonales et la courbe de température basale. Repère la bande jaune : l’ovulation.'
-              : "Fais glisser le curseur du jour 0 (fécondation) au jour 9 (nidation). Compte les cellules à chaque division. Tourne la scène avec ta souris / ton doigt."}
+              ? 'Fais glisser du jour 1 au jour 28 et repère l’ovulation (bande jaune).'
+              : 'Fais glisser du jour 0 (fécondation) au jour 9 (nidation) et compte les cellules.'}
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-emerald-100">
@@ -422,8 +419,7 @@ export function ProcreationHumaine3eme({ onComplete, busy }: SimulationModulePro
             </table>
           </div>
           <p className="mt-2 text-xs text-ink/60">
-            Température basale : environ 36,5 °C avant l&apos;ovulation, environ 36,9 °C après. Ce{' '}
-            <strong>plateau thermique</strong> est dû à la progestérone : il confirme que l&apos;ovulation a eu lieu.
+            Température basale : ≈ 36,5 °C avant l&apos;ovulation, ≈ 36,9 °C après (<strong>plateau thermique</strong>).
           </p>
 
           <p className="mb-2 mt-4 text-sm font-medium text-ink">Les cellules reproductrices (gamètes)</p>
@@ -449,10 +445,6 @@ export function ProcreationHumaine3eme({ onComplete, busy }: SimulationModulePro
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs text-ink/60">
-            L&apos;ovule vit 24 h et les spermatozoïdes 3 à 5 jours : la <strong>fenêtre de fécondité</strong> s&apos;étend
-            donc d&apos;environ <strong>j9 à j15</strong> dans un cycle régulier de 28 jours.
-          </p>
 
           <p className="mb-2 mt-4 text-sm font-medium text-ink">Les grandes étapes de la grossesse (≈ 9 mois)</p>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -537,17 +529,10 @@ export function ProcreationHumaine3eme({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le cycle menstruel dure environ <strong>28 jours</strong> et l&apos;<strong>ovulation</strong> a lieu vers
-              le <strong>jour 14</strong>. Les <strong>œstrogènes</strong> puis la <strong>progestérone</strong>{' '}
-              épaississent la muqueuse utérine ; après l&apos;ovulation, la température basale monte d&apos;environ
-              0,3 à 0,5 °C (plateau thermique).
-            </p>
-            <p>
-              Dans la trompe, <strong>un seul spermatozoïde</strong> pénètre dans l&apos;ovule : c&apos;est la{' '}
-              <strong>fécondation</strong>. La <strong>cellule-œuf</strong> obtenue possède{' '}
-              <strong>46 chromosomes</strong> (23 + 23). Elle se divise (2, 4, 8, 16 cellules), devient morula puis
-              blastocyste, et s&apos;implante dans la muqueuse utérine vers le <strong>7e jour</strong> : c&apos;est la{' '}
-              <strong>nidation</strong>. La grossesse dure alors environ <strong>9 mois</strong>.
+              Dans un cycle de 28 jours, l&apos;<strong>ovulation</strong> a lieu vers le <strong>jour 14</strong>, puis
+              la température basale monte. <strong>Un seul spermatozoïde</strong> féconde l&apos;ovule (cellule-œuf à{' '}
+              <strong>46 chromosomes</strong>), qui s&apos;implante dans la muqueuse utérine vers le{' '}
+              <strong>7e jour</strong> : la <strong>nidation</strong>.
             </p>
             <p className="text-sm text-ink/60">
               Score : exploration des phases et des stades ({exploration}/30) + hypothèse ({hypo === 'j14' ? 10 : 0}/10) +

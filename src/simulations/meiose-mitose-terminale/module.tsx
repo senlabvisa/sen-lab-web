@@ -246,19 +246,13 @@ export function MeioseMitoseTerminale({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Tu te blesses au genou pendant un match au quartier. En quelques jours la plaie se referme :
-              des cellules de ta peau se sont divisées <strong>à l&apos;identique</strong>. C&apos;est la{' '}
-              <strong>mitose</strong>, celle qui assure aussi ta croissance et le renouvellement de tes tissus.
-            </p>
-            <p>
-              Mais pour fabriquer les <strong>gamètes</strong>, l&apos;organisme utilise une autre division : la{' '}
-              <strong>méiose</strong>. À l&apos;<strong>ISRA</strong>, c&apos;est ce brassage qui permet de croiser des
-              variétés d&apos;arachide ou de mil pour en créer de plus résistantes à la sécheresse.
+              Ta plaie au genou se referme grâce à la <strong>mitose</strong>. Les <strong>gamètes</strong>, eux,
+              naissent de la <strong>méiose</strong>, dont l&apos;<strong>ISRA</strong> exploite le brassage pour créer
+              des mils plus résistants.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> piloter phase par phase la mitose puis la méiose sur un caryotype simplifié à{' '}
-              <strong>2n = 4</strong> chromosomes, et suivre le nombre de chromosomes et la quantité d&apos;ADN de chaque
-              cellule.
+              <strong>Objectif :</strong> piloter la mitose puis la méiose (<strong>2n = 4</strong>) et suivre
+              chromosomes et ADN.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -279,8 +273,7 @@ export function MeioseMitoseTerminale({ onComplete, busy }: SimulationModuleProp
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Une cellule de ta peau contient 46 chromosomes. Elle se divise par <strong>mitose</strong> pour refermer ta
-            plaie. Selon toi, combien de chromosomes contient chacune des deux cellules filles ?
+            Une cellule de ta peau (46 chromosomes) se divise par <strong>mitose</strong>.
           </p>
           <QcmStep
             label="Mon hypothèse : après une mitose, chaque cellule fille possède…"
@@ -310,13 +303,10 @@ export function MeioseMitoseTerminale({ onComplete, busy }: SimulationModuleProp
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais défiler les phases avec le curseur et observe les chromosomes se condenser, s&apos;aligner puis migrer.
-            Bleu <strong>à bouts carrés</strong> = homologue d&apos;origine paternelle, rouge{' '}
-            <strong>à bouts pointus</strong> = maternelle ; l&apos;anneau violet marque le point de{' '}
-            <strong>crossing-over</strong>. Dans la scène, le fil des phases se coche à mesure que tu avances, et
-            pendant l&apos;anaphase la <strong>position précédente reste en trace</strong> : regarde les chromosomes
-            ralentir en arrivant aux pôles. Parcours <strong>toutes</strong> les phases de la mitose{' '}
-            <strong>et</strong> de la méiose. Tourne la scène avec ta souris ou ton doigt.
+            Parcours toutes les phases de la mitose <strong>et</strong> de la méiose.{' '}
+            <span className="text-xs text-ink/50">
+              Bleu = paternel · rouge = maternel · anneau violet = crossing-over.
+            </span>
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -396,8 +386,7 @@ export function MeioseMitoseTerminale({ onComplete, busy }: SimulationModuleProp
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare ce que tu viens d&apos;observer sur le caryotype 2n = 4. Rappel : Q est la quantité d&apos;ADN
-            d&apos;un lot haploïde (n chromosomes à une chromatide).
+            Q = quantité d&apos;ADN d&apos;un lot haploïde (n chromosomes à une chromatide).
           </p>
 
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
@@ -428,8 +417,8 @@ export function MeioseMitoseTerminale({ onComplete, busy }: SimulationModuleProp
 
           <p className="mt-3 text-sm text-ink/70">
             {hypo === 'identique'
-              ? '✅ Ton hypothèse était juste : la mitose conserve le caryotype, 46 chromosomes donnent 46 chromosomes.'
-              : '↪ Ton hypothèse était fausse : la mitose CONSERVE le caryotype (46 → 46). C’est la méiose qui divise le nombre de chromosomes par deux (46 → 23).'}
+              ? '✅ Hypothèse juste : la mitose conserve le caryotype (46 → 46).'
+              : '↪ Hypothèse fausse : la mitose conserve le caryotype (46 → 46) ; la méiose le divise par deux (46 → 23).'}
           </p>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -504,24 +493,18 @@ export function MeioseMitoseTerminale({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              <strong>Mitose :</strong> une seule division, 2n → 2n + 2n. Deux cellules filles identiques à la cellule
-              mère : croissance, cicatrisation de ta plaie, renouvellement des tissus.
-            </p>
-            <p>
-              <strong>Méiose :</strong> deux divisions qui s&apos;enchaînent sans nouvelle réplication, 2n → n + n + n +
-              n. Quatre gamètes, tous différents grâce au <strong>crossing-over</strong> (prophase I) et au{' '}
-              <strong>brassage interchromosomique</strong> (métaphase I).
-            </p>
-            <p>
-              La différence à retenir pour le Bac : en <strong>anaphase de mitose</strong> et en{' '}
-              <strong>anaphase II</strong>, les centromères se clivent et les chromatides sœurs se séparent. En{' '}
-              <strong>anaphase I</strong>, les centromères restent intacts : ce sont les homologues entiers qui migrent.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
-              <strong>Détail du score :</strong> phases de mitose parcourues 15 · phases de méiose parcourues 15 ·
-              hypothèse 10 · QCM 3 × 20 = 60.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Mitose :</strong> 1 division, 2 cellules filles identiques (2n → 2n).
+              </li>
+              <li>
+                <strong>Méiose :</strong> 2 divisions, 4 gamètes différents (2n → n) grâce aux brassages.
+              </li>
+              <li>
+                <strong>Anaphase I :</strong> les homologues se séparent ; anaphase de mitose et anaphase II : les
+                chromatides sœurs.
+              </li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

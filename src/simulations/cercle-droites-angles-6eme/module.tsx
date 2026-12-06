@@ -218,14 +218,11 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans la cour de la <strong>concession</strong>, le maçon trace le plan d&apos;une case, puis le grand
-              cercle de l&apos;<strong>arène de lutte</strong>. Trois outils lui suffisent : la <strong>règle</strong>,
-              le <strong>compas</strong> et le <strong>rapporteur</strong>.
+              Dans la <strong>concession</strong>, le maçon trace une case puis le cercle de l&apos;
+              <strong>arène de lutte</strong>, avec règle, compas et rapporteur.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Mission :</strong> nomme les tracés (droite, demi-droite, segment, ⊥, //), règle le compas pour
-              obtenir un cercle donné, puis mesure trois angles au rapporteur et dis s&apos;ils sont aigus, droits ou
-              obtus.
+              <strong>Objectif :</strong> nommer des tracés, régler un compas et mesurer des angles.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -246,8 +243,8 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le maçon plante son compas au centre O et trace le cercle de l&apos;arène. Le <strong>rayon</strong> est la
-            distance du centre au bord ; le <strong>diamètre</strong> traverse le cercle en passant par le centre.
+            Le <strong>rayon</strong> va du centre au bord ; le <strong>diamètre</strong> traverse le cercle par le
+            centre.
           </p>
           <QcmStep
             label="Mon hypothèse : par rapport au rayon, le diamètre est…"
@@ -278,7 +275,7 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Passe dans les trois ateliers. Tu peux tourner la planche avec ta souris ou ton doigt.
+            Passe dans les trois ateliers.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -364,9 +361,8 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
                 <Stat label="Écartements testés" value={`${rayonsTried.size}`} />
               </div>
               <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-                Le <strong>diamètre</strong> [CD] passe par le centre O : il vaut toujours <strong>2 × le rayon</strong>.
-                La <strong>corde</strong> [EF] joint deux points du cercle mais ne passe pas par O : elle est plus
-                courte que le diamètre.
+                [CD] est un <strong>diamètre</strong> (passe par O) ; [EF] est une <strong>corde</strong> (ne passe
+                pas par O).
               </p>
             </div>
           )}
@@ -438,9 +434,7 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
                 </Button>
               </div>
               <p className="text-xs text-ink/50">
-                Astuce : pose d&apos;abord le <strong>centre</strong> du rapporteur sur le sommet O et sa{' '}
-                <strong>ligne 0</strong> sur le côté [OA). Ensuite seulement, lis la graduation atteinte par le côté
-                [OB).
+                Astuce : centre du rapporteur sur O, ligne 0 sur [OA), puis lis la graduation sur [OB).
               </p>
             </div>
           )}
@@ -474,7 +468,7 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici ce que tu as lu au rapporteur, et la nature de chaque angle.
+            Compare tes lectures aux valeurs exactes.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -509,10 +503,6 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
             <Stat label="Diamètre obtenu" value={`${(2 * rayon).toFixed(1).replace('.', ',')} cm`} />
             <Stat label="Vocabulaire vu" value={`${focusSeen.size}/5`} />
           </div>
-          <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Le compas confirme ton hypothèse : le <strong>diamètre vaut 2 × le rayon</strong>. Et au rapporteur :{' '}
-            <strong>aigu &lt; 90° = droit &lt; obtus &lt; 180° = plat</strong>.
-          </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
               Retourner à la planche
@@ -585,20 +575,19 @@ export function CercleDroitesAngles6eme({ onComplete, busy }: SimulationModulePr
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              <strong>Droite</strong> : illimitée des deux côtés · <strong>demi-droite</strong> : une origine ·{' '}
-              <strong>segment</strong> : deux extrémités. Deux droites <strong>perpendiculaires</strong> forment un
-              angle droit ; deux droites <strong>parallèles</strong> ne se croisent jamais.
-            </p>
-            <p>
-              Dans un cercle de centre O : le <strong>rayon</strong> va du centre au bord, le{' '}
-              <strong>diamètre</strong> = <strong>2 × rayon</strong> passe par O, et une <strong>corde</strong> joint
-              deux points du cercle sans passer par O.
-            </p>
-            <p>
-              Au rapporteur : <strong>aigu &lt; 90°</strong>, <strong>droit = 90°</strong>,{' '}
-              <strong>90° &lt; obtus &lt; 180°</strong>, <strong>plat = 180°</strong>.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Droite</strong> : sans fin · <strong>demi-droite</strong> : une origine ·{' '}
+                <strong>segment</strong> : deux extrémités.
+              </li>
+              <li>
+                <strong>Diamètre = 2 × rayon</strong>, il passe par le centre.
+              </li>
+              <li>
+                <strong>Aigu &lt; 90°</strong> · <strong>droit = 90°</strong> · <strong>obtus</strong> entre 90° et
+                180° · <strong>plat = 180°</strong>.
+              </li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

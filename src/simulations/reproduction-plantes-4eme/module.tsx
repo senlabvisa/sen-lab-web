@@ -169,15 +169,11 @@ export function ReproductionPlantes4eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans un verger de <strong>manguiers</strong> en Casamance, chaque mangue vient d&apos;une fleur. Dans la
-              cour, le <strong>bissap</strong> fleurit puis donne des graines. Dans les champs du bassin arachidier, le{' '}
-              <strong>mil</strong> aussi fleurit… mais ses fleurs n&apos;ont pas de pétales colorés.
+              Dans un verger de <strong>manguiers</strong> en Casamance, chaque mangue vient d&apos;une fleur.
             </p>
             <p className="rounded-xl bg-pink-50 p-3 text-sm text-pink-900 ring-1 ring-pink-100">
-              <strong>Objectif :</strong> disséquer une fleur pièce par pièce, trouver où sont les{' '}
-              <strong>cellules mâles</strong> (pollen) et les <strong>cellules femelles</strong> (ovules), suivre le{' '}
-              <strong>tube pollinique</strong> jusqu&apos;à l&apos;ovule, et comprendre ce que deviennent
-              l&apos;<strong>ovaire</strong> et l&apos;<strong>ovule</strong> après la fécondation.
+              <strong>Objectif :</strong> disséquer une fleur et comprendre comment elle devient un{' '}
+              <strong>fruit</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -198,8 +194,7 @@ export function ReproductionPlantes4eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="action">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Une fleur de manguier se transforme en mangue. Avant de disséquer : selon toi, <strong>quelle pièce</strong>{' '}
-            de la fleur grossit et devient le fruit ?
+            Quelle pièce de la fleur de manguier devient la mangue ?
           </p>
           <QcmStep
             label="Mon hypothèse : le fruit vient…"
@@ -229,8 +224,7 @@ export function ReproductionPlantes4eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="action">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Retire les pièces florales <strong>une par une</strong> et lis les étiquettes posées sur chaque organe.
-            Tourne la fleur avec ta souris / ton doigt.
+            Retire les pièces florales <strong>une par une</strong> et lis leurs étiquettes.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-pink-100">
             <div className="aspect-[4/3] w-full">
@@ -268,8 +262,8 @@ export function ReproductionPlantes4eme({ onComplete, busy }: SimulationModulePr
             </div>
             <p className="mt-2 text-xs text-ink/60">
               {vector === 'insecte'
-                ? "L'abeille vient chercher le nectar : le pollen se colle à son corps velu, puis se dépose sur la fleur suivante."
-                : "Les fleurs de mil n'ont pas de pétales colorés : elles libèrent énormément de pollen très léger, que le vent emporte."}
+                ? "Le pollen se colle au corps velu de l'abeille, puis se dépose sur la fleur suivante."
+                : "Sans pétales colorés, le mil libère beaucoup de pollen léger, emporté par le vent."}
             </p>
             <p className="mt-1 text-xs text-ink/50">
               (Ce choix se voit sur la <strong>fleur entière</strong>.)
@@ -297,7 +291,7 @@ export function ReproductionPlantes4eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="action">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici les pièces que tu as séparées, leur rôle, et ce qu&apos;elles deviennent après la fécondation.
+            Ce que deviennent les pièces après la fécondation.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -407,18 +401,9 @@ export function ReproductionPlantes4eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Les <strong>étamines</strong> (filet + anthère) fabriquent le <strong>pollen</strong>, cellules mâles.
-              L&apos;<strong>ovaire</strong> du pistil abrite les <strong>ovules</strong>, cellules femelles.
-            </p>
-            <p>
-              La <strong>pollinisation</strong> dépose le pollen sur le stigmate — par les <strong>insectes</strong>{' '}
-              (manguier, anacardier, bissap) ou par le <strong>vent</strong> (mil, maïs, riz). Le grain germe, son{' '}
-              <strong>tube pollinique</strong> traverse le style et atteint un ovule : c&apos;est la{' '}
-              <strong>fécondation</strong>.
-            </p>
-            <p>
-              Ensuite l&apos;<strong>ovaire devient le fruit</strong> et chaque <strong>ovule devient une graine</strong>.
-              Pas de pollinisation ⇒ pas de fécondation ⇒ pas de mangues dans le verger.
+              Le <strong>pollen</strong> (mâle) rejoint l&apos;<strong>ovule</strong> (femelle) par le{' '}
+              <strong>tube pollinique</strong> : c&apos;est la <strong>fécondation</strong>. Ensuite l&apos;
+              <strong>ovaire devient le fruit</strong> et chaque <strong>ovule devient une graine</strong>.
             </p>
             <p className="text-sm text-ink/60">
               Score : dissection ({explore}/30) + hypothèse ({bonusHypo}/10) + QCM ({score - explore - bonusHypo}/60).

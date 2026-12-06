@@ -131,13 +131,12 @@ export function SystemesEquations3eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au <strong>marché de Tilène</strong>, tu compares deux offres de crédit téléphone. Chaque offre devient
-              une <strong>droite</strong> sur un graphique : <span className="font-mono">y = a·x + b</span>.
+              Au <strong>marché de Tilène</strong>, deux offres de crédit téléphone deviennent deux{' '}
+              <strong>droites</strong> : <span className="font-mono">y = a·x + b</span>.
             </p>
             <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-              <strong>Objectif :</strong> comprendre que résoudre le système, c&apos;est trouver le couple{' '}
-              <span className="font-mono">(x ; y)</span> où les deux droites se croisent — le seul qui vérifie{' '}
-              <strong>les deux équations à la fois</strong>.
+              <strong>Objectif :</strong> trouver le couple <span className="font-mono">(x ; y)</span> où les deux
+              droites se croisent.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -157,10 +156,6 @@ export function SystemesEquations3eme({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Sur le graphique, où se trouve la <strong>solution</strong> d&apos;un système de deux équations à deux
-            inconnues, selon toi ?
-          </p>
           <QcmStep
             label="Je pense que la solution se lit…"
             tone="science"
@@ -189,9 +184,8 @@ export function SystemesEquations3eme({ onComplete, busy }: SimulationModuleProp
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Modifie la pente <span className="font-mono">a</span> et l&apos;ordonnée à l&apos;origine{' '}
-            <span className="font-mono">b</span> de chaque droite. Observe leur point d&apos;intersection. Tourne la
-            scène avec ta souris / ton doigt.
+            Règle <span className="font-mono">a</span> et <span className="font-mono">b</span> de chaque droite et
+            repère leur intersection.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-sky-100">
             <div className="aspect-[4/3] w-full">
@@ -269,8 +263,8 @@ export function SystemesEquations3eme({ onComplete, busy }: SimulationModuleProp
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-            La solution (x ; y) est le <strong>point d&apos;intersection</strong> : ses coordonnées vérifient en même
-            temps <span className="font-mono">y = a₁x + b₁</span> et <span className="font-mono">y = a₂x + b₂</span>.
+            Le <strong>point d&apos;intersection</strong> vérifie à la fois <span className="font-mono">y = a₁x + b₁</span>{' '}
+            et <span className="font-mono">y = a₂x + b₂</span>.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -344,10 +338,9 @@ export function SystemesEquations3eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Résoudre un système 2×2, c&apos;est trouver le couple <span className="font-mono">(x ; y)</span> qui
-              vérifie les <strong>deux équations</strong> : c&apos;est le <strong>point d&apos;intersection</strong> des
-              deux droites. Droites <strong>parallèles distinctes</strong> → aucune solution ;{' '}
-              <strong>confondues</strong> → une infinité.
+              La solution d&apos;un système 2×2 est le <strong>point d&apos;intersection</strong> des deux droites.
+              Droites <strong>parallèles distinctes</strong> → aucune solution ; <strong>confondues</strong> → une
+              infinité.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

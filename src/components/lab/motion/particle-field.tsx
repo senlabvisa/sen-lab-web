@@ -21,10 +21,16 @@ import { cn } from '@/lib/cn';
  * Masqué si l'utilisateur a demandé à réduire les animations.
  */
 
-/** Bruit déterministe dans [0, 1[ pour la particule i et le canal n. */
+/**
+ * Bruit déterministe dans [0, 1[ pour la particule i et le canal n.
+ *
+ * Arrondi à 4 décimales : Math.sin n'est pas tenu d'être identique au dernier
+ * bit entre Node et le navigateur, et une différence infime suffisait à faire
+ * diverger les styles sérialisés (« 5.778829367468461px ») à l'hydratation.
+ */
 function hash01(i: number, n: number): number {
   const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;
-  return x - Math.floor(x);
+  return Math.round((x - Math.floor(x)) * 1e4) / 1e4;
 }
 
 export function ParticleField({
@@ -52,7 +58,7 @@ export function ParticleField({
   );
 
   const palette = {
-    lab: ['#A78BFA', '#C4B5FD', '#DDD6FE', '#EDE9FE'],
+    lab: ['#2FA463', '#66BF8C', '#FDEF42', '#CDEBD9'],
     dark: ['rgba(255,255,255,0.4)', 'rgba(167,139,250,0.6)', 'rgba(196,181,253,0.5)'],
     subtle: ['rgba(139,92,246,0.25)', 'rgba(167,139,250,0.18)'],
   }[variant];

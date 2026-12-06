@@ -1,9 +1,8 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
-import { Mesh } from 'three';
+import { useMemo } from 'react';
 import { LabScene } from '@/components/lab/lab-scene';
-import { Animate } from '@/components/lab3d/anim';
+import { PaperGrid } from '@/components/lab3d/stylise';
 import { LabBench } from '@/components/lab3d/environment';
 import { Battery, Bulb, Wire, Meter } from '@/components/lab3d/electric';
 import { SceneLabel, Tag3D, Readout } from '@/components/lab3d/annotations';
@@ -24,7 +23,6 @@ const I_MAX = 0.5; // calibre ampèremètre (A)
 const U_MAX = 6; // calibre voltmètre (V)
 
 export default function MultimeterScene({ voltage, intensity, uBulb }: MultimeterSceneProps) {
-  const electron = useRef<Mesh>(null);
   const brightness = Math.max(0, Math.min(1, intensity / I_MAX));
 
   // boucle série : pile(+) → ampèremètre → ampoule → retour pile(-)
@@ -52,28 +50,21 @@ export default function MultimeterScene({ voltage, intensity, uBulb }: Multimete
     [],
   );
 
-  // électron qui parcourt la boucle série (matérialise le courant)
-  const total = useMemo(() => {
-    let len = 0;
-    for (let i = 0; i < loop.length - 1; i++) {
-      const dx = loop[i + 1][0] - loop[i][0];
-      const dy = loop[i + 1][1] - loop[i][1];
-      len += Math.hypot(dx, dy);
-    }
-    return len;
-  }, [loop]);
-
   return (
-    <LabScene cameraPosition={[0.2, 0.4, 7.2]} background="#FEF3C7" minDistance={4.5} maxDistance={12} groundY={-1.9}>
-      <LabBench y={-1.9} color="#E7D8B8" size={26} />
+    <LabScene cameraPosition={[0.2, 0.4, 7.2]} background="#F4EEE1" minDistance={4.5} maxDistance={12} groundY={-1.9} ink>
+      <LabBench y={-1.9} color="#E3D6BA" size={26} />
+      <PaperGrid y={-1.9} inner={4} outer={11} />
 
       {/* Pile (générateur) — borne + en haut */}
       <Battery position={[-2.6, 0, 0]} voltage={voltage} />
       <Tag3D position={[-2.6, -1.2, 0]} label={`Pile ${voltage.toFixed(1)} V`} tone="physique" />
 
       {/* Conducteurs du circuit principal (série) */}
-      <Wire points={loop} color="#B45309" radius={0.05} />
-      {/* Conducteurs de la dérivation (voltmètre) */}
+      {/* Le courant circule en bandes lumineuses : plus I est grande, plus elles
+          défilent vite et brillent. */}
+      <Wire points={loop} color="#B45309" radius={0.05} current={intensity} maxCurrent={I_MAX} />
+      {/* Conducteurs de la dérivation (voltmètre) : aucun courant notable n'y
+          passe — ils restent éteints, c'est ce qui distingue la dérivation. */}
       <Wire points={branch} color="#2563EB" radius={0.04} />
 
       {/* Ampèremètre — EN SÉRIE sur le circuit */}
@@ -90,12 +81,6 @@ export default function MultimeterScene({ voltage, intensity, uBulb }: Multimete
       <Tag3D position={[4.55, -2.05, 0]} label="Voltmètre · en dérivation" tone="physique" />
       <Readout position={[3.3, -1.2, 0]} value={uBulb.toFixed(1)} unit="V" caption="tension U" />
 
-      {/* Porteur de charge animé (le courant) */}
-      <mesh ref={electron}>
-        <sphereGeometry args={[0.08, 16, 12]} />
-        <meshStandardMaterial color="#FBBF24" emissive="#F59E0B" emissiveIntensity={0.9} />
-      </mesh>
-
       <SceneLabel
         position={[0.2, 2.95, 0]}
         title={`U = ${uBulb.toFixed(1)} V · I = ${intensity.toFixed(2)} A`}
@@ -103,22 +88,6 @@ export default function MultimeterScene({ voltage, intensity, uBulb }: Multimete
         tone="physique"
       />
 
-      <Animate fn={(state) => {
-        if (!electron.current) return;
-        const speed = 0.4 + brightness * 1.8; // plus I est grande, plus vite
-        let d = ((state.clock.elapsedTime * speed) % total);
-        for (let i = 0; i < loop.length - 1; i++) {
-          const a = loop[i];
-          const b = loop[i + 1];
-          const seg = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          if (d <= seg) {
-            const t = d / seg;
-            electron.current.position.set(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.05);
-            return;
-          }
-          d -= seg;
-        }
-      }} />
     </LabScene>
   );
 }

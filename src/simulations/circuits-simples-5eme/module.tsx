@@ -110,13 +110,11 @@ export function CircuitsSimples5eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le soir, on recharge le compteur <strong>Woyofal</strong> et on allume les lampes. Les ampoules
-              peuvent être branchées de deux façons : en <strong>série</strong> (une seule boucle) ou en{' '}
-              <strong>dérivation</strong> (chaque lampe sur sa branche).
+              Le soir, on recharge le compteur <strong>Woyofal</strong> et on allume les lampes, branchées en{' '}
+              <strong>série</strong> (une boucle) ou en <strong>dérivation</strong> (une branche chacune).
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> comprendre ce qui se passe quand une ampoule grille, selon le montage,
-              et le rôle de l&apos;interrupteur.
+              <strong>Objectif :</strong> voir ce qui se passe quand une ampoule grille, selon le montage.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -137,8 +135,7 @@ export function CircuitsSimples5eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, avec quel montage les <strong>autres lampes restent allumées</strong>{' '}
-            quand une ampoule grille ?
+            Une ampoule grille : avec quel montage les <strong>autres restent allumées</strong> ?
           </p>
           <QcmStep
             label="Mon hypothèse : pour garder la lumière, il vaut mieux brancher les lampes…"
@@ -168,8 +165,7 @@ export function CircuitsSimples5eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Change le montage, ouvre/ferme l&apos;interrupteur et fais « griller » une ampoule. Observe les deux
-            lampes. Tourne la scène avec ta souris / ton doigt.
+            Change le montage, actionne l&apos;interrupteur et fais griller une ampoule.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
             <div className="aspect-[4/3] w-full">
@@ -349,10 +345,8 @@ export function CircuitsSimples5eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              En <strong>série</strong>, tout est sur une seule boucle : une lampe grillée coupe tout. En{' '}
-              <strong>dérivation</strong>, chaque lampe a sa branche : les autres restent allumées. Et il faut un{' '}
-              <strong>interrupteur fermé</strong> pour que le courant circule. Voilà pourquoi les maisons sont
-              câblées en dérivation.
+              En <strong>série</strong>, une lampe grillée coupe tout ; en <strong>dérivation</strong>, les autres
+              restent allumées. Le courant circule seulement si l&apos;<strong>interrupteur est fermé</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

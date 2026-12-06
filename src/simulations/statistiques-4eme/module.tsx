@@ -66,7 +66,7 @@ export function Statistiques4eme({ onComplete, busy }: SimulationModuleProps) {
   const [qSomme, setQSomme] = useState<string | null>(null);
   const [qMoy, setQMoy] = useState<string | null>(null);
 
-  const { total, mean, weighted, maxIdx } = useMemo(() => stats(data), [data]);
+  const { total, mean, maxIdx } = useMemo(() => stats(data), [data]);
 
   function setVal(i: number, v: number) {
     setData((prev) => {
@@ -124,13 +124,12 @@ export function Statistiques4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À <strong>Dakar</strong>, la pluie tombe surtout pendant l&apos;<strong>hivernage</strong> (de juin à
-              octobre). Pour chaque mois, on relève une hauteur de pluie en <strong>millimètres (mm)</strong> : ce sont
-              les <strong>effectifs</strong> de notre série.
+              À <strong>Dakar</strong>, il pleut surtout pendant l&apos;<strong>hivernage</strong>. La pluie de chaque
+              mois, en mm, forme les <strong>effectifs</strong> de la série.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> dresser le diagramme en barres, comprendre <strong>effectif</strong> et{' '}
-              <strong>fréquence</strong>, puis calculer la <strong>moyenne</strong>.
+              <strong>Objectif :</strong> lire un diagramme en barres, calculer <strong>fréquences</strong> et{' '}
+              <strong>moyenne</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -150,9 +149,6 @@ export function Statistiques4eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de tracer le diagramme : selon toi, à Dakar, <strong>quand</strong> pleut-il le plus ?
-          </p>
           <QcmStep
             label="Mon hypothèse : le mois le plus pluvieux est…"
             tone="violet"
@@ -181,8 +177,7 @@ export function Statistiques4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Chaque barre est un mois ; sa hauteur est l&apos;effectif (mm de pluie). Modifie un relevé : la{' '}
-            <strong>moyenne</strong> (ligne bleue) se recalcule. Tourne la scène avec ta souris / ton doigt.
+            Modifie un relevé : la <strong>moyenne</strong> (ligne bleue) se recalcule.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -251,8 +246,8 @@ export function Statistiques4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pour chaque mois : <strong>fréquence = effectif ÷ effectif total</strong> (en %). La somme des fréquences
-            vaut <strong>100 %</strong>. La moyenne mensuelle est {total} ÷ {MONTHS.length} = {mean.toFixed(1)} mm.
+            <strong>Fréquence = effectif ÷ effectif total</strong> (somme = 100 %). Moyenne : {total} ÷ {MONTHS.length}{' '}
+            = {mean.toFixed(1)} mm.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <table className="w-full text-sm">
@@ -357,10 +352,8 @@ export function Statistiques4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;<strong>effectif</strong> est le nombre relevé pour une valeur ; la <strong>fréquence</strong> est
-              l&apos;effectif ÷ l&apos;effectif total (la somme des fréquences fait <strong>1</strong>). La{' '}
-              <strong>moyenne pondérée</strong> = Σ(valeur × effectif) ÷ effectif total. À Dakar, le pic de pluie est en{' '}
-              <strong>août</strong>. (Repère « moyenne sur les mois » ≈ {weighted.toFixed(1)}.)
+              <strong>Fréquence</strong> = effectif ÷ effectif total ; <strong>moyenne pondérée</strong> = Σ(valeur ×
+              effectif) ÷ effectif total. À Dakar, le pic de pluie est en <strong>août</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

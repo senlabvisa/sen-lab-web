@@ -138,18 +138,13 @@ export function Respiration5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pendant l&apos;<strong>harmattan</strong>, le vent sec venu du Sahara charge l&apos;air de Dakar de fines
-              poussières : on tousse, on respire mal. Pourtant, jour et nuit, ta <strong>cage thoracique</strong> se
-              soulève environ <strong>15 fois par minute</strong>, sans que tu y penses.
+              Pendant l&apos;<strong>harmattan</strong>, la poussière fait tousser tout Dakar. Pourtant ta{' '}
+              <strong>cage thoracique</strong> se soulève environ <strong>15 fois par minute</strong>, sans que tu y
+              penses.
             </p>
             <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
-              <strong>Objectif :</strong> expliquer comment l&apos;air <strong>entre et sort</strong> des poumons
-              (diaphragme, côtes), repérer <strong>où</strong> se font les échanges gazeux, et <strong>prouver</strong>{' '}
-              que l&apos;air expiré est plus riche en dioxyde de carbone.
-            </p>
-            <p className="text-xs text-ink/50">
-              Ici on étudie la <strong>respiration ventilatoire</strong> : le trajet de l&apos;air dans l&apos;appareil
-              respiratoire. Ce qui se passe ensuite à l&apos;intérieur des cellules est un autre TP.
+              <strong>Objectif :</strong> voir comment l&apos;air <strong>entre et sort</strong>, où se font les échanges,
+              et <strong>prouver</strong> le CO₂ expiré.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -169,10 +164,6 @@ export function Respiration5eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Tu cours 400 m au stade. Tes muscles réclament beaucoup plus de dioxygène. Selon toi, comment ton corps
-            fait-il pour en faire entrer davantage ?
-          </p>
           <QcmStep
             label="Pendant l'effort, la respiration devient…"
             tone="action"
@@ -201,9 +192,7 @@ export function Respiration5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle le <strong>rythme respiratoire</strong>, puis visite les <strong>trois vues</strong> : le thorax en
-            mouvement, l&apos;alvéole pulmonaire et le test à l&apos;eau de chaux. Tourne la scène avec ta souris ou
-            ton doigt.
+            Fais varier le <strong>rythme respiratoire</strong> et visite les <strong>trois vues</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-pink-100">
             <div className="aspect-[4/3] w-full">
@@ -275,8 +264,7 @@ export function Respiration5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare l&apos;air que tu <strong>inspires</strong> et l&apos;air que tu <strong>expires</strong>. Deux gaz
-            seulement changent vraiment.
+            Compare l&apos;air <strong>inspiré</strong> et l&apos;air <strong>expiré</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -313,16 +301,10 @@ export function Respiration5eme({ onComplete, busy }: SimulationModuleProps) {
           </div>
           <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-100">
             À <strong>{freq} resp/min</strong>, tu déplaces <strong>{v.debit.toFixed(1)} L d&apos;air par minute</strong>{' '}
-            ({freq} × {v.vc.toFixed(2)} L). Ton corps y prélève <strong>{v.vo2.toFixed(2)} L de O₂</strong> et rejette{' '}
-            <strong>{v.vco2.toFixed(2)} L de CO₂</strong> chaque minute.
-            <br />
-            <span className="text-emerald-800/80">
-              Au repos (12 resp/min) le débit n&apos;est que de 6,0 L/min : à l&apos;effort il augmente parce que la
-              respiration devient plus <em>rapide</em> et plus <em>profonde</em>.
-            </span>
+            ({freq} × {v.vc.toFixed(2)} L).
           </div>
           <p className="mt-3 text-sm text-ink/70">
-            Ton hypothèse de départ était{' '}
+            Ton hypothèse était{' '}
             <strong className={hypo === 'vite-profond' ? 'text-emerald-700' : 'text-alert-700'}>
               {hypo === 'vite-profond' ? 'correcte' : 'à corriger'}
             </strong>{' '}
@@ -400,19 +382,9 @@ export function Respiration5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              <strong>Inspiration :</strong> le diaphragme se contracte et descend, les côtes se soulèvent → le volume de
-              la cage thoracique augmente → l&apos;air entre. <strong>Expiration :</strong> tout se relâche, le volume
-              diminue, l&apos;air sort.
-            </p>
-            <p>
-              Dans les <strong>alvéoles pulmonaires</strong>, le <strong>O₂</strong> passe de l&apos;air vers le sang et
-              le <strong>CO₂</strong> du sang vers l&apos;air : l&apos;air expiré ne contient plus que 16 % de O₂ mais
-              4 % de CO₂ — c&apos;est lui qui <strong>trouble l&apos;eau de chaux</strong>.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-emerald-100">
-              <strong>À ne pas confondre :</strong> ce TP traite de la respiration <strong>ventilatoire</strong>
-              (l&apos;appareil respiratoire). L&apos;utilisation du dioxygène à l&apos;intérieur des cellules, dans les
-              mitochondries, s&apos;appelle la <strong>respiration cellulaire</strong> : tu l&apos;étudieras au lycée.
+              <strong>Inspiration :</strong> le diaphragme se contracte et descend, les côtes se soulèvent, l&apos;air
+              entre. Dans les <strong>alvéoles</strong>, le O₂ passe dans le sang et le CO₂ en sort : l&apos;air expiré
+              (4 % de CO₂) <strong>trouble l&apos;eau de chaux</strong>.
             </p>
             <p className="text-xs text-ink/50">
               Score : {Math.min(30, seen.size * 10)}/30 pour l&apos;exploration des 3 vues, {hypo === 'vite-profond' ? 10 : 0}/10

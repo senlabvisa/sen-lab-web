@@ -70,7 +70,7 @@ const CONTEXTS: Record<CtxKey, Ctx> = {
     u0Step: 50,
     aLabel: 'fraction qui reste après 24 h',
     story:
-      "Un patient prend 200 mg d'antipaludique chaque matin. En 24 h son corps en élimine une partie : il reste la fraction a de la veille. uₙ = quantité présente dans le sang le matin du jour n, juste après la prise.",
+      "200 mg chaque matin, il reste la fraction a de la veille. uₙ = quantité dans le sang le jour n.",
   },
   ville: {
     short: 'Diamniadio',
@@ -85,7 +85,7 @@ const CONTEXTS: Record<CtxKey, Ctx> = {
     u0Step: 10,
     aLabel: 'multiplicateur naturel par an',
     story:
-      "Diamniadio grandit vite. Chaque année la population est multipliée par a (naissances moins décès), puis 4 000 personnes arrivent des régions. uₙ = population l'année n, en milliers d'habitants.",
+      "Chaque année : population × a, puis + 4 000 arrivants. uₙ = population l'année n (milliers).",
   },
   arachide: {
     short: 'Arachide',
@@ -100,7 +100,7 @@ const CONTEXTS: Record<CtxKey, Ctx> = {
     u0Step: 20,
     aLabel: 'effet du prix sur la campagne suivante',
     story:
-      "Dans le bassin arachidier, quand le prix monte une campagne, tous les producteurs sèment davantage : l'année suivante la récolte est abondante et le prix chute. Le coefficient a est donc négatif — le prix rebondit d'une campagne à l'autre.",
+      "Prix haut → on sème plus → récolte abondante → prix bas : a est négatif.",
   },
 };
 
@@ -244,15 +244,12 @@ export function SuitesTerminale({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À l&apos;hôpital de Ziguinchor, un patient prend <strong>200 mg</strong> d&apos;antipaludique chaque
-              matin. En 24 h son corps en élimine une partie. La quantité présente dans son sang est une{' '}
-              <strong>suite récurrente</strong> : uₙ₊₁ = f(uₙ), chaque terme se calcule à partir du précédent.
+              À Ziguinchor, un patient prend <strong>200 mg</strong> d&apos;antipaludique chaque matin et en élimine
+              une partie en 24 h. La quantité dans son sang est une <strong>suite récurrente</strong> uₙ₊₁ = f(uₙ).
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> décider si la suite <strong>converge</strong> (elle s&apos;approche d&apos;une
-              limite finie l) ou <strong>diverge</strong>, et trouver l — grâce au{' '}
-              <strong>diagramme en toile d&apos;araignée</strong> : la courbe de f, la droite y = x, et un escalier qui
-              part de u₀.
+              <strong>Objectif :</strong> savoir si la suite <strong>converge</strong> ou <strong>diverge</strong>, grâce
+              à la toile d&apos;araignée.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -273,9 +270,7 @@ export function SuitesTerminale({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le patient reprend <strong>200 mg</strong> chaque matin, et son corps élimine <strong>la moitié</strong> du
-            médicament en 24 h : uₙ₊₁ = 0,5 × uₙ + 200. Au bout de plusieurs semaines, que devient la quantité dans le
-            sang ?
+            Le corps élimine <strong>la moitié</strong> en 24 h : uₙ₊₁ = 0,5 × uₙ + 200.
           </p>
           <QcmStep
             label="Mon hypothèse : au fil des jours, la quantité de médicament…"
@@ -305,9 +300,7 @@ export function SuitesTerminale({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pars de u₀ sur l&apos;axe des abscisses : <strong>monte</strong> jusqu&apos;à la courbe de f (tu lis uₙ₊₁),
-            puis va <strong>horizontalement</strong> jusqu&apos;à la droite y = x (tu reportes uₙ₊₁ en abscisse). Répète.
-            Tourne la scène avec ta souris / ton doigt.
+            Règle u₀ et a : trouve un cas qui <strong>converge</strong> et un qui <strong>diverge</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -452,17 +445,10 @@ export function SuitesTerminale({ onComplete, busy }: SimulationModuleProps) {
           </div>
           <div className="mt-3 space-y-2 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
             <p>
-              <strong>Démonstration par récurrence.</strong> Posons l = b/(1 − a), donc l = a·l + b. Alors uₙ₊₁ − l = (a
-              uₙ + b) − (a l + b) = a (uₙ − l). En partant de u₀ − l, on obtient par récurrence{' '}
-              <strong>uₙ − l = aⁿ (u₀ − l)</strong> — c&apos;est exactement ce que confirment les deux dernières colonnes.
+              <strong>Par récurrence :</strong> uₙ − l = aⁿ (u₀ − l), donc si |a| &lt; 1, <strong>uₙ → l</strong>.
             </p>
             <p>
-              <strong>Théorème des gendarmes.</strong> 0 ≤ |uₙ − l| = |a|ⁿ × |u₀ − l|. Si |a| &lt; 1 alors |a|ⁿ → 0, donc
-              |uₙ − l| est coincé entre deux suites de limite 0 : <strong>uₙ → l</strong>.
-            </p>
-            <p>
-              <strong>Limite monotone.</strong> Avec 0 &lt; a &lt; 1 et u₀ &lt; l, on montre par récurrence que la suite
-              est <strong>croissante et majorée par l</strong> — donc elle converge, sans même calculer les termes.
+              <strong>Limite monotone :</strong> croissante et majorée ⇒ convergente.
             </p>
           </div>
           <div className="mt-5 flex justify-end gap-2">
@@ -542,19 +528,9 @@ export function SuitesTerminale({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour une suite récurrente <strong>uₙ₊₁ = f(uₙ)</strong> avec f continue, si uₙ → l alors{' '}
-              <strong>l = f(l)</strong> : la limite est un <strong>point fixe</strong> de f — le point où la courbe de f
-              coupe la droite y = x sur la toile d&apos;araignée.
-            </p>
-            <p>
-              Avec f(x) = a·x + b : uₙ − l = aⁿ (u₀ − l). Donc la suite <strong>converge si |a| &lt; 1</strong> (escalier
-              qui s&apos;enroule) et <strong>diverge si |a| &gt; 1</strong> (escalier qui s&apos;échappe). Pour a
-              négatif, les termes alternent autour de l.
-            </p>
-            <p className="text-sm text-ink/60">
-              Deux outils du programme à garder : le <strong>théorème des gendarmes</strong> (0 ≤ |uₙ − l| ≤ |a|ⁿ|u₀ − l|
-              → 0) et le <strong>théorème de la limite monotone</strong> (croissante + majorée ⇒ convergente), qui
-              prouve la convergence sans connaître la limite à l&apos;avance.
+              Si uₙ → l avec f continue, alors <strong>l = f(l)</strong> : la limite est un <strong>point fixe</strong>{' '}
+              de f. Avec f(x) = a·x + b, la suite <strong>converge si |a| &lt; 1</strong> et{' '}
+              <strong>diverge si |a| &gt; 1</strong> (sauf si u₀ = l).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

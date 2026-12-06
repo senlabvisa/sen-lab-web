@@ -107,12 +107,10 @@ export function AirPression4eme({ onComplete, busy }: SimulationModuleProps) {
           <div className="space-y-3 text-ink/80">
             <p>
               Avec une <strong>pompe à vélo</strong>, tu pousses de l&apos;air dans le pneu. L&apos;air n&apos;est pas du
-              vide : c&apos;est de la <strong>matière</strong>, faite de particules qui bougent sans arrêt et qui ont une{' '}
-              <strong>masse</strong>.
+              vide : c&apos;est de la <strong>matière</strong>.
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> comprimer un gaz dans une seringue et comprendre pourquoi sa{' '}
-              <strong>pression</strong> (en bar) augmente quand son volume diminue.
+              <strong>Objectif :</strong> comprimer un gaz et voir comment sa <strong>pression</strong> change.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -133,8 +131,7 @@ export function AirPression4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : si tu bouches une seringue pleine d&apos;air et que tu pousses le piston (le volume
-            diminue), selon toi la <strong>pression</strong> du gaz va…
+            Tu bouches une seringue pleine d&apos;air et tu pousses le piston.
           </p>
           <QcmStep
             label="Mon hypothèse : en comprimant le gaz, la pression…"
@@ -164,8 +161,7 @@ export function AirPression4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Pousse le piston pour réduire le volume. Regarde les particules cogner plus souvent les parois et la
-            pression monter. Tourne la scène avec ta souris / ton doigt.
+            Réduis le volume avec le curseur et note la pression pour 3 volumes.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
             <div className="aspect-[4/3] w-full">
@@ -195,7 +191,7 @@ export function AirPression4eme({ onComplete, busy }: SimulationModuleProps) {
             <Stat label="P × V" value={(pressure * (vol / 100)).toFixed(2)} />
           </div>
           <p className="mt-2 text-center text-[11px] text-ink/50">
-            Remarque : P × V reste constant (≈ {PV.toFixed(2)}) — c&apos;est la loi de Boyle-Mariotte.
+            P × V reste constant (≈ {PV.toFixed(2)}) : loi de Boyle-Mariotte.
           </p>
           <div className="mt-4 flex items-center justify-between gap-2">
             <Button variant="soft" size="sm" onClick={recordMeasure}>
@@ -216,8 +212,7 @@ export function AirPression4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici les pressions que tu as relevées. Plus le volume est <strong>petit</strong>, plus la pression est{' '}
-            <strong>grande</strong> : le produit P × V, lui, ne bouge presque pas.
+            Compare la pression et le produit P × V pour chaque volume.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -320,10 +315,9 @@ export function AirPression4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;air est de la <strong>matière</strong> : des particules en mouvement qui pressent les parois par
-              leurs <strong>chocs</strong>. À température constante, comprimer le gaz (↓ volume) fait{' '}
-              <strong>augmenter la pression</strong> (↑ P) : c&apos;est la loi de Boyle-Mariotte, P × V = constante. La
-              pression se mesure en pascals (Pa) ou en bar.
+              L&apos;air est de la <strong>matière</strong> : ses particules pressent les parois par leurs{' '}
+              <strong>chocs</strong>. À température constante, si le volume diminue, la{' '}
+              <strong>pression augmente</strong> (P × V = constante).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

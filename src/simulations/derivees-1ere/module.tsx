@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight, CheckCircle2, Gauge, MoveUpRight, Mountain, Target, TrendingUp } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Gauge, MoveUpRight, Target, TrendingUp } from 'lucide-react';
 import type { SimulationModuleProps } from '@senlabvisa/shared-types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -117,13 +117,12 @@ export function Derivees1ere({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Sur la route de Touba, le compteur d&apos;un <strong>car rapide</strong> affiche la vitesse à un
-              instant précis : une <strong>vitesse instantanée</strong>. C&apos;est exactement l&apos;idée du{' '}
-              <strong>nombre dérivé</strong> : la pente de la courbe en un seul point.
+              Sur la route de Touba, le compteur d&apos;un <strong>car rapide</strong> affiche une{' '}
+              <strong>vitesse instantanée</strong> : c&apos;est l&apos;idée du <strong>nombre dérivé</strong>.
             </p>
             <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-              <strong>Objectif :</strong> glisser un point le long de la courbe de f(x) = x² − 2 et observer la{' '}
-              <strong>tangente</strong> pivoter. Sa pente, c&apos;est le nombre dérivé f&apos;(x₀).
+              <strong>Objectif :</strong> glisser un point sur f(x) = x² − 2 et lire la pente de la{' '}
+              <strong>tangente</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -144,8 +143,7 @@ export function Derivees1ere({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Imagine une <strong>dune de Lompoul</strong> dont le profil monte. Au point x₀ = 1, la courbe f(x) = x² − 2{' '}
-            <strong>monte</strong> vers la droite. Selon toi, la tangente en ce point sera…
+            En x₀ = 1, la courbe f(x) = x² − 2 <strong>monte</strong>, comme une dune de Lompoul.
           </p>
           <QcmStep
             label="En un point où la courbe monte, la tangente est…"
@@ -175,9 +173,8 @@ export function Derivees1ere({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Déplace x₀ : la <strong>tangente verte</strong> pivote et la sécante (pointillés) tend vers elle. Cherche un
-            endroit où la courbe <strong>monte</strong>, un où elle <strong>descend</strong>, et le <strong>creux</strong>{' '}
-            (extremum). Tourne la scène avec ta souris / ton doigt.
+            Déplace x₀ : trouve où la courbe <strong>monte</strong>, où elle <strong>descend</strong>, et le{' '}
+            <strong>creux</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-sky-100">
             <div className="aspect-[4/3] w-full">
@@ -229,16 +226,12 @@ export function Derivees1ere({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Tu as fait pivoter la tangente partout. Voici la règle que ta manipulation vient de montrer :
+            La règle que tu viens d&apos;observer :
           </p>
           <div className="space-y-2 text-sm">
             <SignRow tone="up" zone="Là où f croît (la courbe monte ↗)" verdict="f'(x) > 0" />
             <SignRow tone="flat" zone="À l'extremum (creux ou sommet de f)" verdict="f'(x) = 0" />
             <SignRow tone="down" zone="Là où f décroît (la courbe descend ↘)" verdict="f'(x) < 0" />
-          </div>
-          <div className="mt-4 rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-            <Mountain className="mr-1 inline h-4 w-4" /> Pour f(x) = x² − 2, le creux est en x₀ = 0 : c&apos;est là que
-            f&apos;(x₀) = 2 × 0 = <strong>0</strong>. À gauche f&apos; &lt; 0, à droite f&apos; &gt; 0.
           </div>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -316,10 +309,9 @@ export function Derivees1ere({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le <strong>nombre dérivé f&apos;(x₀)</strong> est le coefficient directeur de la tangente en x₀. La
-              tangente a pour équation y = f(x₀) + f&apos;(x₀)(x − x₀). Le signe de f&apos; donne le sens de
-              variation : <strong>f&apos; &gt; 0</strong> quand f croît, <strong>f&apos; &lt; 0</strong> quand f
-              décroît, <strong>f&apos; = 0</strong> à l&apos;extremum. Pour f(x) = x², f&apos;(x) = 2x.
+              Le <strong>nombre dérivé f&apos;(x₀)</strong> est le coefficient directeur de la tangente en x₀.{' '}
+              <strong>f&apos; &gt; 0</strong> quand f croît, <strong>f&apos; &lt; 0</strong> quand f décroît,{' '}
+              <strong>f&apos; = 0</strong> à l&apos;extremum.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

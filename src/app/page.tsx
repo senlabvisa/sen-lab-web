@@ -155,7 +155,7 @@ function SubjectCard({
   tagline: string;
 }) {
   const styles = {
-    maths: { bg: 'bg-violet-50 ring-violet-200', chip: 'bg-violet-100 text-violet-700' },
+    maths: { bg: 'bg-soleil-50 ring-soleil-200', chip: 'bg-soleil-100 text-soleil-800' },
     physique: { bg: 'bg-blue-50 ring-blue-200', chip: 'bg-blue-100 text-blue-700' },
     svt: { bg: 'bg-emerald-50 ring-emerald-200', chip: 'bg-emerald-100 text-emerald-700' },
   }[tone];
@@ -199,21 +199,21 @@ function HeroAtom() {
         <svg viewBox="0 0 320 320" className="h-full w-full" role="img" aria-label="Atome stylisé">
           <defs>
             <radialGradient id="nucleus" cx="50%" cy="40%" r="50%">
-              <stop offset="0%" stopColor="#A78BFA" />
-              <stop offset="100%" stopColor="#6D28D9" />
+              <stop offset="0%" stopColor="#2FA463" />
+              <stop offset="100%" stopColor="#005A2B" />
             </radialGradient>
           </defs>
           {/* Orbites tournantes — 3 vitesses différentes */}
           <motion.ellipse
             cx="160" cy="160" rx="130" ry="48"
-            fill="none" stroke="#8B5CF6" strokeWidth="1.5" opacity="0.5"
+            fill="none" stroke="#00853F" strokeWidth="1.5" opacity="0.5"
             animate={{ rotate: 360 }}
             transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
             style={{ transformOrigin: '160px 160px' }}
           />
           <motion.ellipse
             cx="160" cy="160" rx="130" ry="48"
-            fill="none" stroke="#8B5CF6" strokeWidth="1.5" opacity="0.5"
+            fill="none" stroke="#00853F" strokeWidth="1.5" opacity="0.5"
             initial={{ rotate: 60 }}
             animate={{ rotate: 60 + 360 }}
             transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
@@ -221,7 +221,7 @@ function HeroAtom() {
           />
           <motion.ellipse
             cx="160" cy="160" rx="130" ry="48"
-            fill="none" stroke="#8B5CF6" strokeWidth="1.5" opacity="0.5"
+            fill="none" stroke="#00853F" strokeWidth="1.5" opacity="0.5"
             initial={{ rotate: 120 }}
             animate={{ rotate: 120 + 360 }}
             transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
@@ -241,8 +241,8 @@ function HeroAtom() {
             transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
             style={{ transformOrigin: '160px 160px' }}
           >
-            <circle cx="290" cy="160" r="6" fill="#8B5CF6" />
-            <circle cx="290" cy="160" r="11" fill="none" stroke="#8B5CF6" strokeWidth="1" opacity="0.4" />
+            <circle cx="290" cy="160" r="6" fill="#00853F" />
+            <circle cx="290" cy="160" r="11" fill="none" stroke="#00853F" strokeWidth="1" opacity="0.4" />
           </motion.g>
           <motion.g
             initial={{ rotate: 60 }}

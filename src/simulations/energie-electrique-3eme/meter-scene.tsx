@@ -1,9 +1,7 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
-import { Group } from 'three';
 import { LabScene } from '@/components/lab/lab-scene';
-import { Animate } from '@/components/lab3d/anim';
+import { PaperGrid } from '@/components/lab3d/stylise';
 import { LabBench } from '@/components/lab3d/environment';
 import { Battery, Bulb, Resistor, Meter, Wire } from '@/components/lab3d/electric';
 import { SceneLabel, Readout, Tag3D } from '@/components/lab3d/annotations';
@@ -36,58 +34,18 @@ const LOOP: [number, number, number][] = [
 ];
 
 export default function MeterScene({ u, i, heating = false }: MeterSceneProps) {
-  const electrons = useRef<Group>(null);
   const power = u * i; // watts
   // luminosité / vitesse normalisées sur une puissance « héros » de ~120 W
   const intensityRatio = Math.max(0, Math.min(1, power / 120));
 
-  // points équidistants le long de la boucle pour animer les électrons
-  const path = useMemo(() => {
-    const segs: { a: [number, number, number]; b: [number, number, number]; len: number }[] = [];
-    let total = 0;
-    for (let s = 0; s < LOOP.length - 1; s++) {
-      const a = LOOP[s];
-      const b = LOOP[s + 1];
-      const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-      segs.push({ a, b, len });
-      total += len;
-    }
-    return { segs, total };
-  }, []);
-
-  const N = 14;
-  function pointAt(d: number): [number, number, number] {
-    let rem = ((d % path.total) + path.total) % path.total;
-    for (const seg of path.segs) {
-      if (rem <= seg.len) {
-        const t = rem / seg.len;
-        return [
-          seg.a[0] + (seg.b[0] - seg.a[0]) * t,
-          seg.a[1] + (seg.b[1] - seg.a[1]) * t,
-          seg.a[2] + (seg.b[2] - seg.a[2]) * t,
-        ];
-      }
-      rem -= seg.len;
-    }
-    return path.segs[0].a;
-  }
-
   return (
-    <LabScene cameraPosition={[0, 2.4, 6.4]} background="#FEF3C7" minDistance={4} maxDistance={12} groundY={GROUND_Y}>
-      <LabBench y={GROUND_Y} color="#E7D8B8" size={24} />
+    <LabScene cameraPosition={[0, 2.4, 6.4]} background="#F4EEE1" minDistance={4} maxDistance={12} groundY={GROUND_Y} ink>
+      <LabBench y={GROUND_Y} color="#E3D6BA" size={24} />
+      <PaperGrid y={GROUND_Y} inner={4} outer={11} />
 
-      {/* Fil conducteur (boucle fermée) */}
-      <Wire points={LOOP} color="#0F172A" radius={0.05} />
-
-      {/* Électrons en mouvement (vitesse ∝ I) */}
-      <group ref={electrons}>
-        {Array.from({ length: N }).map((_, k) => (
-          <mesh key={k}>
-            <sphereGeometry args={[0.07, 12, 10]} />
-            <meshStandardMaterial color="#38BDF8" emissive="#0EA5E9" emissiveIntensity={0.6} />
-          </mesh>
-        ))}
-      </group>
+      {/* Fil conducteur (boucle fermée) : le courant y circule en bandes
+          lumineuses, d'autant plus vite et plus fort que I est grande. */}
+      <Wire points={LOOP} color="#0F172A" radius={0.05} current={i} maxCurrent={8} />
 
       {/* Générateur (pile) à gauche */}
       <group position={[-2.4, GROUND_Y + 0.9, 0]}>
@@ -124,18 +82,6 @@ export default function MeterScene({ u, i, heating = false }: MeterSceneProps) {
       />
       <Readout position={[0, GROUND_Y + 2.5, 0]} value={power.toFixed(0)} unit="W" caption="puissance" />
 
-      <Animate fn={(state) => {
-        const g = electrons.current;
-        if (!g) return;
-        // la vitesse de défilement suit l'intensité I (courant fort = électrons rapides)
-        const speed = 0.4 + i * 0.9;
-        const base = (state.clock.elapsedTime * speed) % path.total;
-        for (let k = 0; k < g.children.length; k++) {
-          const d = base + (k / N) * path.total;
-          const [x, y, z] = pointAt(d);
-          g.children[k].position.set(x, y, z);
-        }
-      }} />
     </LabScene>
   );
 }

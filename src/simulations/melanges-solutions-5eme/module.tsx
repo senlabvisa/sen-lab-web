@@ -113,12 +113,12 @@ export function MelangesSolutions5eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au village, l&apos;eau du <strong>puits</strong> ou du <strong>forage</strong> est parfois trouble : elle
-              contient du <strong>sable</strong>. Avant de la boire, il faut la <strong>clarifier</strong>.
+              Au village, l&apos;eau du <strong>puits</strong> est parfois trouble : il faut retirer le{' '}
+              <strong>sable</strong> avant de la boire.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> reconnaître un mélange homogène ou hétérogène, puis choisir la bonne technique
-              pour séparer le sable de l&apos;eau (filtration ou décantation).
+              <strong>Objectif :</strong> reconnaître un mélange homogène ou hétérogène et séparer le sable de
+              l&apos;eau.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -138,9 +138,6 @@ export function MelangesSolutions5eme({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : selon toi, comment séparer le <strong>sable</strong> de l&apos;eau du puits ?
-          </p>
           <QcmStep
             label="Mon hypothèse : pour retirer le sable, le mieux est de…"
             tone="violet"
@@ -169,8 +166,7 @@ export function MelangesSolutions5eme({ onComplete, busy }: SimulationModuleProp
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un mélange, puis lance une technique. Observe ce qui se passe. Tourne la scène avec ta souris / ton
-            doigt.
+            Choisis un mélange, puis lance une technique de séparation.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -258,8 +254,8 @@ export function MelangesSolutions5eme({ onComplete, busy }: SimulationModuleProp
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            La <strong>filtration</strong> sépare un solide insoluble d&apos;un liquide : le sable reste sur le filtre
-            (le <strong>résidu</strong>), l&apos;eau qui passe est le <strong>filtrat</strong>.
+            <strong>Filtration :</strong> le sable reste sur le filtre (<strong>résidu</strong>), l&apos;eau passe
+            (<strong>filtrat</strong>).
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -333,10 +329,9 @@ export function MelangesSolutions5eme({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              L&apos;eau salée est <strong>homogène</strong> (sel dissous). L&apos;eau + sable est{' '}
-              <strong>hétérogène</strong>. On sépare le sable par <strong>filtration</strong> : il reste sur le filtre
-              (le <strong>résidu</strong>), l&apos;eau passe (le <strong>filtrat</strong>). La <strong>décantation</strong>{' '}
-              laisse les grains se déposer au fond.
+              L&apos;eau salée est <strong>homogène</strong>, l&apos;eau + sable <strong>hétérogène</strong>. Le sable
+              se sépare par <strong>décantation</strong> ou <strong>filtration</strong> (résidu sur le filtre, filtrat
+              qui passe).
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

@@ -114,12 +114,12 @@ export function MoleConcentration2nde({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Pour préparer un <strong>bissap</strong>, tu dissous des fleurs d&apos;hibiscus dans de l&apos;eau. Plus tu mets de
-              matière dans peu d&apos;eau, plus le jus est <strong>concentré</strong> et foncé.
+              Beaucoup d&apos;hibiscus dans peu d&apos;eau : ton <strong>bissap</strong> est <strong>concentré</strong> et
+              foncé.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> régler la quantité de soluté <strong>n</strong> (en mol) et le volume <strong>V</strong>, lire la
-              concentration <strong>C = n / V</strong> (mol/L), puis <strong>diluer</strong> en ajoutant de l&apos;eau.
+              <strong>Objectif :</strong> régler <strong>n</strong> et <strong>V</strong>, lire <strong>C = n / V</strong>, puis{' '}
+              <strong>diluer</strong>.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -139,10 +139,6 @@ export function MoleConcentration2nde({ onComplete, busy }: SimulationModuleProp
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Tu as un bissap bien foncé. Tu y ajoutes un grand verre d&apos;<strong>eau</strong> (sans rien d&apos;autre). Selon toi, sa
-            concentration va…
-          </p>
           <QcmStep
             label="Mon hypothèse : en ajoutant de l'eau, la concentration…"
             tone="violet"
@@ -171,8 +167,8 @@ export function MoleConcentration2nde({ onComplete, busy }: SimulationModuleProp
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Règle la quantité de soluté <strong>n</strong> (les grains dans le liquide) et le volume <strong>V</strong> (le niveau).
-            Observe la couleur et la valeur de <strong>C</strong>. Tourne la scène avec ta souris / ton doigt.
+            Règle le soluté <strong>n</strong> et le volume <strong>V</strong>, puis regarde la couleur et{' '}
+            <strong>C</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -242,8 +238,7 @@ export function MoleConcentration2nde({ onComplete, busy }: SimulationModuleProp
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            <strong>Diluer</strong>, c&apos;est ajouter de l&apos;eau sans ajouter de soluté : <strong>n reste constant</strong>, V augmente.
-            Clique pour ajouter 100 mL d&apos;eau et regarde C.
+            Ajoute de l&apos;eau (<strong>n reste constant</strong>) et regarde C.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -333,9 +328,8 @@ export function MoleConcentration2nde({ onComplete, busy }: SimulationModuleProp
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La concentration molaire vaut <strong>C = n / V</strong> (en mol/L). Beaucoup de soluté ou peu d&apos;eau → C grande,
-              bissap foncé. <strong>Diluer</strong> (ajouter de l&apos;eau, n constant) augmente V donc <strong>C diminue</strong> :
-              c&apos;est la règle <strong>C₁V₁ = C₂V₂</strong>.
+              <strong>C = n / V</strong>, en mol/L. <strong>Diluer</strong> augmente V à n constant, donc{' '}
+              <strong>C diminue</strong> : <strong>C₁V₁ = C₂V₂</strong>.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

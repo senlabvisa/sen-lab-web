@@ -2,8 +2,8 @@
 //
 //   pnpm qa:parcours
 //
-// Pour chaque TP : connexion → /tp/<slug> → « Commencer le TP » → onglet
-// Manipulation → traverse les étapes du module (répond à l'hypothèse, clique le
+// Pour chaque TP : connexion → /tp/<slug> → « Commencer le TP » → traverse
+// les étapes du module (répond à l'hypothèse, clique le
 // bouton principal) jusqu'à l'apparition de la scène 3D, puis vérifie qu'elle a
 // un contexte WebGL. Relève toute erreur JavaScript et toute réponse d'erreur
 // de l'API (4xx/5xx).
@@ -26,8 +26,8 @@ const MOT_DE_PASSE = process.env.QA_MOT_DE_PASSE || 'moussa123';
 const PARALLELE = Number(process.env.QA_PARALLELE || 3);
 const slugs = process.env.QA_TP ? process.env.QA_TP.split(',').map((s) => s.trim()) : listerSlugs();
 
-// Conteneur du module pédagogique dans la page d'un TP (étape Manipulation).
-const MODULE = 'div.overflow-hidden.rounded-2xl.ring-1.ring-night-100';
+// Conteneur du module pédagogique dans la page d'un TP (affiché dès le démarrage).
+const MODULE = '[data-tp-module]';
 const API = /:\d+\/(auth|users|schools|classes|simulations|attempts|analytics|sessions)\b/;
 
 async function parcourir(navigateur, slug) {
@@ -57,10 +57,6 @@ async function parcourir(navigateur, slug) {
     await demarrer.click();
     await page.waitForTimeout(1500);
 
-    res.etape = 'onglet Manipulation';
-    await page.getByRole('button', { name: /Manipulation/ }).first().click({ timeout: 15000 });
-    await page.waitForTimeout(1200);
-
     res.etape = 'étapes du module';
     let scene = false;
     for (let i = 0; i < 14 && !scene; i++) {
@@ -74,8 +70,11 @@ async function parcourir(navigateur, slug) {
         let repondu = 0;
         for (const g of Object.values(groupes)) if (!g.some((r) => r.checked)) { g[0].click(); repondu++; }
         if (repondu) return { action: `réponse x${repondu}` };
-        const boutons = [...module.querySelectorAll('button')].filter((b) => !b.disabled);
-        const b = boutons.find((x) => x.className.includes('bg-science-gradient')) || boutons[0];
+        // Les boutons de narration (« Écouter… », « Stopper ») ne font pas avancer le TP.
+        const boutons = [...module.querySelectorAll('button')].filter(
+          (b) => !b.disabled && !/^(Écouter|Stopper)/.test(b.innerText.trim()),
+        );
+        const b = boutons.find((x) => /bg-(lab|science)-gradient/.test(x.className)) || boutons[0];
         if (b) { b.click(); return { action: b.innerText.trim().replace(/\s+/g, ' ').slice(0, 28) }; }
         return { bloque: true };
       }, MODULE);

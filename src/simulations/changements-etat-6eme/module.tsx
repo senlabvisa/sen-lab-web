@@ -186,19 +186,12 @@ export function ChangementsEtat6eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Devant ton école, on vend des <strong>sachets d&apos;eau glacée</strong>. À la sortie du
-              congélateur le sachet est dur comme une pierre ; dix minutes plus tard il est liquide. Et
-              quand on cuit le <strong>thiéré au couscoussier</strong>, l&apos;eau bout, la vapeur monte,
-              puis des gouttes se forment sous le couvercle.
+              Le <strong>sachet d&apos;eau glacée</strong> fond en dix minutes. Sous le couvercle du{' '}
+              <strong>couscoussier</strong>, la vapeur redevient des gouttes.
             </p>
             <p className="rounded-xl bg-orange-50 p-3 text-sm text-orange-900 ring-1 ring-orange-100">
-              <strong>Mission :</strong> chauffer 100 g de glace prise à −20 °C sur une plaque de 500 W,
-              relever la température au fil du temps et tracer la <strong>courbe de chauffage</strong>.
-            </p>
-            <p>
-              Attention : ce TP ne parle pas des trois états, mais du <strong>passage</strong> d&apos;un
-              état à l&apos;autre. Tu vas voir un phénomène surprenant : par moments la plaque chauffe,
-              et pourtant la température <strong>ne bouge plus</strong>.
+              <strong>Objectif :</strong> chauffer 100 g de glace à −20 °C et tracer sa{' '}
+              <strong>courbe de chauffage</strong>.
             </p>
             <div className="pt-2">
               <NarrationButton text={INTRO_NARRATION} label="Écouter l'introduction" />
@@ -222,10 +215,7 @@ export function ChangementsEtat6eme({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Le bécher contient de la glace et de l&apos;eau à 0 °C. La plaque chauffe sans arrêt.
-            Selon toi, <strong>pendant que la glace fond</strong>, que fait le thermomètre ?
-          </p>
+          <p className="mb-3 text-sm text-ink/70">La plaque chauffe sans arrêt un mélange de glace et d&apos;eau à 0 °C.</p>
           <QcmStep
             label="Mon hypothèse : pendant la fonte de la glace, la température…"
             tone="science"
@@ -257,11 +247,7 @@ export function ChangementsEtat6eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Appuie sur <strong>Chauffer</strong>. La courbe n&apos;est pas dessinée d&apos;avance :{' '}
-            <strong>c&apos;est le point noir qui la trace</strong> pendant que l&apos;eau chauffe. Regarde
-            en même temps le bécher (à gauche) et la courbe qui se construit (à droite), et compare la
-            température de l&apos;eau à celle de la plaque. Tu peux faire glisser le curseur du temps.
-            Tourne la scène avec ta souris / ton doigt.
+            Appuie sur <strong>Chauffer</strong> et note des mesures jusqu&apos;à l&apos;ébullition.
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-orange-100">
@@ -360,14 +346,12 @@ export function ChangementsEtat6eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="science">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare tes relevés : repère les lignes où la température <strong>ne change pas</strong>
-            alors que le temps avance. Ce sont les <strong>paliers</strong>.
+            Repère les lignes où la température ne change pas : ce sont les <strong>paliers</strong>.
           </p>
 
           {marks.length === 0 ? (
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              Tu n&apos;as noté aucune mesure. Reviens à la paillasse et clique sur « Noter cette
-              mesure » à plusieurs moments du chauffage.
+              Aucune mesure notée : retourne chauffer et clique sur « Noter cette mesure ».
             </p>
           ) : (
             <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
@@ -401,10 +385,8 @@ export function ChangementsEtat6eme({ onComplete, busy }: SimulationModuleProps)
           )}
 
           <div className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-            <strong>Bilan de la courbe :</strong> la glace passe de −20 °C à 0 °C, puis la température
-            se bloque à <strong>0 °C</strong> (fusion). Elle repart ensuite jusqu&apos;à{' '}
-            <strong>100 °C</strong>, où elle se bloque de nouveau (ébullition). Ton hypothèse était{' '}
-            {hypo === 'bloque' ? <strong>juste</strong> : <strong>à corriger</strong>}.
+            Paliers à <strong>0 °C</strong> (fusion) et à <strong>100 °C</strong> (ébullition). Ton hypothèse
+            était {hypo === 'bloque' ? <strong>juste</strong> : <strong>à corriger</strong>}.
           </div>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -487,21 +469,9 @@ export function ChangementsEtat6eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              La courbe de chauffage de l&apos;eau a <strong>deux paliers</strong> : à{' '}
-              <strong>0 °C</strong> pendant la <strong>fusion</strong> (solide → liquide) et à{' '}
-              <strong>100 °C</strong> pendant la <strong>vaporisation</strong> (liquide → gaz), sous la
-              pression de l&apos;air habituelle.
-            </p>
-            <p>
-              Pendant un palier, l&apos;énergie reçue sert entièrement à <strong>changer l&apos;état</strong>{' '}
-              de l&apos;eau, jamais à élever sa température. Les changements inverses portent d&apos;autres
-              noms : <strong>solidification</strong> (liquide → solide, à 0 °C) et{' '}
-              <strong>condensation</strong> (gaz → liquide), comme les gouttes sous le couvercle.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-ink/5">
-              <strong>Pour aller plus loin :</strong> le palier d&apos;ébullition est bien plus long que
-              celui de fusion. Il faut environ 334 kJ pour fondre 1 kg de glace, mais 2 256 kJ pour
-              vaporiser 1 kg d&apos;eau — presque sept fois plus.
+              Deux <strong>paliers</strong> : <strong>0 °C</strong> (fusion) et <strong>100 °C</strong>{' '}
+              (vaporisation, sous la pression habituelle). Pendant un palier, l&apos;énergie reçue sert à{' '}
+              <strong>changer l&apos;état</strong>, pas à élever la température.
             </p>
             <p className="text-xs text-ink/50">
               Détail du score : exploration des 4 phases {Math.min(30, phasesSeen.size * 8)}/30 ·

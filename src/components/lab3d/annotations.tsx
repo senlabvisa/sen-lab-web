@@ -58,12 +58,12 @@ const TONE: Record<
     chipRing: 'ring-blue-300',
   },
   chimie: {
-    ring: 'ring-violet-200',
-    ink: 'text-violet-700',
-    dot: '#7C3AED',
-    soft: 'bg-violet-50',
-    bar: 'bg-violet-600',
-    chipRing: 'ring-violet-300',
+    ring: 'ring-teal-200',
+    ink: 'text-teal-700',
+    dot: '#0F766E',
+    soft: 'bg-teal-50',
+    bar: 'bg-teal-600',
+    chipRing: 'ring-teal-300',
   },
   maths: {
     ring: 'ring-sky-200',

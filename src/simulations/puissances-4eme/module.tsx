@@ -106,9 +106,9 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
     const clamped = Math.max(-3, Math.min(3, n));
     setExp(clamped);
     setVus((prev) => (prev.includes(clamped) ? prev : [...prev, clamped]));
-    if (clamped === 0) setIndice('10⁰ = 1 : une seule pièce. Et c’est vrai pour tout nombre non nul : 7⁰ = 1, 2⁰ = 1.');
-    else if (clamped < 0) setIndice(`10${sup(clamped)} = 1/10${sup(-clamped)} = ${valeur10(clamped)} : un exposant négatif, c’est un inverse, jamais un nombre négatif.`);
-    else setIndice(`×10 à chaque marche : 10${sup(clamped)} = ${valeur10(clamped)}, soit 1 suivi de ${clamped} zéro(s).`);
+    if (clamped === 0) setIndice('10⁰ = 1, comme tout nombre non nul à la puissance 0.');
+    else if (clamped < 0) setIndice(`10${sup(clamped)} = 1/10${sup(-clamped)} = ${valeur10(clamped)} : un inverse, pas un nombre négatif.`);
+    else setIndice(`10${sup(clamped)} = ${valeur10(clamped)} : 1 suivi de ${clamped} zéro(s).`);
   }
 
   const marks = useMemo(
@@ -177,15 +177,11 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Le Sénégal compte environ <strong>1,8 × 10⁷ habitants</strong>. Une clé USB de 32 Go stocke{' '}
-              <strong>3,2 × 10¹⁰ octets</strong>. Un atome mesure <strong>10⁻¹⁰ m</strong>. Écrire tous ces zéros serait
-              interminable : les <strong>puissances</strong> sont l&apos;écriture courte des nombres très grands et très
-              petits.
+              Le Sénégal compte environ <strong>1,8 × 10⁷ habitants</strong> ; un atome mesure{' '}
+              <strong>10⁻¹⁰ m</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> comprendre que aⁿ est une <em>multiplication répétée</em> (pas a × n), manier
-              les exposants négatifs (a⁻ⁿ = 1/aⁿ), et écrire n&apos;importe quelle grandeur en{' '}
-              <strong>écriture scientifique a × 10ⁿ</strong> avec 1 ≤ a &lt; 10.
+              <strong>Objectif :</strong> manier aⁿ, les exposants négatifs et l&apos;écriture scientifique a × 10ⁿ.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -206,9 +202,8 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Une information circule dans ton quartier. Le jour 1, <strong>2</strong> personnes la connaissent. Chaque
-            jour, le nombre de personnes informées <strong>double</strong>. Au bout de 10 jours, on a{' '}
-            <strong>2¹⁰</strong> personnes.
+            Une info <strong>double</strong> chaque jour dans ton quartier : après 10 jours, <strong>2¹⁰</strong>{' '}
+            personnes la connaissent.
           </p>
           <QcmStep
             label="Mon hypothèse : 2¹⁰ vaut…"
@@ -239,9 +234,7 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Déplace l&apos;exposant. Compte les rainures : <strong>10 cubes = 1 barre</strong>,{' '}
-            <strong>10 barres = 1 plaque</strong>, <strong>10 plaques = 1 gros cube</strong>. Descends sous 0 : l&apos;unité
-            se coupe en dixièmes. Tourne la scène avec ta souris ou ton doigt.
+            Déplace l&apos;exposant, y compris sous 0 : chaque marche multiplie ou divise par 10.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -326,8 +319,7 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Sur cette échelle, <strong>une graduation = ×10</strong>. Place chaque grandeur (en mètres) à son ordre de
-            grandeur : choisis la bonne puissance de 10.
+            <strong>Une graduation = ×10</strong> : choisis la bonne puissance de 10 pour chaque grandeur (en m).
           </p>
 
           <div className="mb-3 flex gap-2">
@@ -391,9 +383,8 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
                 })}
               </div>
               <p className="mt-3 rounded-xl bg-violet-50 p-3 text-xs text-ink/75 ring-1 ring-violet-100">
-                <strong>Écriture scientifique :</strong> tout nombre s&apos;écrit <span className="font-mono">a × 10ⁿ</span>{' '}
-                avec <strong>1 ≤ a &lt; 10</strong>. Ainsi 400 000 m = <span className="font-mono">4 × 10⁵ m</span> (et
-                non 40 × 10⁴), 0,0001 m = <span className="font-mono">1 × 10⁻⁴ m</span>.
+                <strong>Écriture scientifique :</strong> <span className="font-mono">a × 10ⁿ</span> avec{' '}
+                <strong>1 ≤ a &lt; 10</strong> (400 000 m = <span className="font-mono">4 × 10⁵ m</span>).
               </p>
             </>
           )}
@@ -528,25 +519,18 @@ export function Puissances4eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              Une puissance est une <strong>multiplication répétée</strong> : 2¹⁰ = 1 024, pas 20. Chaque marche vers la
-              droite multiplie par 10 ; chaque marche vers la gauche divise par 10.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-violet-100">
-              <strong>À retenir :</strong> <span className="font-mono">aᵐ × aⁿ = aᵐ⁺ⁿ</span> ·{' '}
-              <span className="font-mono">(aᵐ)ⁿ = aᵐˣⁿ</span> · <span className="font-mono">a⁻ⁿ = 1/aⁿ</span> ·{' '}
-              <span className="font-mono">a⁰ = 1</span> pour tout nombre a non nul. Un exposant négatif donne un{' '}
-              <em>inverse</em>, pas un nombre négatif : 10⁻³ = 0,001.
-            </p>
-            <p>
-              Ton bilan sur l&apos;échelle : <strong>{placesOk}/{GRANDEURS.length}</strong> grandeurs bien placées, de
-              l&apos;atome (1 × 10⁻¹⁰ m) à la distance Terre–Soleil (1,5 × 10¹¹ m) — <strong>21 graduations</strong>{' '}
-              d&apos;écart, soit un facteur 10²¹.
-            </p>
-            <p>
-              Et l&apos;exponentielle écrase le carré : dès <strong>n = 5</strong>, 2ⁿ passe devant n² et ne se retourne
-              plus (2⁸ = 256 contre 8² = 64).
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                Une puissance est une <strong>multiplication répétée</strong> : 2¹⁰ = 1 024, pas 20.
+              </li>
+              <li>
+                <span className="font-mono">aᵐ × aⁿ = aᵐ⁺ⁿ</span> · <span className="font-mono">a⁻ⁿ = 1/aⁿ</span> ·{' '}
+                <span className="font-mono">a⁰ = 1</span> (a ≠ 0).
+              </li>
+              <li>
+                Écriture scientifique : <span className="font-mono">a × 10ⁿ</span> avec 1 ≤ a &lt; 10.
+              </li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

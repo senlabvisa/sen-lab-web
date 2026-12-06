@@ -170,18 +170,14 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Au <strong>marché HLM</strong>, les pancartes annoncent <strong>−20 %</strong>, <strong>−30 %</strong>. Sur
-              la facture d&apos;une boutique, la <strong>TVA est de 18 %</strong> au Sénégal. Et au collège, on parle du{' '}
-              <strong>taux de réussite au BFEM</strong>. Partout, le même outil : le pourcentage.
+              Au <strong>marché HLM</strong>, les pancartes annoncent <strong>−20 %</strong> ; sur la facture, la{' '}
+              <strong>TVA</strong> est de <strong>18 %</strong>.
             </p>
             <p className="rounded-xl bg-white/70 p-3 text-center font-mono text-lg font-bold text-sky-700 ring-1 ring-sky-100">
               20 % = 20/100 = 20 carreaux coloriés sur 100
             </p>
             <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-              <strong>Objectif :</strong> appliquer un taux (<span className="font-mono">t % de N = N × t/100</span>),
-              calculer un taux (<span className="font-mono">part ÷ tout × 100</span>), augmenter (
-              <span className="font-mono">× (1 + t/100)</span>) et réduire (<span className="font-mono">× (1 − t/100)</span>
-              ) — puis démasquer le piège du vendeur.
+              <strong>Objectif :</strong> appliquer un taux, augmenter, réduire… et démasquer le piège du vendeur.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -202,9 +198,8 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Au marché HLM, un pagne est affiché à <strong>10 000 F</strong>. Le vendeur <strong>augmente</strong> son prix
-            de <strong>20 %</strong> le matin. L&apos;après-midi, il annonce : « pour toi, <strong>−20 %</strong> ! » et
-            applique cette remise sur le <strong>nouveau</strong> prix.
+            Un pagne à <strong>10 000 F</strong> est augmenté de <strong>20 %</strong>, puis remisé de{' '}
+            <strong>20 %</strong> sur le <strong>nouveau</strong> prix.
           </p>
           <QcmStep
             label="Selon toi, ce que tu paies finalement est…"
@@ -235,10 +230,7 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            À gauche, <strong>100 carreaux</strong> (10 lignes de 10) : le tout, c&apos;est 100 %. Colorie{' '}
-            <strong>t</strong> carreaux avec le curseur du taux. À droite, les <strong>barres de prix</strong> montent ou
-            descendent, et le trait pointillé garde la trace du prix de départ. Tourne la scène avec ta souris ou ton
-            doigt.
+            Colorie <strong>t</strong> carreaux sur 100 avec le curseur et teste les 4 opérations.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-sky-100">
             <div className="aspect-[4/3] w-full">
@@ -322,8 +314,7 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
           </div>
 
           <div className="mt-3 rounded-xl bg-white p-3 text-xs text-ink/70 ring-1 ring-night-100">
-            <strong>Consigne :</strong> essaie au moins 4 taux différents, teste les 4 opérations (surtout{' '}
-            <strong>« + t % puis − t % »</strong>) et note 2 relevés. Taux essayés : <strong>{ratesTried.size}</strong> ·
+            Taux essayés : <strong>{ratesTried.size}</strong> ·
             Opérations testées : <strong>{modesTried.size}/4</strong> · Relevés : <strong>{records.length}</strong>
           </div>
 
@@ -364,8 +355,8 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
           >
             <strong>Ton hypothèse :</strong>{' '}
             {hypo === 'moins'
-              ? 'juste ! 10 000 × 1,2 = 12 000, puis 12 000 × 0,8 = 9 600 F. Tu paies 400 F de moins que le prix affiché au départ.'
-              : 'à corriger. +20 % puis −20 % ne s’annulent pas : 10 000 × 1,2 = 12 000 F, puis 12 000 × 0,8 = 9 600 F. Les 20 % de remise sont pris sur 12 000 F (soit 2 400 F), pas sur 10 000 F.'}
+              ? 'juste ! 10 000 × 1,2 = 12 000, puis 12 000 × 0,8 = 9 600 F.'
+              : 'à corriger : 10 000 × 1,2 = 12 000 F, puis 12 000 × 0,8 = 9 600 F.'}
           </div>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
@@ -397,21 +388,10 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
           </div>
 
           <div className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-ink/80 ring-1 ring-violet-100">
-            <strong>Le piège du vendeur, une bonne fois pour toutes :</strong>
-            <p className="mt-1 font-mono text-xs">
-              +20 % puis −20 % → ×1,20 × 0,80 = ×0,96 → le prix a baissé de <strong>4 %</strong> (et non 0 %).
-            </p>
-            <p className="mt-1 text-xs">
-              Règle générale : +t % puis −t % donne ×(1 − t²/10 000), soit une baisse de{' '}
-              <span className="font-mono">t²/100 %</span>. Avec t = 10 : −1 %. Avec t = 50 : −25 %. Un pourcentage ne se
-              calcule jamais tout seul : il faut toujours savoir <strong>de quoi</strong> on prend le pourcentage.
-            </p>
-          </div>
-
-          <div className="mt-3 rounded-xl bg-white p-3 text-sm text-ink/80 ring-1 ring-night-100">
-            <strong>Dans l&apos;autre sens — calculer un taux :</strong> si tu connais la part et le tout, tu divises puis
-            tu multiplies par 100. Exemple BFEM : <span className="font-mono">138 admis ÷ 200 candidats × 100 = 69 %</span>{' '}
-            de réussite.
+            <strong>Le piège :</strong>{' '}
+            <span className="font-mono text-xs">
+              +20 % puis −20 % → ×1,20 × 0,80 = ×0,96 → <strong>−4 %</strong> (et non 0 %).
+            </span>
           </div>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -489,16 +469,10 @@ export function Pourcentages5eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un pourcentage est une <strong>fraction de dénominateur 100</strong> : t % = t/100, c&apos;est t carreaux
-              coloriés sur les 100 de la grille. Appliquer un taux :{' '}
-              <span className="font-mono">t % de N = N × t/100</span>. Calculer un taux :{' '}
-              <span className="font-mono">part ÷ tout × 100</span> (138/200 × 100 = 69 %).
-            </p>
-            <p>
-              Augmenter de t %, c&apos;est <span className="font-mono">× (1 + t/100)</span> ; réduire de t %, c&apos;est{' '}
-              <span className="font-mono">× (1 − t/100)</span>. Donc <strong>+20 % puis −20 %</strong> donne{' '}
-              <span className="font-mono">×1,2 × 0,8 = ×0,96</span> : le prix final est <strong>4 % plus bas</strong> que
-              le prix de départ. Un pourcentage se lit toujours <em>par rapport à quoi</em>.
+              <span className="font-mono">t % de N = N × t/100</span> ; augmenter :{' '}
+              <span className="font-mono">× (1 + t/100)</span> ; réduire : <span className="font-mono">× (1 − t/100)</span>.{' '}
+              <strong>+20 % puis −20 %</strong> donne <span className="font-mono">×0,96</span> : le prix baisse de{' '}
+              <strong>4 %</strong>.
             </p>
             <div className="rounded-xl bg-white/70 p-3 text-xs text-ink/70 ring-1 ring-sky-100">
               <strong>Détail du score :</strong> taux explorés {scoreExplore}/20 · opérations testées {scoreModes}/10 ·

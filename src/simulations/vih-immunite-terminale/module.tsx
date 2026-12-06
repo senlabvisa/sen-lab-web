@@ -61,7 +61,7 @@ const VUES: { key: View; label: string; aide: string }[] = [
   {
     key: 'virion',
     label: '1 · Le virion',
-    aide: "Tourne le virus pour repérer l'enveloppe, les spicules gp120, la capside conique et les deux brins d'ARN.",
+    aide: "Repère l'enveloppe, les spicules gp120, la capside conique et les deux brins d'ARN.",
   },
   {
     key: 'cycle',
@@ -197,17 +197,12 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Lors des journées de <strong>dépistage volontaire</strong> organisées par le CNLS dans les postes de
-              santé, un résultat s&apos;accompagne toujours d&apos;une explication scientifique. Le Sénégal a
-              engagé très tôt sa politique de prévention : la prévalence y reste faible (environ{' '}
-              <strong>0,3 %</strong>) et les <strong>antirétroviraux sont gratuits</strong>.
+              Au Sénégal, le <strong>dépistage</strong> est volontaire et les <strong>antirétroviraux</strong> sont
+              gratuits : la prévalence reste faible (environ <strong>0,3 %</strong>).
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> comprendre comment le <strong>VIH</strong> infecte les{' '}
-              <strong>lymphocytes T CD4+</strong> (les T4), lire le graphe qui oppose la{' '}
-              <strong>charge virale</strong> au <strong>taux de T4</strong> sur 10 ans, distinguer{' '}
-              <strong>séropositivité</strong> et <strong>SIDA</strong>, et mesurer l&apos;effet des{' '}
-              <strong>antirétroviraux</strong>.
+              <strong>Objectif :</strong> voir comment le VIH détruit les lymphocytes T4 et ce que changent les
+              antirétroviraux.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -227,10 +222,6 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
             <Badge tone="svt">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Une personne vient d&apos;être contaminée par le VIH et ne reçoit aucun traitement. Avant de manipuler :
-            selon toi, que se passe-t-il <strong>dans les années qui suivent</strong> ?
-          </p>
           <QcmStep
             label="Mon hypothèse : sans traitement, après la primo-infection…"
             tone="action"
@@ -264,9 +255,7 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
             <Badge tone="svt">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Explore <strong>les trois vues</strong>, puis, sur le graphe, compare l&apos;évolution{' '}
-            <strong>sans traitement</strong> et <strong>sous antirétroviraux</strong>. Tourne la scène avec ta souris
-            ou ton doigt.
+            Explore les <strong>trois vues</strong>, puis compare le graphe sans et avec antirétroviraux.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -349,7 +338,7 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
             <p className="text-xs text-ink/50">
               {exploreOk
                 ? 'Bien joué : tu as tout exploré.'
-                : "Il te reste une vue à ouvrir, ou le graphe à comparer avec et sans antirétroviraux."}
+                : 'Ouvre les 3 vues et compare avec et sans antirétroviraux.'}
             </p>
             <Button variant="gradient" disabled={!exploreOk} onClick={() => setStep('mesures')}>
               Voir mes mesures <ArrowRight className="h-4 w-4" />
@@ -367,10 +356,7 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
             <Badge tone="svt">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le graphe croise deux indicateurs suivis au laboratoire : la <strong>charge virale</strong> (nombre de
-            copies d&apos;ARN viral par millilitre de plasma, en rouge, échelle logarithmique) et le{' '}
-            <strong>taux de lymphocytes T4</strong> (en vert). Un adulte non infecté a entre{' '}
-            <strong>500 et 1500 T4/mm³</strong>.
+            Rouge : charge virale (échelle log). Vert : T4 (normal : <strong>500 à 1500 /mm³</strong>).
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
@@ -438,18 +424,10 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
           </div>
 
           <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-            Sans traitement, la charge virale explose pendant la <strong>primo-infection</strong> (jusqu&apos;à{' '}
-            {formatCharge(picCv)} copies/mL vers la 5ᵉ semaine), puis redescend : le système immunitaire reprend
-            partiellement le dessus. Commence alors la <strong>phase asymptomatique</strong> : la personne ne ressent
-            rien, mais ses T4 baissent d&apos;environ <strong>80 par an</strong>. Vers{' '}
-            <strong>{sidaSans === null ? '—' : formatDuree(sidaSans)}</strong>, ils passent sous{' '}
-            <strong>200/mm³</strong> : c&apos;est le <strong>stade SIDA</strong>, celui où apparaissent les{' '}
-            <strong>infections opportunistes</strong> (tuberculose, candidoses, pneumocystose). Avec les{' '}
-            <strong>antirétroviraux</strong>, la charge virale devient <strong>indétectable</strong> (&lt; 50
-            copies/mL) en quelques mois et les T4 remontent : à 10 ans ils sont à{' '}
-            <strong>{Math.round(cd4(MOIS_MAX, true, debutTraitement))}/mm³</strong> au lieu de{' '}
-            <strong>{Math.round(cd4Naturel(MOIS_MAX))}/mm³</strong>. Plus le traitement démarre tôt, mieux
-            l&apos;immunité est préservée — d&apos;où l&apos;intérêt du <strong>dépistage volontaire</strong>.
+            Sans traitement, les T4 passent sous <strong>200/mm³</strong> (stade SIDA) vers{' '}
+            <strong>{sidaSans === null ? '—' : formatDuree(sidaSans)}</strong>. Sous antirétroviraux, ils sont à{' '}
+            <strong>{Math.round(cd4(MOIS_MAX, true, debutTraitement))}/mm³</strong> à 10 ans au lieu de{' '}
+            <strong>{Math.round(cd4Naturel(MOIS_MAX))}/mm³</strong>.
           </p>
 
           <div className="mt-5 flex justify-end gap-2">
@@ -536,29 +514,19 @@ export function VihImmuniteTerminale({ onComplete, busy }: SimulationModuleProps
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              Le <strong>VIH</strong> est un <strong>rétrovirus</strong> : sa protéine <strong>gp120</strong> se fixe
-              sur le récepteur <strong>CD4</strong> des lymphocytes <strong>T4</strong>. La{' '}
-              <strong>transcriptase inverse</strong> copie son ARN en ADN, qui s&apos;intègre à l&apos;ADN de la
-              cellule (<strong>provirus</strong>). La cellule infectée produit de nouveaux virions puis meurt : c&apos;est
-              la destruction progressive des T4 qui désarme l&apos;immunité.
-            </p>
-            <p>
-              Trois phases : <strong>primo-infection</strong> (pic de charge virale en quelques semaines),{' '}
-              <strong>phase asymptomatique</strong> (plusieurs années sans symptôme, T4 en baisse d&apos;environ 80 par
-              an), puis <strong>stade SIDA</strong> lorsque les T4 passent sous <strong>200/mm³</strong> et que les{' '}
-              <strong>infections opportunistes</strong> surviennent. Un adulte non infecté a{' '}
-              <strong>500 à 1500 T4/mm³</strong>.
-            </p>
-            <p>
-              À retenir : <strong>séropositif ≠ malade du SIDA</strong>. Les <strong>antirétroviraux</strong> ne
-              guérissent pas l&apos;infection (le provirus reste intégré) mais rendent la charge virale{' '}
-              <strong>indétectable</strong> et font remonter les T4 — dans ta simulation,{' '}
-              <strong>{Math.round(cd4(MOIS_MAX, true, debutTraitement))}/mm³</strong> à 10 ans contre{' '}
-              <strong>{Math.round(cd4Naturel(MOIS_MAX))}/mm³</strong> sans traitement. Plus le{' '}
-              <strong>dépistage</strong> est précoce, plus le traitement est efficace : c&apos;est tout le sens des
-              campagnes du <strong>CNLS</strong> et de la gratuité des antirétroviraux au Sénégal.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                Le VIH infecte les <strong>T4</strong> : son ARN est copié en ADN intégré à la cellule (
+                <strong>provirus</strong>).
+              </li>
+              <li>
+                Primo-infection → phase asymptomatique → <strong>SIDA</strong> quand les T4 passent sous 200/mm³.
+              </li>
+              <li>
+                <strong>Séropositif ≠ malade du SIDA</strong> ; les antirétroviraux rendent la charge virale
+                indétectable, sans guérir.
+              </li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>

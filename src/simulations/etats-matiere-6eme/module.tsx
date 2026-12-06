@@ -123,18 +123,12 @@ export function EtatsMatiere6eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              À <strong>Foundiougne</strong>, dans le delta du Saloum, les pêcheurs récoltent le
-              sel marin depuis des siècles. Ils versent l&apos;eau de mer dans de grands bassins
-              peu profonds. Le soleil fait disparaître l&apos;eau, et le sel reste au fond.
+              À <strong>Foundiougne</strong>, dans le Saloum, le soleil fait disparaître l&apos;eau des bassins
+              de sel : le sel reste au fond. Mais où va l&apos;eau ?
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Question :</strong> mais où va l&apos;eau quand elle disparaît ? Et que se
-              passe-t-il quand on la refroidit jusqu&apos;à la glace ?
-            </p>
-            <p>
-              Tu vas observer les <strong>particules d&apos;eau</strong> à l&apos;échelle
-              invisible, comme avec un super-microscope. Tu pourras les chauffer, les refroidir,
-              et voir comment elles bougent.
+              <strong>Objectif :</strong> observer les <strong>particules d&apos;eau</strong> dans la glace, le
+              liquide et la vapeur.
             </p>
             <div className="pt-2">
               <NarrationButton text={INTRO_NARRATION} label="Écouter l'introduction" />
@@ -158,10 +152,6 @@ export function EtatsMatiere6eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
             <Badge tone="science">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant d&apos;observer le bécher : selon toi, dans quel état les particules d&apos;eau bougent-elles le{' '}
-            <strong>plus vite</strong> ?
-          </p>
           <Qcm
             label="Les particules s'agitent le plus dans…"
             options={[
@@ -191,9 +181,7 @@ export function EtatsMatiere6eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="science">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Fais glisser le thermomètre. Observe les particules dans le bécher. Tourne la scène
-            avec ta souris/ton doigt pour bien voir. <strong>Essaie les 3 états</strong> : glace,
-            liquide et vapeur.
+            Fais glisser le thermomètre et essaie les <strong>3 états</strong> : glace, liquide, vapeur.
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
@@ -338,10 +326,7 @@ export function EtatsMatiere6eme({ onComplete, busy }: SimulationModuleProps) {
             <CardTitle>Étape 4 — Retour au Saloum</CardTitle>
             <Badge tone="science">4/4</Badge>
           </CardHeader>
-          <p className="mb-4 text-ink/80">
-            Reprends le bassin de récolte de sel à Foundiougne. L&apos;eau de mer (eau + sel) est
-            exposée au soleil. Au bout de plusieurs jours :
-          </p>
+          <p className="mb-4 text-ink/80">L&apos;eau de mer (eau + sel) du bassin reste plusieurs jours au soleil.</p>
           <Qcm
             label="Que reste-t-il dans le bassin ?"
             options={[
@@ -375,13 +360,9 @@ export function EtatsMatiere6eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Bien joué ! Tu sais maintenant que l&apos;eau peut être <strong>solide</strong>{' '}
-              (glace, sous 0 °C), <strong>liquide</strong> (entre 0 et 100 °C) ou <strong>gaz</strong>{' '}
-              (vapeur, au-dessus de 100 °C). Plus il fait chaud, plus les particules s&apos;agitent.
-            </p>
-            <p>
-              Dans les bassins du Saloum, c&apos;est exactement ce qui se passe : l&apos;eau
-              s&apos;évapore, les particules d&apos;eau partent dans l&apos;air, et le sel reste.
+              L&apos;eau est <strong>solide</strong> sous 0 °C, <strong>liquide</strong> entre 0 et 100 °C,{' '}
+              <strong>gaz</strong> au-dessus de 100 °C : plus il fait chaud, plus les particules s&apos;agitent. Au
+              Saloum, l&apos;eau s&apos;évapore et le sel reste.
             </p>
             <NarrationButton text={CONCLUSION_NARRATION} label="Écouter le résumé" />
           </div>

@@ -180,14 +180,12 @@ export function GraphiquesMeteo6eme({ onComplete, busy }: SimulationModuleProps)
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Il ne pleut pas de la même façon partout : <strong>Ziguinchor</strong> (Casamance) reçoit environ
-              1200 mm d&apos;eau par an, <strong>Dakar</strong> environ 400 mm et <strong>Podor</strong> (Sahel) à
-              peine 250 mm. Pour comparer, on trace un <strong>diagramme ombrothermique</strong>.
+              Il ne pleut pas pareil à <strong>Ziguinchor</strong>, <strong>Dakar</strong> et <strong>Podor</strong>.
+              Pour comparer, on trace un <strong>diagramme ombrothermique</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Mission :</strong> les <span className="font-semibold text-blue-700">barres bleues</span> donnent
-              la pluie de chaque mois (mm). À toi de <strong>construire la courbe rouge</strong> des températures (°C),
-              point par point, puis de comparer deux villes.
+              <strong>Objectif :</strong> tracer la <strong>courbe rouge</strong> des températures et comparer deux
+              villes.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -207,9 +205,6 @@ export function GraphiquesMeteo6eme({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
-          <p className="mb-3 text-sm text-ink/70">
-            Avant de lire les graphiques, fais un pari. Tu vérifieras ensuite avec les données.
-          </p>
           <QcmStep
             label="Selon moi, la ville qui reçoit le plus de pluie dans l'année est…"
             tone="violet"
@@ -238,8 +233,7 @@ export function GraphiquesMeteo6eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis le mois avec le curseur, lis la température, puis pose le point à la bonne hauteur. Change de
-            ville pour comparer : l&apos;<strong>échelle reste la même</strong> (1 carreau = 50 mm = 5 °C).
+            Choisis un mois, place son point de température, puis compare une 2ᵉ ville.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -315,8 +309,7 @@ export function GraphiquesMeteo6eme({ onComplete, busy }: SimulationModuleProps)
             <Badge tone="maths">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici ce que disent les trois graphiques. Rappel :{' '}
-            <strong>étendue = valeur maximale − valeur minimale</strong>.
+            <strong>Étendue = valeur maximale − valeur minimale</strong>.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -358,8 +351,7 @@ export function GraphiquesMeteo6eme({ onComplete, busy }: SimulationModuleProps)
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-            À {city.name}, la pluie tombe surtout de <strong>juin à octobre</strong> : c&apos;est l&apos;
-            <strong>hivernage</strong>. Le reste de l&apos;année, les barres sont presque nulles : c&apos;est la{' '}
+            À {city.name} : pluies de <strong>juin à octobre</strong> (<strong>hivernage</strong>), puis{' '}
             <strong>saison sèche</strong>.
           </p>
           <div className="mt-5 flex justify-end gap-2">
@@ -434,17 +426,18 @@ export function GraphiquesMeteo6eme({ onComplete, busy }: SimulationModuleProps)
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              En <strong>abscisse</strong> : les 12 mois. En <strong>ordonnée</strong> : la pluie en mm (axe bleu, à
-              gauche) et la température en °C (axe rouge, à droite). Les <strong>barres</strong> comptent la pluie de
-              chaque mois ; la <strong>courbe</strong> montre l&apos;évolution de la température.
-            </p>
-            <p>
-              <strong>Étendue = maximum − minimum.</strong> Ziguinchor : 400 − 0 = <strong>400 mm</strong> d&apos;écart
-              entre le mois le plus arrosé et le plus sec ; Podor : 37 − 22 = <strong>15 °C</strong> d&apos;écart de
-              température. Ziguinchor reçoit ~1200 mm par an, Dakar ~400 mm, Podor ~250 mm : c&apos;est bien la
-              Casamance la plus arrosée.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>Abscisse</strong> : les mois · <strong>barres</strong> : pluie (mm) · <strong>courbe</strong> :
+                température (°C).
+              </li>
+              <li>
+                <strong>Étendue = maximum − minimum</strong> (Podor : 37 − 22 = 15 °C).
+              </li>
+              <li>
+                <strong>Ziguinchor</strong> (Casamance) est la plus arrosée : ~1200 mm par an.
+              </li>
+            </ul>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
               Détail du score : exploration {Math.min(20, placedTotal * 2)}/20 · villes comparées{' '}
               {Math.min(10, (visited.size - 1) * 5)}/10 · hypothèse {hypo === 'ziguinchor' ? 10 : 0}/10 · QCM{' '}

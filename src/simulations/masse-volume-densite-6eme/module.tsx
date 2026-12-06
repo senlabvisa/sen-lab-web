@@ -163,13 +163,12 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Dans un atelier de <strong>Ngaye Mékhé</strong>, l&apos;artisan te tend quatre échantillons : une planche
-              de <strong>teck</strong>, un morceau de marmite en <strong>aluminium</strong>, un caillou de{' '}
-              <strong>latérite</strong> et un <strong>boulon en fer</strong>. Aucun n&apos;a la même taille.
+              À <strong>Ngaye Mékhé</strong>, l&apos;artisan te tend du teck, de l&apos;aluminium, de la latérite et du
+              fer. De quelle matière est fait chaque morceau ?
             </p>
             <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-              <strong>Objectif :</strong> mesurer la masse m avec la balance, le volume V par déplacement d&apos;eau, puis
-              calculer la <strong>masse volumique ρ = m / V</strong> (en g/cm³) pour identifier chaque matière.
+              <strong>Objectif :</strong> mesurer m et V, puis calculer <strong>ρ = m / V</strong> pour identifier la
+              matière.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -190,8 +189,7 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="physique">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : pour un <strong>même volume</strong> de 1 cm³, quelle matière est la plus{' '}
-            <strong>lourde</strong> ? C&apos;est elle qui aura la plus grande masse volumique.
+            Pour un <strong>même volume</strong> de 1 cm³, quelle matière est la plus <strong>lourde</strong> ?
           </p>
           <QcmStep
             label="Mon hypothèse : la plus grande masse volumique, c'est…"
@@ -222,9 +220,7 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="physique">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un échantillon, <strong>pose-le sur la balance</strong> pour lire sa masse, puis{' '}
-            <strong>plonge-le dans l&apos;éprouvette</strong> : le niveau monte de V₁ à V₂. Tourne la scène avec ta
-            souris / ton doigt.
+            Choisis un échantillon, pèse-le, puis plonge-le dans l&apos;éprouvette.
           </p>
 
           <div className="mb-3 flex flex-wrap gap-1.5">
@@ -279,7 +275,7 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
               className="slider-lab w-full"
             />
             <p className="mt-1 text-[11px] text-ink/50">
-              Change V₁ : le volume trouvé V₂ − V₁ reste le même. C&apos;est bien le volume de l&apos;objet.
+              Change V₁ : V₂ − V₁ ne change pas.
             </p>
           </div>
 
@@ -325,8 +321,7 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
             <Badge tone="physique">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Compare tes résultats à l&apos;eau : <strong>ρ(eau) = 1,00 g/cm³</strong>. Un corps coule si sa masse
-            volumique est plus grande que celle de l&apos;eau.
+            Compare à l&apos;eau : <strong>ρ(eau) = 1,00 g/cm³</strong>.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -365,9 +360,7 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-blue-50 p-3 text-xs text-blue-900 ring-1 ring-blue-100">
-            Le boulon en fer est le plus petit, mais c&apos;est lui qui a la plus grande masse volumique (7,87 g/cm³, soit
-            7 870 kg/m³). La masse volumique ne dépend <strong>pas</strong> de la taille du morceau : elle identifie la
-            matière.
+            ρ ne dépend <strong>pas</strong> de la taille du morceau : elle identifie la matière.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -445,12 +438,8 @@ export function MasseVolumeDensite6eme({ onComplete, busy }: SimulationModulePro
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              On pèse (masse <strong>m</strong> en g), on plonge pour lire <strong>V = V₂ − V₁</strong> (1 mL = 1 cm³),
-              puis <strong>ρ = m / V</strong> en g/cm³. Ici : teck 0,65 · aluminium 2,70 · latérite 2,60 · fer 7,87.
-            </p>
-            <p>
-              Comme <strong>ρ(eau) = 1,00 g/cm³</strong>, seul le teck flotte. En unités SI, 7,87 g/cm³ s&apos;écrit
-              7 870 kg/m³.
+              <strong>ρ = m / V</strong>, avec <strong>V = V₂ − V₁</strong> (1 mL = 1 cm³). Un objet coule si{' '}
+              <strong>ρ &gt; 1 g/cm³</strong> (l&apos;eau) : ici, seul le teck flotte.
             </p>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>

@@ -129,15 +129,12 @@ export function ThermometreTropical6eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              En <strong>saison sèche</strong>, à Tambacounda, la cour est fraîche au petit matin puis
-              brûlante l&apos;après-midi. À l&apos;ombre de la véranda on respire ; sur le sable en plein
-              soleil, on ne marche plus pieds nus. Et pourtant, l&apos;eau du <strong>canari</strong> (la
-              jarre en terre cuite) reste fraîche toute la journée.
+              À Tambacounda, en <strong>saison sèche</strong>, le sable brûle l&apos;après-midi, mais l&apos;eau du{' '}
+              <strong>canari</strong> reste fraîche.
             </p>
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-100">
-              <strong>Objectif :</strong> apprendre à mesurer une température avec un thermomètre à
-              liquide, puis relever les températures de 4 milieux de la cour au fil de la journée.
-              L&apos;unité de lecture est le <strong>degré Celsius (°C)</strong>.
+              <strong>Objectif :</strong> mesurer en <strong>°C</strong> la température de 4 milieux de la cour au fil
+              de la journée.
             </p>
             <div className="pt-2">
               <NarrationButton text={INTRO_NARRATION} label="Écouter l'introduction" />
@@ -162,8 +159,7 @@ export function ThermometreTropical6eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="alert">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Avant de manipuler : en début d&apos;après-midi, tu poses le thermomètre sur le sable en
-            plein soleil, puis à l&apos;ombre de la véranda.
+            Vers 14 h, tu poses le thermomètre sur le sable au soleil, puis à l&apos;ombre.
           </p>
           <QcmStep
             label="Selon toi, la température du sable au soleil sera…"
@@ -196,9 +192,8 @@ export function ThermometreTropical6eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="alert">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Choisis un milieu : le <strong>réservoir</strong> du thermomètre y est plongé. Attends que la
-            colonne se stabilise, lis la valeur, puis clique sur <strong>Relever la mesure</strong>. Fais
-            aussi varier l&apos;heure de la journée. Tourne la scène avec ta souris ou ton doigt.
+            Choisis un milieu et une heure, attends que la colonne se stabilise, puis{' '}
+            <strong>relève la mesure</strong>.
           </p>
 
           <div className="overflow-hidden rounded-2xl ring-1 ring-amber-100">
@@ -280,8 +275,7 @@ export function ThermometreTropical6eme({ onComplete, busy }: SimulationModulePr
             <Badge tone="alert">3/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Voici tes relevés. La 3ᵉ colonne donne la même température en <strong>kelvin (K)</strong>,
-            l&apos;unité du Système international : <strong>T = θ + 273,15</strong>.
+            Colonne T : la température en <strong>kelvin (K)</strong>, <strong>T = θ + 273,15</strong>.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -306,10 +300,8 @@ export function ThermometreTropical6eme({ onComplete, busy }: SimulationModulePr
             </table>
           </div>
           <p className="mt-3 rounded-xl bg-blue-50 p-3 text-sm text-blue-900 ring-1 ring-blue-100">
-            <strong>Observe :</strong> quelle que soit l&apos;heure, la glace pilée fondante affiche
-            toujours <strong>0 °C</strong>. Tant qu&apos;il reste de la glace, la température ne monte
-            pas : toute la chaleur reçue sert à faire fondre la glace. C&apos;est le <strong>point fixe</strong>{' '}
-            qui sert à régler les thermomètres.
+            La glace fondante affiche toujours <strong>0 °C</strong> : c&apos;est le <strong>point fixe</strong>{' '}
+            des thermomètres.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" onClick={() => setStep('manip')}>
@@ -390,22 +382,11 @@ export function ThermometreTropical6eme({ onComplete, busy }: SimulationModulePr
           </CardHeader>
           <div className="space-y-3 text-ink/80">
             <p>
-              Un thermomètre à liquide fonctionne par <strong>dilatation</strong> : chauffé, le liquide du
-              réservoir occupe plus de place et monte dans le tube gradué. On plonge tout le réservoir,
-              on attend la stabilisation, puis on lit en <strong>degrés Celsius (°C)</strong>.
-            </p>
-            <p>
-              Dans la cour de Tambacounda, vers 14 h, le sable au soleil dépasse{' '}
-              <strong>{tempOf('sable', 14).toFixed(0)} °C</strong> alors que l&apos;air à l&apos;ombre est
-              à <strong>{tempOf('ombre', 14).toFixed(0)} °C</strong> : le soleil chauffe directement le
-              sol. L&apos;eau du canari, elle, reste vers{' '}
-              <strong>{tempOf('canari', 14).toFixed(0)} °C</strong>, car l&apos;eau qui traverse la terre
-              cuite s&apos;évapore et refroidit la jarre.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-amber-100">
-              <strong>Pour aller plus loin :</strong> l&apos;unité du Système international est le{' '}
-              <strong>kelvin (K)</strong>, avec T = θ + 273,15. La glace fondante (0 °C = 273,15 K) est le
-              point fixe qui sert à graduer les thermomètres.
+              Le thermomètre à liquide fonctionne par <strong>dilatation</strong> : on plonge tout le réservoir et on
+              lit en <strong>°C</strong> une fois la colonne stable. À 14 h, le sable au soleil dépasse{' '}
+              <strong>{tempOf('sable', 14).toFixed(0)} °C</strong>, l&apos;air à l&apos;ombre est à{' '}
+              <strong>{tempOf('ombre', 14).toFixed(0)} °C</strong> et le canari reste vers{' '}
+              <strong>{tempOf('canari', 14).toFixed(0)} °C</strong>.
             </p>
             <NarrationButton text={CONCLUSION_NARRATION} label="Écouter le résumé" />
           </div>

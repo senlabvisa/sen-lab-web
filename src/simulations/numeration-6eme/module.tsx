@@ -176,14 +176,12 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
           <div className="space-y-3 text-ink/80">
             <p>
               Au <strong>marché de Sandaga</strong>, à Dakar, le sac de riz coûte{' '}
-              <strong>{TARGET.toLocaleString('fr-FR')} F CFA</strong>. Avec seulement{' '}
-              <strong>dix chiffres</strong> (0, 1, 2, … 9) on écrit tous les nombres : ce qui compte, c&apos;est la{' '}
-              <strong>place</strong> de chaque chiffre.
+              <strong>{TARGET.toLocaleString('fr-FR')} F CFA</strong>. Avec dix chiffres, on écrit tous les nombres :
+              tout dépend de leur <strong>place</strong>.
             </p>
             <p className="rounded-xl bg-violet-50 p-3 text-sm text-violet-900 ring-1 ring-violet-100">
-              <strong>Objectif :</strong> construire un nombre rang par rang sur un abaque en volume, découvrir que{' '}
-              <strong>10 pièces d&apos;un rang = 1 pièce du rang de gauche</strong>, et ne plus confondre le{' '}
-              <em>chiffre</em> d&apos;un rang avec le <em>nombre</em> d&apos;unités de ce rang.
+              <strong>Objectif :</strong> construire un nombre sur l&apos;abaque et distinguer <em>chiffre</em> et{' '}
+              <em>nombre</em> de dizaines.
             </p>
             <NarrationButton text={INTRO} label="Écouter l'introduction" />
           </div>
@@ -204,8 +202,7 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">1/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Le prix du sac de riz est <strong>2 405 F CFA</strong>. Son <strong>chiffre des dizaines</strong> est 0.
-            Mais à ton avis, combien de <strong>paquets de 10 francs</strong> peut-on faire dans 2 405 ?
+            Combien de <strong>paquets de 10 francs</strong> peut-on faire avec <strong>2 405 F CFA</strong> ?
           </p>
           <QcmStep
             label="Mon hypothèse : dans 2 405, le nombre de dizaines est…"
@@ -236,9 +233,8 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
             <Badge tone="maths">2/4</Badge>
           </CardHeader>
           <p className="mb-3 text-sm text-ink/70">
-            Ajoute des pièces rang par rang jusqu&apos;à afficher <strong>{TARGET.toLocaleString('fr-FR')}</strong>.
-            Quand un rang atteint 10, regarde bien : les 10 pièces glissent vers la gauche et se fondent en{' '}
-            <strong>une seule</strong> pièce du rang supérieur. Tourne la scène avec ta souris ou ton doigt.
+            Ajoute des pièces jusqu&apos;à afficher <strong>{TARGET.toLocaleString('fr-FR')}</strong> ; à 10 pièces,
+            un rang se regroupe.
           </p>
           <div className="overflow-hidden rounded-2xl ring-1 ring-violet-100">
             <div className="aspect-[4/3] w-full">
@@ -319,8 +315,7 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
           </CardHeader>
 
           <p className="mb-2 text-sm text-ink/70">
-            Voici le tableau de numération de <strong>{TARGET.toLocaleString('fr-FR')}</strong>. Compare bien les deux
-            dernières colonnes.
+            Compare les deux dernières colonnes.
           </p>
           <div className="overflow-x-auto rounded-2xl ring-1 ring-night-100">
             <table className="w-full text-sm">
@@ -345,20 +340,14 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
             </table>
           </div>
           <p className="mt-2 rounded-xl bg-violet-50 p-3 text-xs text-ink/75 ring-1 ring-violet-100">
-            <strong>À retenir :</strong> le <em>chiffre</em> des dizaines de {TARGET.toLocaleString('fr-FR')} est{' '}
-            <strong>{tDigits.d}</strong>, mais le <em>nombre</em> de dizaines est{' '}
-            <strong>{Math.floor(TARGET / 10)}</strong>, car {TARGET.toLocaleString('fr-FR')} ={' '}
-            {Math.floor(TARGET / 10)} × 10 + {TARGET % 10}. Décomposition :{' '}
-            <span className="font-mono">
-              ({tDigits.m}×1000) + ({tDigits.c}×100) + ({tDigits.d}×10) + ({tDigits.u}×1)
-            </span>
-            .
+            <em>Chiffre</em> des dizaines : <strong>{tDigits.d}</strong> · <em>nombre</em> de dizaines :{' '}
+            <strong>{Math.floor(TARGET / 10)}</strong> ({TARGET.toLocaleString('fr-FR')} = {Math.floor(TARGET / 10)} ×
+            10 + {TARGET % 10}).
           </p>
 
           <div className="mt-4 rounded-2xl border border-violet-100 bg-white p-3">
             <p className="mb-2 text-sm text-ink/75">
-              Trois villages du <strong>bassin arachidier</strong> ont pesé leur récolte. Clique sur les sacs du{' '}
-              <strong>plus léger au plus lourd</strong> (ordre croissant).
+              Clique sur les récoltes du <strong>plus léger au plus lourd</strong>.
             </p>
             <div className="flex flex-wrap gap-2">
               {RECOLTES.map((n) => {
@@ -391,7 +380,7 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
               <p className={'mt-2 text-xs ' + (orderOk ? 'text-action-700' : 'text-alert-700')}>
                 {orderOk
                   ? `✓ Exact : ${RECOLTE_TRI.map((n) => n.toLocaleString('fr-FR')).join(' < ')}.`
-                  : 'Pas encore. Les trois nombres ont 4 chiffres : compare rang par rang en partant de la gauche (milliers, puis centaines, puis dizaines…).'}
+                  : 'Pas encore : compare rang par rang en partant de la gauche.'}
               </p>
             )}
           </div>
@@ -468,20 +457,16 @@ export function Numeration6eme({ onComplete, busy }: SimulationModuleProps) {
             </CardTitle>
           </CardHeader>
           <div className="space-y-3 text-ink/80">
-            <p>
-              Notre numération est <strong>décimale</strong> (dix chiffres) et <strong>de position</strong> :{' '}
-              <strong>10 unités d&apos;un rang = 1 unité du rang de gauche</strong>. Tu as vu les 10 cubes se fondre en une
-              barre, les 10 barres en une plaque, les 10 plaques en un gros cube.
-            </p>
-            <p className="rounded-xl bg-white/70 p-3 text-sm ring-1 ring-violet-100">
-              Dans <span className="font-mono">2 405</span> : le <strong>chiffre</strong> des dizaines est{' '}
-              <strong>0</strong>, mais le <strong>nombre</strong> de dizaines est <strong>240</strong>. Le zéro n&apos;est
-              pas « rien » : il garde la place du rang vide.
-            </p>
-            <p>
-              Récoltes rangées : {RECOLTE_TRI.map((n) => n.toLocaleString('fr-FR')).join(' kg < ')} kg — on compare rang
-              par rang en partant de la gauche.
-            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong>10 unités d&apos;un rang = 1 unité du rang de gauche</strong>.
+              </li>
+              <li>
+                Dans <span className="font-mono">2 405</span> : <strong>chiffre</strong> des dizaines <strong>0</strong>,{' '}
+                <strong>nombre</strong> de dizaines <strong>240</strong>.
+              </li>
+              <li>Pour comparer, on part du rang le plus à gauche.</li>
+            </ul>
             <NarrationButton text={CONCLUSION} label="Écouter le résumé" />
           </div>
         </Card>
